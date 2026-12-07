@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 會考通 CAP Mastery｜台灣國中七～九年級全科融會貫通學習平台
 
-## Getting Started
+專為台灣國中教育會考（CAP）打造的**全科別（國文、英語、數學、社會、自然、寫作測驗）**、**國七上（7A）～國九下（9B）**系統化學習與衝刺 Web 應用。
 
-First, run the development server:
+- **線上體驗（GitHub Pages）**：https://klkuo.github.io/edu/
+- **系統架構說明**：[docs/architecture.md](./docs/architecture.md)
+- **Supabase PostgreSQL Schema**：[supabase/schema.sql](./supabase/schema.sql)
 
+## 核心功能（封閉測試全開放版）
+1. **衝刺總覽儀表板**：會考倒數、目標高中與就學區、六科熟練度總覽、今日建議打通段落。
+2. **國七～國九全科知識地圖**：依 108 課綱分冊整理，標註「前置基礎溯源」、「進階延伸」與「跨科素養串聯」。
+3. **段落學習室**：觀念精要＋公式口訣＋會考迷思提醒，搭配「隨堂檢核測驗」、「AI 蘇格拉底家教」與「費曼檢核（教會 AI）」。
+4. **會考實戰考場**：
+   - 五科歷屆概念實戰（含瀏覽器語音英聽模擬、即時換算 `A++ ~ C` 等級、自動反推弱點知識點）
+   - 各就學區（基北、中投、高雄、桃連、台南）落點與積分計算機
+   - AI 寫作測驗（1～6 級分規準）＆ 數學非選（3 分制）批改（支援上傳手寫照片）
+5. **全科智慧錯題本（SRS）**：答錯自動收錄＋手動／拍照新增紙本考卷錯題，依 1 / 3 / 7 / 14 天艾賓浩斯遺忘曲線排程複習。
+6. **本機備份與 AI 設定**：支援匯出／匯入 JSON 備份跨裝置使用；在右上角「設定」填入 Gemini API Key 即可啟用即時多模態 AI（未填亦可直接使用內建智慧引導模式）。
+
+## 本機開發
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 建置靜態版本（GitHub Pages）
+```bash
+GITHUB_PAGES=true npm run build
+```

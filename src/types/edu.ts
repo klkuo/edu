@@ -1,0 +1,119 @@
+export type SubjectId = 'chinese' | 'english' | 'math' | 'social' | 'science' | 'writing';
+
+export type Semester = '7A' | '7B' | '8A' | '8B' | '9A' | '9B';
+
+export type CapLevel = 'A++' | 'A+' | 'A' | 'B++' | 'B+' | 'B' | 'C';
+
+export type ExamDistrictId = 'jibei' | 'zhongtou' | 'kaohsiung' | 'taolian' | 'tainan';
+
+export interface SubjectMeta {
+  id: SubjectId;
+  name: string;
+  shortName: string;
+  description: string;
+  accent: string;
+  badgeClass: string;
+  subDisciplines?: string[];
+}
+
+export interface PracticeQuestion {
+  id: string;
+  subjectId: SubjectId;
+  nodeIds: string[];
+  sourceType: 'practice' | 'cap_past' | 'mock';
+  capYear?: number;
+  difficulty: 'A' | 'B' | 'C';
+  stem: string;
+  options: [string, string, string, string];
+  correctIndex: number;
+  explanation: string;
+  socraticHint: string;
+  audioTranscript?: string; // 英聽語音模擬逐字稿
+}
+
+export interface KnowledgeEdge {
+  targetId: string;
+  type: 'prerequisite' | 'extension' | 'cross_subject';
+  reason: string;
+}
+
+export interface KnowledgeNode {
+  id: string;
+  subjectId: SubjectId;
+  semester: Semester;
+  subDiscipline?: string;
+  unitTitle: string;
+  curriculumCode: string;
+  title: string;
+  summary: string;
+  keyPoints: string[];
+  formulasOrRules?: string[];
+  misconceptions: string[];
+  capFrequency: 'high' | 'medium' | 'low';
+  feynmanPrompt: string;
+  feynmanKeywords: string[];
+  edges: KnowledgeEdge[];
+}
+
+export interface NodeMastery {
+  nodeId: string;
+  score: number; // 0-100
+  feynmanPassed: boolean;
+  reviewCount: number;
+  lastStudiedAt: string;
+  nextReviewAt: string;
+}
+
+export interface MistakeRecord {
+  id: string;
+  subjectId: SubjectId;
+  nodeId?: string;
+  questionId?: string;
+  stem: string;
+  options?: [string, string, string, string];
+  userWrongAnswer: string;
+  correctAnswer: string;
+  explanation: string;
+  reflectionNote: string;
+  imageDataUrl?: string;
+  srsStage: number; // 0:1d, 1:3d, 2:7d, 3:14d, 4:mastered
+  nextReviewAt: string;
+  resolved: boolean;
+  createdAt: string;
+}
+
+export interface ExamAttempt {
+  id: string;
+  subjectId: SubjectId;
+  title: string;
+  correctCount: number;
+  totalCount: number;
+  capLevel: CapLevel | string;
+  weakNodeIds: string[];
+  createdAt: string;
+}
+
+export interface WritingSubmission {
+  id: string;
+  promptTitle: string;
+  mode: 'writing' | 'math_non_choice';
+  content: string;
+  estimatedLevel: string; // e.g. "5級分" or "2分（滿分3分）"
+  feedback: {
+    strengths: string[];
+    improvements: string[];
+    rubricScores: { label: string; score: string; comment: string }[];
+    upgradedSample: string;
+  };
+  createdAt: string;
+}
+
+export interface UserProfile {
+  displayName: string;
+  grade: '7' | '8' | '9';
+  district: ExamDistrictId;
+  targetSchool: string;
+  capExamDate: string; // YYYY-MM-DD
+  geminiApiKey: string;
+  planTier: 'beta_full'; // 封閉期全開放，預留未來轉商用
+}
