@@ -10,6 +10,14 @@ const nextConfig: NextConfig = {
   },
   basePath: isGitHubPages ? "/edu" : "",
   assetPrefix: isGitHubPages ? "/edu/" : "",
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
 };
 
 export default nextConfig;
