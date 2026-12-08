@@ -22,6 +22,7 @@ import { PRACTICE_QUESTIONS } from "@/data/questions";
 import { SUBJECTS } from "@/data/subjects";
 import { askSocraticTutor, evaluateFeynmanExplanation } from "@/lib/ai";
 import { MathText } from "@/components/MathText";
+import { StudyDiagram } from "@/components/StudyDiagram";
 import { useEdu } from "@/lib/storage";
 
 type StudyTab = "quiz" | "tutor" | "feynman";
@@ -186,6 +187,9 @@ function StudyRoomContent() {
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               <MathText text={node.summary} />
             </p>
+
+            {/* Visual Learning Diagram (全科視覺圖解：歷史時間軸／地理剖面圖／數理模型／英文時態) */}
+            <StudyDiagram nodeId={node.id} subjectId={node.subjectId} />
 
             {/* Key Points */}
             <div className="mt-5">
