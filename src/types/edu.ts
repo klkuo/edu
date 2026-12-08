@@ -128,6 +128,21 @@ export interface WritingSubmission {
   createdAt: string;
 }
 
+export type VocabLevel = '1200' | '3000' | '5000';
+
+export interface VocabItem {
+  id: string;
+  word: string;
+  phonetic: string;
+  pos: string;
+  level: VocabLevel;
+  topic: string;
+  zh: string;
+  collocation: string;
+  exampleEn: string;
+  exampleZh: string;
+}
+
 export interface UserProfile {
   displayName: string;
   grade: '7' | '8' | '9';

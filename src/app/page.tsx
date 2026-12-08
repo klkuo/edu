@@ -9,6 +9,7 @@ import {
   ClipboardCheck,
   Flame,
   GitBranch,
+  Languages,
   RotateCcw,
   Sparkles,
   Target,
@@ -96,6 +97,13 @@ export default function DashboardPage() {
           >
             <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
             進入會考實戰＆作文批改
+          </Link>
+          <Link
+            href="/vocab"
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-500/40 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/30 hover:bg-blue-500/60"
+          >
+            <Languages className="h-4 w-4" aria-hidden="true" />
+            英語 1200／3000／5000 單字館
           </Link>
           <Link
             href="/mistakes"

@@ -27,6 +27,7 @@ interface PersistedState {
   mistakes: MistakeRecord[];
   examAttempts: ExamAttempt[];
   writingSubmissions: WritingSubmission[];
+  masteredVocabIds: string[];
 }
 
 const DEFAULT_STATE: PersistedState = {
@@ -52,6 +53,7 @@ const DEFAULT_STATE: PersistedState = {
   mistakes: [],
   examAttempts: [],
   writingSubmissions: [],
+  masteredVocabIds: [],
 };
 
 const SRS_DAYS = [1, 3, 7, 14, 30];
@@ -65,6 +67,7 @@ interface EduContextValue extends PersistedState {
   deleteMistake: (id: string) => void;
   addExamAttempt: (attempt: Omit<ExamAttempt, "id" | "createdAt">) => void;
   addWritingSubmission: (sub: Omit<WritingSubmission, "id" | "createdAt">) => void;
+  toggleVocabMastered: (vocabId: string, forceValue?: boolean) => void;
   exportBackupJson: () => string;
   importBackupJson: (raw: string) => { ok: boolean; message: string };
 }
@@ -86,6 +89,7 @@ export function EduProvider({ children }: { children: React.ReactNode }) {
           mistakes: parsed.mistakes ?? [],
           examAttempts: parsed.examAttempts ?? [],
           writingSubmissions: parsed.writingSubmissions ?? [],
+          masteredVocabIds: parsed.masteredVocabIds ?? [],
         });
       }
     } catch {
@@ -205,6 +209,23 @@ export function EduProvider({ children }: { children: React.ReactNode }) {
     }));
   };
 
+  const toggleVocabMastered = (vocabId: string, forceValue?: boolean) => {
+    setState((prev) => {
+      const exists = prev.masteredVocabIds.includes(vocabId);
+      const shouldMaster = forceValue !== undefined ? forceValue : !exists;
+      if (shouldMaster && !exists) {
+        return { ...prev, masteredVocabIds: [...prev.masteredVocabIds, vocabId] };
+      }
+      if (!shouldMaster && exists) {
+        return {
+          ...prev,
+          masteredVocabIds: prev.masteredVocabIds.filter((id) => id !== vocabId),
+        };
+      }
+      return prev;
+    });
+  };
+
   const exportBackupJson = () => {
     const safeCopy = { ...state, profile: { ...state.profile, geminiApiKey: "" } };
     return JSON.stringify(safeCopy, null, 2);
@@ -226,6 +247,7 @@ export function EduProvider({ children }: { children: React.ReactNode }) {
         mistakes: parsed.mistakes ?? prev.mistakes,
         examAttempts: parsed.examAttempts ?? prev.examAttempts,
         writingSubmissions: parsed.writingSubmissions ?? prev.writingSubmissions,
+        masteredVocabIds: parsed.masteredVocabIds ?? prev.masteredVocabIds,
       }));
       return { ok: true, message: "學習紀錄已成功匯入！" };
     } catch {
@@ -245,6 +267,7 @@ export function EduProvider({ children }: { children: React.ReactNode }) {
         deleteMistake,
         addExamAttempt,
         addWritingSubmission,
+        toggleVocabMastered,
         exportBackupJson,
         importBackupJson,
       }}
