@@ -175,6 +175,28 @@ export const LANG_AND_SOCIAL_NODES: KnowledgeNode[] = [
     misconceptions: [
       "寫出 Does he likes apples?（已經用了 does，後面動詞 like 不可再加 s）。",
     ],
+    exampleSentences: [
+      {
+        en: "My sister plays the piano every evening after dinner.",
+        zh: "我妹妹每天晚飯後都彈鋼琴。",
+        highlight: "第三人稱單數主詞（My sister）＋現在簡單式動詞加 s（plays）",
+      },
+      {
+        en: "Does Kevin like spicy food? — No, he doesn't like it at all.",
+        zh: "凱文喜歡辣的食物嗎？——不，他一點也不喜歡。",
+        highlight: "助動詞 Does / doesn't 出現時，後方一般動詞 like 必須還原形",
+      },
+      {
+        en: "Look! The students are practicing basketball on the playground right now.",
+        zh: "看！學生們現在正在操場上練籃球。",
+        highlight: "Look! / right now 是現在進行式（be + V-ing）關鍵訊號",
+      },
+      {
+        en: "There are two convenience stores near our junior high school.",
+        zh: "我們國中附近有兩家便利商店。",
+        highlight: "There are + 複數名詞，表「某地有某物」",
+      },
+    ],
     capFrequency: "high",
     feynmanPrompt: "為什麼英文不能寫成 'I am play basketball' 或 'Does she likes tea?'？請說明規則。",
     feynmanKeywords: ["一個動詞", "助動詞", "原形", "be動詞"],
@@ -199,6 +221,28 @@ export const LANG_AND_SOCIAL_NODES: KnowledgeNode[] = [
     formulasOrRules: ["Did + S + V原形", "will + V原形 = be going to + V原形"],
     misconceptions: [
       "在條件句（If it rains tomorrow）或時間副詞子句中誤用未來式（應『以現在式代替未來式』）。",
+    ],
+    exampleSentences: [
+      {
+        en: "Eric is always late for school, but he never misses a basketball game.",
+        zh: "艾瑞克上學總是遲到，但他從不錯過任何一場籃球賽。",
+        highlight: "頻率副詞位置口訣：Be 動詞之後（is always）、一般動詞之前（never misses）",
+      },
+      {
+        en: "Did you visit your grandparents in Tainan last weekend?",
+        zh: "你上週末有去台南看阿公阿嬤嗎？",
+        highlight: "過去式疑問句用 Did + S + 原形動詞（visit 不可加 ed）",
+      },
+      {
+        en: "We are going to take the high-speed rail to Kaohsiung tomorrow morning.",
+        zh: "我們明天早上要搭高鐵去高雄。",
+        highlight: "be going to + V原形 表已計畫好的未來動作",
+      },
+      {
+        en: "If it rains tomorrow, we will cancel the picnic and stay home.",
+        zh: "如果明天下雨，我們就會取消野餐待在家。",
+        highlight: "會考必考！If 條件子句以現在簡單式（rains）代替未來式",
+      },
     ],
     capFrequency: "high",
     feynmanPrompt: "為什麼 'If it will rain tomorrow, I will stay home.' 是錯的？應該怎麼改？",
@@ -226,6 +270,33 @@ export const LANG_AND_SOCIAL_NODES: KnowledgeNode[] = [
     misconceptions: [
       "受中文「雖然…但是…」「因為…所以…」影響，在英文同句同時寫出 although 和 but。",
     ],
+    exampleSentences: [
+      {
+        en: "Although it rained heavily yesterday, they still went hiking.",
+        zh: "雖然昨天下大雨，他們還是去爬山了。",
+        highlight: "有 Although 就絕對不可再加 but（兩者只能留一個）",
+      },
+      {
+        en: "Amy spent two hours practicing English listening before the exam.",
+        zh: "艾咪考前花了兩小時練習英語聽力。",
+        highlight: "人 + spend + 時間/金錢 + V-ing（動詞必加 ing）",
+      },
+      {
+        en: "It takes me twenty minutes to walk from my home to the MRT station.",
+        zh: "從我家走到捷運站要花我二十分鐘。",
+        highlight: "虛主詞 It + takes + 人 + 時間 + to V",
+      },
+      {
+        en: "That new pair of sneakers cost David three thousand dollars.",
+        zh: "那雙新球鞋花了大衛三千元。",
+        highlight: "物 + cost + 人 + 金錢（cost 過去式同形，不加 ed）",
+      },
+      {
+        en: "Reading comic books in English is a fun way to learn new words.",
+        zh: "看英文漫畫是學新單字的有趣方法。",
+        highlight: "動名詞片語（Reading...）當主詞時，視為單數（配 is）",
+      },
+    ],
     capFrequency: "high",
     feynmanPrompt: "請用簡單方式比較 spend、cost、take 這三個「花費」動詞的主詞分別是「人」還是「物／虛主詞」？",
     feynmanKeywords: ["人", "物", "It", "V-ing", "to V"],
@@ -251,6 +322,28 @@ export const LANG_AND_SOCIAL_NODES: KnowledgeNode[] = [
     formulasOrRules: ["much + 比較級 + than", "make/let/have + O + V原形", "see/hear + O + V原形 / V-ing"],
     misconceptions: [
       "寫出 very taller（應為 much taller），或在使役動詞後誤加 to（let him to go 是錯的）。",
+    ],
+    exampleSentences: [
+      {
+        en: "This math problem is much easier than the one we did yesterday.",
+        zh: "這題數學比我們昨天寫的那題簡單多了。",
+        highlight: "修飾比較級用 much / even / a lot，不可用 very",
+      },
+      {
+        en: "Mom made me clean my room before I could play video games.",
+        zh: "媽媽叫我在玩電動前先把房間打掃乾淨。",
+        highlight: "使役動詞 make / let / have + 受詞 + 原形動詞（clean 不可加 to）",
+      },
+      {
+        en: "I saw a cute dog running across the park when I walked home.",
+        zh: "我走回家時看到一隻可愛的狗正跑過公園。",
+        highlight: "感官動詞 see + O + V-ing，強調「當時正在進行」的瞬間",
+      },
+      {
+        en: "The soup smells delicious, and it tastes even better!",
+        zh: "這碗湯聞起來好香，喝起來甚至更美味！",
+        highlight: "連綴動詞 smell / taste 後直接接形容詞（delicious / better）",
+      },
     ],
     capFrequency: "high",
     feynmanPrompt: "I saw him cross the street. 和 I saw him crossing the street. 語意上有什麼細微差別？",
@@ -279,6 +372,33 @@ export const LANG_AND_SOCIAL_NODES: KnowledgeNode[] = [
       "把 have been to（去過已回來）與 have gone to（去了還沒回來）搞混。",
       "長句中把關係子句裡的動詞誤當成整句的主動詞。",
     ],
+    exampleSentences: [
+      {
+        en: "Mr. Lin has taught in this school since he moved to Taipei ten years ago.",
+        zh: "林老師自從十年前搬來台北起，就在這所學校教書至今。",
+        highlight: "since + 過去時間點/子句，主句必用現在完成式（has taught）",
+      },
+      {
+        en: "She has been to Japan twice, but her brother has gone to Tokyo for work.",
+        zh: "她去過日本兩次（人已回來），但她哥哥去東京工作了（人還在日本）。",
+        highlight: "have been to（經驗已回）vs have gone to（去了未歸）",
+      },
+      {
+        en: "The bridge was built more than fifty years ago and is used by thousands of people every day.",
+        zh: "這座橋是五十多年前建的，每天有數千人使用。",
+        highlight: "被動語態 be + p.p.（過去被動 was built / 現在被動 is used）",
+      },
+      {
+        en: "The boy who is wearing a blue jacket is my cousin.",
+        zh: "那個穿著藍色外套的男孩是我表弟。",
+        highlight: "關係子句（who is wearing...）修飾先行詞 The boy，整句真正動詞是後面的 is",
+      },
+      {
+        en: "Do you know where the nearest post office is?",
+        zh: "你知道最近的郵局在哪裡嗎？",
+        highlight: "間接問句（名詞子句）語序為「疑問詞 + 主詞 + 動詞」，不可寫 is the nearest...",
+      },
+    ],
     capFrequency: "high",
     feynmanPrompt: "請解釋 'He has been to Japan.' 和 'He has gone to Japan.' 哪一句代表他現在人還在日本？",
     feynmanKeywords: ["gone", "been", "經驗", "回來", "在日本"],
@@ -304,6 +424,28 @@ export const LANG_AND_SOCIAL_NODES: KnowledgeNode[] = [
     formulasOrRules: ["英聽三步驟：預讀選項差異 → 抓 Wh-與轉折 → 排除干擾數字"],
     misconceptions: [
       "聽到第一個出現的數字或地點就直接選（常是會考經典誘答，後面會改期或打折）。",
+    ],
+    exampleSentences: [
+      {
+        en: "I planned to take the 7:00 train, but it was delayed, so I caught the 7:30 one instead.",
+        zh: "我原本計畫搭 7:00 的火車，但它誤點了，所以我改搭 7:30 的班次。",
+        highlight: "英聽高頻陷阱！聽到 but / instead 後的最終時間（7:30）才是正解",
+      },
+      {
+        en: "A: How much is this T-shirt? B: It's usually NT$500, but today everything is 20% off.",
+        zh: "A：這件 T 恤多少錢？B：平常 500 元，但今天全館打 8 折（減 20%）。",
+        highlight: "20% off 是「減掉 20%＝打 8 折」（400 元），不是打 2 折！",
+      },
+      {
+        en: "A: Would you like to join us for dinner? B: I'd love to, but I have to finish my science report first.",
+        zh: "A：要跟我們一起吃晚餐嗎？B：我很想去，但我得先把自然報告寫完。",
+        highlight: "I'd love to, but... 是英文最常見的「委婉拒絕」句型",
+      },
+      {
+        en: "Not only the students but also their teacher was excited about the graduation trip.",
+        zh: "不只學生們，連他們的老師都對畢業旅行感到很興奮。",
+        highlight: "Not only A but also B 動詞看靠近它的 B（their teacher ⇒ was）",
+      },
     ],
     capFrequency: "high",
     feynmanPrompt: "做英語聽力對話題時，如果聽到兩個時間或兩個價錢，為什麼常常不能選第一個聽到的？",

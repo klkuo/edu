@@ -43,6 +43,12 @@ export interface RealLifeScenario {
   takeaway: string;
 }
 
+export interface ExampleSentence {
+  en: string;
+  zh: string;
+  highlight: string;
+}
+
 export interface KnowledgeNode {
   id: string;
   subjectId: SubjectId;
@@ -56,6 +62,7 @@ export interface KnowledgeNode {
   formulasOrRules?: string[];
   misconceptions: string[];
   realLifeScenarios?: RealLifeScenario[];
+  exampleSentences?: ExampleSentence[];
   capFrequency: 'high' | 'medium' | 'low';
   feynmanPrompt: string;
   feynmanKeywords: string[];
