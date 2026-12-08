@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -38,7 +38,24 @@ function StudyRoomContent() {
 }
 
 function StudyRoomInner({ node }: { node: KnowledgeNode }) {
+  const router = useRouter();
   const subject = SUBJECTS.find((s) => s.id === node.subjectId);
+  const sameSubjectNodes = useMemo(
+    () => ALL_KNOWLEDGE_NODES.filter((n) => n.subjectId === node.subjectId),
+    [node.subjectId]
+  );
+
+  const handleGoBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      const ref = document.referrer;
+      const isSameOrigin = !ref || ref.startsWith(window.location.origin);
+      if (isSameOrigin) {
+        router.back();
+        return;
+      }
+    }
+    router.push(`/map?subject=${node.subjectId}`);
+  };
   const deepDive = UNIT_DEEP_DIVE[node.id];
   const combinedKeyPoints = useMemo(
     () => [...node.keyPoints, ...(deepDive?.extraKeyPoints ?? [])],
@@ -175,18 +192,54 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
 
   return (
     <div className="space-y-5">
-      {/* Top Breadcrumb + Quick Switcher */}
+      {/* Top Breadcrumb + Back Button + Quick Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href={`/map?subject=${node.subjectId}`}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-blue-700"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          回到知識地圖
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleGoBack}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 shadow-2xs transition hover:border-blue-300 hover:bg-blue-50/40 hover:text-blue-700"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            回上一頁
+          </button>
+          <Link
+            href={`/map?subject=${node.subjectId}`}
+            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-blue-700"
+          >
+            {subject?.name}知識地圖
+          </Link>
+        </div>
 
-        <div className="flex items-center gap-2 text-xs">
-          <span className="text-slate-500">本段落熟練度：</span>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <select
+            aria-label="快速切換科目"
+            value={node.subjectId}
+            onChange={(e) => {
+              const firstOfSub = ALL_KNOWLEDGE_NODES.find((n) => n.subjectId === e.target.value);
+              if (firstOfSub) router.push(`/study?node=${firstOfSub.id}`);
+            }}
+            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+          >
+            {SUBJECTS.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="快速切換單元"
+            value={node.id}
+            onChange={(e) => router.push(`/study?node=${e.target.value}`)}
+            className="max-w-[210px] truncate rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700"
+          >
+            {sameSubjectNodes.map((n) => (
+              <option key={n.id} value={n.id}>
+                {n.semester}｜{n.unitTitle}
+              </option>
+            ))}
+          </select>
+          <span className="text-slate-500">熟練度：</span>
           <span className="rounded-full bg-blue-100 px-2.5 py-0.5 font-bold text-blue-800">
             {mastery?.score ?? 0}%
           </span>

@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   Award,
   Calculator,
@@ -24,15 +25,30 @@ import type { CapLevel, ExamDistrictId, PracticeQuestion, SubjectId } from "@/ty
 
 type ExamTab = "mock" | "placement" | "writing";
 
-export default function ExamCenterPage() {
+function ExamCenterContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const { profile, addExamAttempt, addMistake, recordNodeProgress, addWritingSubmission, writingSubmissions } =
     useEdu();
-  const [activeTab, setActiveTab] = useState<ExamTab>("mock");
+
+  const rawTab = searchParams.get("tab");
+  const activeTab: ExamTab =
+    rawTab === "placement" || rawTab === "writing" ? rawTab : "mock";
+  const rawSub = searchParams.get("subject");
+  const examSubject: SubjectId =
+    rawSub && SUBJECTS.some((s) => s.id === rawSub && s.id !== "writing")
+      ? (rawSub as SubjectId)
+      : "math";
+  const rawYear = searchParams.get("year");
+  const examYear: number | "all" =
+    rawYear === "all"
+      ? "all"
+      : rawYear && [112, 113, 114, 115].includes(Number(rawYear))
+      ? Number(rawYear)
+      : 115;
+  const examUnitId = searchParams.get("unit") || "all";
 
   // --- Tab 1: Mock Exam State ---
-  const [examSubject, setExamSubject] = useState<SubjectId>("math");
-  const [examYear, setExamYear] = useState<number | "all">(115);
-  const [examUnitId, setExamUnitId] = useState<string>("all");
   const [examSourceFilter, setExamSourceFilter] = useState<"all" | "original" | "variation">("all");
   const [bankBySubject, setBankBySubject] = useState<Partial<Record<SubjectId, PracticeQuestion[]>>>({});
   const loadedBank = useMemo(
@@ -146,10 +162,32 @@ export default function ExamCenterPage() {
     });
   };
 
+  const updateExamParams = (updates: {
+    tab?: ExamTab;
+    subject?: SubjectId;
+    year?: number | "all";
+    unit?: string;
+  }) => {
+    const nextTab = updates.tab ?? activeTab;
+    const nextSub = updates.subject ?? examSubject;
+    const nextYear = updates.year ?? examYear;
+    const nextUnit = updates.unit ?? examUnitId;
+    const params = new URLSearchParams();
+    if (nextTab !== "mock") params.set("tab", nextTab);
+    if (nextSub !== "math") params.set("subject", nextSub);
+    if (nextYear !== 115) params.set("year", String(nextYear));
+    if (nextUnit !== "all") params.set("unit", nextUnit);
+    const qs = params.toString();
+    router.replace(qs ? `/exam?${qs}` : "/exam", { scroll: false });
+  };
+
+  const setActiveTab = (t: ExamTab) => updateExamParams({ tab: t });
+  const setExamYear = (y: number | "all") => updateExamParams({ year: y });
+  const setExamUnitId = (u: string) => updateExamParams({ unit: u });
+
   const resetExam = (nextSub?: SubjectId) => {
     if (nextSub) {
-      setExamSubject(nextSub);
-      setExamUnitId("all");
+      updateExamParams({ subject: nextSub, unit: "all" });
     }
     setExamPage(1);
     setAnswers({});
@@ -965,5 +1003,13 @@ export default function ExamCenterPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ExamCenterPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-center text-sm text-slate-500">載入歷屆會考中心中…</div>}>
+      <ExamCenterContent />
+    </Suspense>
   );
 }

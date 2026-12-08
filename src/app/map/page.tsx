@@ -2,7 +2,7 @@
 
 import React, { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
@@ -22,27 +22,43 @@ import type { Semester, SubjectId } from "@/types/edu";
 type MapViewMode = "syllabus" | "graph";
 
 function KnowledgeMapContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const rawSubjectParam = searchParams.get("subject");
-  const validParamSubject: SubjectId | "all" =
+  const rawSemesterParam = searchParams.get("semester");
+  const rawViewParam = searchParams.get("view");
+
+  const selectedSubject: SubjectId | "all" =
     rawSubjectParam && SUBJECTS.some((s) => s.id === rawSubjectParam)
       ? (rawSubjectParam as SubjectId)
       : "all";
+  const selectedSemester: Semester | "all" =
+    rawSemesterParam && SEMESTERS.some((s) => s.id === rawSemesterParam)
+      ? (rawSemesterParam as Semester)
+      : "all";
+  const viewMode: MapViewMode = rawViewParam === "graph" ? "graph" : "syllabus";
+
+  const updateMapParams = (updates: {
+    subject?: SubjectId | "all";
+    semester?: Semester | "all";
+    view?: MapViewMode;
+  }) => {
+    const nextSubject = updates.subject ?? selectedSubject;
+    const nextSemester = updates.semester ?? selectedSemester;
+    const nextView = updates.view ?? viewMode;
+    const params = new URLSearchParams();
+    if (nextSubject !== "all") params.set("subject", nextSubject);
+    if (nextSemester !== "all") params.set("semester", nextSemester);
+    if (nextView !== "syllabus") params.set("view", nextView);
+    const qs = params.toString();
+    router.replace(qs ? `/map?${qs}` : "/map", { scroll: false });
+  };
+
+  const setSelectedSubject = (value: SubjectId | "all") => updateMapParams({ subject: value });
+  const setSelectedSemester = (value: Semester | "all") => updateMapParams({ semester: value });
+  const setViewMode = (value: MapViewMode) => updateMapParams({ view: value });
 
   const { masteryMap } = useEdu();
-  const [viewMode, setViewMode] = useState<MapViewMode>("syllabus");
-  const [subjectOverride, setSubjectOverride] = useState<{
-    param: string | null;
-    value: SubjectId | "all";
-  } | null>(null);
-  const selectedSubject =
-    subjectOverride && subjectOverride.param === rawSubjectParam
-      ? subjectOverride.value
-      : validParamSubject;
-  const setSelectedSubject = (value: SubjectId | "all") => {
-    setSubjectOverride({ param: rawSubjectParam, value });
-  };
-  const [selectedSemester, setSelectedSemester] = useState<Semester | "all">("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   const q = searchQuery.trim().toLowerCase();
