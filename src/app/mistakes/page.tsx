@@ -40,6 +40,19 @@ export default function MistakesPage() {
     else if (!modalOpen && dialog.open) dialog.close();
   }, [modalOpen]);
 
+  // Progressive enhancement fallback for light dismiss outside <dialog>
+  const pressedOutsideRef = useRef(false);
+  const isOutside = (e: React.PointerEvent<HTMLDialogElement>) => {
+    if (e.target !== e.currentTarget) return false;
+    const rect = e.currentTarget.getBoundingClientRect();
+    return (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    );
+  };
+
   const filtered = mistakes.filter((m) => {
     if (!showResolved && m.resolved) return false;
     if (filterSubject !== "all" && m.subjectId !== filterSubject) return false;
@@ -52,6 +65,7 @@ export default function MistakesPage() {
     const reader = new FileReader();
     reader.onload = () => setNewImage(String(reader.result ?? ""));
     reader.readAsDataURL(file);
+    e.target.value = "";
   };
 
   const handleCreateMistake = (e: React.FormEvent) => {
@@ -246,6 +260,15 @@ export default function MistakesPage() {
         ref={dialogRef}
         aria-labelledby="add-mistake-title"
         onClose={() => setModalOpen(false)}
+        onPointerDown={(e) => {
+          pressedOutsideRef.current = isOutside(e);
+        }}
+        onPointerUp={(e) => {
+          if (pressedOutsideRef.current && isOutside(e)) {
+            dialogRef.current?.close();
+          }
+          pressedOutsideRef.current = false;
+        }}
         className="m-auto w-[min(92vw,34rem)] rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
@@ -331,12 +354,21 @@ export default function MistakesPage() {
               <input type="file" accept="image/*" onChange={handleImagePick} className="sr-only" />
             </label>
             {newImage && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={newImage}
-                alt="預覽錯題照片"
-                className="mt-2 max-h-36 rounded-lg border border-slate-200 object-contain"
-              />
+              <div className="mt-2 space-y-1">
+                <button
+                  type="button"
+                  onClick={() => setNewImage("")}
+                  className="text-xs font-medium text-rose-600 hover:underline"
+                >
+                  移除圖片
+                </button>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={newImage}
+                  alt="預覽錯題照片"
+                  className="max-h-36 rounded-lg border border-slate-200 object-contain"
+                />
+              </div>
             )}
           </div>
 

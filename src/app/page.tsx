@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -21,11 +21,23 @@ import { useEdu } from "@/lib/storage";
 
 export default function DashboardPage() {
   const { profile, masteryMap, mistakes, examAttempts } = useEdu();
+  const [nowTs, setNowTs] = useState<number | null>(null);
 
-  const daysLeft = Math.max(
-    0,
-    Math.ceil((new Date(profile.capExamDate).getTime() - Date.now()) / 86400000)
-  );
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (active) setNowTs(Date.now());
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const examTs = new Date(profile.capExamDate).getTime();
+  const daysLeft =
+    nowTs !== null && !Number.isNaN(examTs)
+      ? Math.max(0, Math.ceil((examTs - nowTs) / 86400000))
+      : null;
   const district = EXAM_DISTRICTS.find((d) => d.id === profile.district) ?? EXAM_DISTRICTS[0];
 
   const subjectStats = SUBJECTS.map((sub) => {
@@ -37,7 +49,7 @@ export default function DashboardPage() {
   });
 
   const dueMistakes = mistakes.filter(
-    (m) => !m.resolved && new Date(m.nextReviewAt).getTime() <= Date.now() + 86400000
+    (m) => !m.resolved && (nowTs === null || new Date(m.nextReviewAt).getTime() <= nowTs + 86400000)
   );
 
   // Recommend nodes that have cross-subject or prerequisite connections
@@ -69,7 +81,9 @@ export default function DashboardPage() {
                 <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 會考倒數
               </div>
-              <div className="mt-1 text-2xl font-extrabold">{daysLeft} 天</div>
+              <div className="mt-1 text-2xl font-extrabold">
+                {daysLeft !== null ? `${daysLeft} 天` : "—"}
+              </div>
               <div className="text-[11px] text-blue-200">{profile.capExamDate}</div>
             </div>
             <div className="rounded-xl bg-white/15 px-4 py-3 backdrop-blur">

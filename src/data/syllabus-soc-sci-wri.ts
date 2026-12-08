@@ -209,14 +209,14 @@ export const SYLLABUS_SOC_SCI_WRI: SemesterSubjectSyllabus[] = [
         title: "細胞分裂、減數分裂與生殖方式",
         code: "Fc-Ⅳ-1 / Fc-Ⅳ-2",
         subDiscipline: "生物",
-        topics: ["染色體 2n → 2n（體細胞）vs 2n → n（配子）", "無性生殖（營養器官繁殖、分裂、出芽）vs 有性生殖", "開花植物雙受精與動物卵生／胎生"],
+        topics: ["染色體 2n → 2n（體細胞）vs 2n → n（配子）", "無性生殖（營養器官繁殖、分裂、出芽）vs 有性生殖", "開花植物授粉受精（胚珠→種子、子房→果實）與動物卵生／胎生"],
         linkedNodeId: "sci-7b-1",
       },
       {
         title: "孟德爾遺傳法則、突變與生物技術",
         code: "Fc-Ⅳ-3 / Fd-Ⅳ-1",
         subDiscipline: "生物",
-        topics: ["顯隱性基因、棋盤方格機率計算與人類 ABO 血型遺傳", "性染色體（XX / XY）與色盲等性聯遺傳概念", "基因突變與基因轉殖應用"],
+        topics: ["顯隱性基因、棋盤方格機率計算與人類 ABO 血型遺傳", "性染色體（XX / XY）決定性別與遺傳諮詢概念", "基因突變與基因轉殖應用"],
         linkedNodeId: "sci-7b-1",
       },
       {

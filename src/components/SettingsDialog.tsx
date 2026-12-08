@@ -13,24 +13,6 @@ interface SettingsDialogProps {
 
 export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const { profile, updateProfile, exportBackupJson, importBackupJson } = useEdu();
-
-  const [displayName, setDisplayName] = useState(profile.displayName);
-  const [grade, setGrade] = useState(profile.grade);
-  const [district, setDistrict] = useState<ExamDistrictId>(profile.district);
-  const [targetSchool, setTargetSchool] = useState(profile.targetSchool);
-  const [capExamDate, setCapExamDate] = useState(profile.capExamDate);
-  const [geminiApiKey, setGeminiApiKey] = useState(profile.geminiApiKey);
-  const [statusMsg, setStatusMsg] = useState("");
-
-  useEffect(() => {
-    setDisplayName(profile.displayName);
-    setGrade(profile.grade);
-    setDistrict(profile.district);
-    setTargetSchool(profile.targetSchool);
-    setCapExamDate(profile.capExamDate);
-    setGeminiApiKey(profile.geminiApiKey);
-  }, [profile, open]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -45,6 +27,7 @@ export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
   // Progressive enhancement fallback for light dismiss outside <dialog>
   const pressedOutsideRef = useRef(false);
   const isOutside = (e: React.PointerEvent<HTMLDialogElement>) => {
+    if (e.target !== e.currentTarget) return false;
     const rect = e.currentTarget.getBoundingClientRect();
     return (
       e.clientX < rect.left ||
@@ -52,45 +35,6 @@ export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
       e.clientY < rect.top ||
       e.clientY > rect.bottom
     );
-  };
-
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault();
-    updateProfile({
-      displayName: displayName.trim() || "會考戰士",
-      grade,
-      district,
-      targetSchool: targetSchool.trim() || "理想第一志願",
-      capExamDate,
-      geminiApiKey: geminiApiKey.trim(),
-    });
-    setStatusMsg("設定已儲存！");
-    setTimeout(() => {
-      setStatusMsg("");
-      onClose();
-    }, 400);
-  };
-
-  const handleExport = () => {
-    const blob = new Blob([exportBackupJson()], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `cap-mastery-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    setStatusMsg("已下載學習紀錄備份檔（不含 API Key）");
-  };
-
-  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = importBackupJson(String(reader.result ?? ""));
-      setStatusMsg(result.message);
-    };
-    reader.readAsText(file);
   };
 
   return (
@@ -105,6 +49,7 @@ export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
         if (pressedOutsideRef.current && isOutside(e)) {
           dialogRef.current?.close();
         }
+        pressedOutsideRef.current = false;
       }}
       className="m-auto w-[min(92vw,34rem)] rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl"
     >
@@ -125,7 +70,72 @@ export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
         </button>
       </div>
 
-      <form onSubmit={handleSave} className="space-y-4 px-6 py-5">
+      {open && <SettingsForm onClose={() => dialogRef.current?.close()} />}
+    </dialog>
+  );
+}
+
+function SettingsForm({ onClose }: { onClose: () => void }) {
+  const { profile, updateProfile, exportBackupJson, importBackupJson } = useEdu();
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const [displayName, setDisplayName] = useState(profile.displayName);
+  const [grade, setGrade] = useState(profile.grade);
+  const [district, setDistrict] = useState<ExamDistrictId>(profile.district);
+  const [targetSchool, setTargetSchool] = useState(profile.targetSchool);
+  const [capExamDate, setCapExamDate] = useState(profile.capExamDate);
+  const [geminiApiKey, setGeminiApiKey] = useState(profile.geminiApiKey);
+  const [statusMsg, setStatusMsg] = useState<{ text: string; ok: boolean } | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    updateProfile({
+      displayName: displayName.trim() || "會考戰士",
+      grade,
+      district,
+      targetSchool: targetSchool.trim() || "理想第一志願",
+      capExamDate: capExamDate || "2027-05-15",
+      geminiApiKey: geminiApiKey.trim(),
+    });
+    setStatusMsg({ text: "設定已儲存！", ok: true });
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setStatusMsg(null);
+      onClose();
+    }, 400);
+  };
+
+  const handleExport = () => {
+    const blob = new Blob([exportBackupJson()], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `cap-mastery-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setStatusMsg({ text: "已下載學習紀錄備份檔（不含 API Key）", ok: true });
+  };
+
+  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = importBackupJson(String(reader.result ?? ""));
+      setStatusMsg({ text: result.message, ok: result.ok });
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  };
+
+  return (
+    <form onSubmit={handleSave} className="space-y-4 px-6 py-5">
         <div className="rounded-xl bg-blue-50 px-3.5 py-2.5 text-xs text-blue-800">
           目前為<strong>封閉測試全開放版（Beta Full）</strong>：六科國七～國九知識圖譜、AI 教練、英聽與寫作批改皆無限制開放。
         </div>
@@ -225,15 +235,18 @@ export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
         </div>
 
         {statusMsg && (
-          <p className="text-xs font-medium text-emerald-700" role="status">
-            {statusMsg}
+          <p
+            className={`text-xs font-medium ${statusMsg.ok ? "text-emerald-700" : "text-rose-700"}`}
+            role="status"
+          >
+            {statusMsg.text}
           </p>
         )}
 
         <div className="flex justify-end gap-2 border-t border-slate-100 pt-4">
           <button
             type="button"
-            onClick={() => dialogRef.current?.close()}
+            onClick={onClose}
             className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
             取消
@@ -246,6 +259,5 @@ export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
           </button>
         </div>
       </form>
-    </dialog>
   );
 }

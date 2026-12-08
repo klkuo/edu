@@ -212,7 +212,7 @@ export const CAP_BANK_MATH_SCI: PracticeQuestion[] = [
       "甲有兩個相同的解，乙無解",
       "甲有兩個相異的解，乙無解",
     ],
-    correctIndex: 3, // 114P_Answer Math Q13 = A
+    correctIndex: 3, // 對應 114 會考數學 Q13 概念（本題選項 D 為正解）
     explanation: "甲開根號得 $x - 4 = \\pm 3 \\Rightarrow x = 7$ 或 $1$（兩相異實解）；乙的左式平方必 $\\ge 0$，不可能等於負數 $-4$，故乙無實數解。",
     socraticHint: "任何實數的平方可能是負數嗎？檢查乙方程式右邊的 $-4$！",
   },

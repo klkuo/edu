@@ -14,20 +14,21 @@ interface MathTextProps {
  */
 export function MathText({ text, className }: MathTextProps) {
   const parts = useMemo(() => {
+    const safeText = text ?? "";
     const tokens: Array<{ type: "text" | "math"; value: string }> = [];
     const regex = /\$([^$]+)\$/g;
     let lastIndex = 0;
     let match: RegExpExecArray | null;
 
-    while ((match = regex.exec(text)) !== null) {
+    while ((match = regex.exec(safeText)) !== null) {
       if (match.index > lastIndex) {
-        tokens.push({ type: "text", value: text.slice(lastIndex, match.index) });
+        tokens.push({ type: "text", value: safeText.slice(lastIndex, match.index) });
       }
       tokens.push({ type: "math", value: match[1] });
       lastIndex = regex.lastIndex;
     }
-    if (lastIndex < text.length) {
-      tokens.push({ type: "text", value: text.slice(lastIndex) });
+    if (lastIndex < safeText.length) {
+      tokens.push({ type: "text", value: safeText.slice(lastIndex) });
     }
     return tokens;
   }, [text]);

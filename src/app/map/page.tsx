@@ -23,11 +23,25 @@ type MapViewMode = "syllabus" | "graph";
 
 function KnowledgeMapContent() {
   const searchParams = useSearchParams();
-  const initialSubject = (searchParams.get("subject") as SubjectId | "all") || "all";
+  const rawSubjectParam = searchParams.get("subject");
+  const validParamSubject: SubjectId | "all" =
+    rawSubjectParam && SUBJECTS.some((s) => s.id === rawSubjectParam)
+      ? (rawSubjectParam as SubjectId)
+      : "all";
 
   const { masteryMap } = useEdu();
   const [viewMode, setViewMode] = useState<MapViewMode>("syllabus");
-  const [selectedSubject, setSelectedSubject] = useState<SubjectId | "all">(initialSubject);
+  const [subjectOverride, setSubjectOverride] = useState<{
+    param: string | null;
+    value: SubjectId | "all";
+  } | null>(null);
+  const selectedSubject =
+    subjectOverride && subjectOverride.param === rawSubjectParam
+      ? subjectOverride.value
+      : validParamSubject;
+  const setSelectedSubject = (value: SubjectId | "all") => {
+    setSubjectOverride({ param: rawSubjectParam, value });
+  };
   const [selectedSemester, setSelectedSemester] = useState<Semester | "all">("all");
   const [searchQuery, setSearchQuery] = useState("");
 

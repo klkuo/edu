@@ -26,7 +26,7 @@ import { loadFullSubjectQuestions } from "@/lib/capBank";
 import { MathText } from "@/components/MathText";
 import { StudyDiagram } from "@/components/StudyDiagram";
 import { useEdu } from "@/lib/storage";
-import type { PracticeQuestion } from "@/types/edu";
+import type { KnowledgeNode, PracticeQuestion } from "@/types/edu";
 
 type StudyTab = "quiz" | "tutor" | "feynman";
 
@@ -34,6 +34,10 @@ function StudyRoomContent() {
   const searchParams = useSearchParams();
   const nodeId = searchParams.get("node") || "math-9a-1";
   const node = getNodeById(nodeId) ?? ALL_KNOWLEDGE_NODES[0];
+  return <StudyRoomInner key={node.id} node={node} />;
+}
+
+function StudyRoomInner({ node }: { node: KnowledgeNode }) {
   const subject = SUBJECTS.find((s) => s.id === node.subjectId);
   const deepDive = UNIT_DEEP_DIVE[node.id];
   const combinedKeyPoints = useMemo(
@@ -53,14 +57,16 @@ function StudyRoomContent() {
 
   useEffect(() => {
     let cancelled = false;
-    setQuizPage(1);
     loadFullSubjectQuestions(node.subjectId).then((list) => {
       if (!cancelled) setSubjectBank(list);
     });
     return () => {
       cancelled = true;
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
     };
-  }, [node.subjectId, node.id]);
+  }, [node.subjectId]);
 
   // Related practice questions (matching this node or same subject)
   const allRelatedQuestions = useMemo(() => {
@@ -545,7 +551,9 @@ function StudyRoomContent() {
                       <div key={q.id} className="rounded-xl border border-slate-200 p-4">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-bold text-slate-700">第 {idx + 1} 題</span>
+                            <span className="font-bold text-slate-700">
+                              第 {(Math.min(quizPage, totalQuizPages) - 1) * QUIZ_PAGE_SIZE + idx + 1} 題
+                            </span>
                             {varBadge && (
                               <span className={`rounded border px-2 py-0.5 text-[11px] font-bold ${varBadge.cls}`}>
                                 {varBadge.text}
@@ -763,7 +771,9 @@ function StudyRoomContent() {
                     <div className="font-bold">
                       {feynmanResult.passed ? "🎉 費曼檢核通過！" : "💪 差一點點，再補強看看！"}
                     </div>
-                    <p className="mt-1">{feynmanResult.feedback}</p>
+                    <p className="mt-1">
+                      <MathText text={feynmanResult.feedback} />
+                    </p>
                   </div>
                 )}
               </div>

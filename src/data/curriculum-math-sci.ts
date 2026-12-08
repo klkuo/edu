@@ -126,7 +126,7 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     keyPoints: [
       "二元一次方程式 $ax + by = c$ 在坐標平面上的圖形為一條直線。",
       "聯立方程式有唯一解＝兩直線交於一點；無解＝兩直線平行；無限多組解＝兩直線重合。",
-      "比例式 $a : b = c : d$ 可設 $a = rk, b = sk$ 簡化複雜應用題。",
+      "比例式 $a : b = r : s$（$r, s \\ne 0$）可設 $a = rk, b = sk$（$k \\ne 0$）簡化複雜應用題。",
     ],
     formulasOrRules: ["內項乘積 $=$ 外項乘積", "$y = ax + b$（$a$ 決定斜率，$b$ 為 $y$ 截距）"],
     misconceptions: [
@@ -375,7 +375,7 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     summary: "整合國中幾何所有工具的綜合戰場，會考幾乎年年必考 2～3 題。",
     keyPoints: [
       "圓心角 $=$ 所對弧度；圓周角 $=$ 所對弧度的一半；直徑所對圓周角必為 $90^\\circ$。",
-      "外心（中垂線交點，到三頂點等距）；內心（角平分線交點，到三邊等距，面積 $= \\dfrac{1}{2} r s$）；重心（中線交點，頂點到重心：重心到對邊中點 $= 2:1$）。",
+      "外心（中垂線交點，到三頂點等距）；內心（角平分線交點，到三邊等距，面積 $= \\dfrac{1}{2} r s$，其中 $s$ 為周長）；重心（中線交點，頂點到重心：重心到對邊中點 $= 2:1$）。",
       "圓外一點到圓的兩條切線段等長，且圓心到切點垂直於切線。",
     ],
     formulasOrRules: ["$\\triangle$ 面積 $= \\dfrac{1}{2} r (a+b+c)$", "重心切出 6 個等面積小三角形"],
@@ -655,7 +655,7 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     formulasOrRules: ["$H = m \\times s \\times \\Delta T$", "質量數 $=$ 質子數 $+$ 中子數"],
     misconceptions: [
       "誤以為「比熱越大吸熱後溫度上升越快」（剛好相反，比熱越大溫度變化越小！）。",
-      "誤以為冰塊融化成水的過程中溫度會上升（三態變化時吸熱用來破壞結構，溫度維持 $0^\\circ\\text{C}$ 不變）。",
+      "誤以為冰塊融化成水的過程中溫度會上升（1 大氣壓下純冰融化時吸熱用於改變物質狀態，溫度維持 $0^\\circ\\text{C}$ 不變）。",
     ],
     realLifeScenarios: [
       {
@@ -722,7 +722,7 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     keyPoints: [
       "$v\\text{-}t$ 圖中：斜率代表加速度 $a$，圖線與時間軸圍成的面積代表位移 $\\Delta x$。",
       "牛頓三大定律：慣性（合力 $= 0$ 則靜者恆靜、動者等速）；$F = ma$；作用力與反作用力（大小相等、方向相反、作用在不同物體上，不可抵銷）。",
-      "作功 $W = F \\times S$（力與位移方向平行才作功）；無阻力時動能＋位能守恆。",
+      "作功 $W = F \\times S$（力與位移方向有平行分量才作功，垂直時不作功）；僅受重力（無摩擦力或空氣阻力）時動能＋位能守恆。",
     ],
     formulasOrRules: ["$F = m \\times a$", "$W = F \\times S$", "$E_k = \\dfrac{1}{2}mv^2$，$U = mgh$"],
     misconceptions: [

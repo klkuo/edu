@@ -38,16 +38,16 @@ const DEFAULT_STATE: PersistedState = {
       score: 75,
       feynmanPassed: false,
       reviewCount: 2,
-      lastStudiedAt: new Date().toISOString(),
-      nextReviewAt: new Date(Date.now() + 3 * 86400000).toISOString(),
+      lastStudiedAt: "2026-01-01T00:00:00.000Z",
+      nextReviewAt: "2026-01-04T00:00:00.000Z",
     },
     "sci-8a-1": {
       nodeId: "sci-8a-1",
       score: 60,
       feynmanPassed: false,
       reviewCount: 1,
-      lastStudiedAt: new Date().toISOString(),
-      nextReviewAt: new Date(Date.now() + 86400000).toISOString(),
+      lastStudiedAt: "2026-01-01T00:00:00.000Z",
+      nextReviewAt: "2026-01-02T00:00:00.000Z",
     },
   },
   mistakes: [],
@@ -79,24 +79,41 @@ export function EduProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as Partial<PersistedState>;
-        setState({
-          profile: { ...DEFAULT_PROFILE, ...(parsed.profile ?? {}) },
-          masteryMap: parsed.masteryMap ?? DEFAULT_STATE.masteryMap,
-          mistakes: parsed.mistakes ?? [],
-          examAttempts: parsed.examAttempts ?? [],
-          writingSubmissions: parsed.writingSubmissions ?? [],
-          masteredVocabIds: parsed.masteredVocabIds ?? [],
-        });
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved) as Partial<PersistedState>;
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            setState({
+              profile: {
+                ...DEFAULT_PROFILE,
+                ...(parsed.profile && typeof parsed.profile === "object" && !Array.isArray(parsed.profile)
+                  ? parsed.profile
+                  : {}),
+              },
+              masteryMap:
+                parsed.masteryMap && typeof parsed.masteryMap === "object" && !Array.isArray(parsed.masteryMap)
+                  ? parsed.masteryMap
+                  : DEFAULT_STATE.masteryMap,
+              mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+              examAttempts: Array.isArray(parsed.examAttempts) ? parsed.examAttempts : [],
+              writingSubmissions: Array.isArray(parsed.writingSubmissions) ? parsed.writingSubmissions : [],
+              masteredVocabIds: Array.isArray(parsed.masteredVocabIds) ? parsed.masteredVocabIds : [],
+            });
+          }
+        }
+      } catch {
+        // ignore corrupted local storage
+      } finally {
+        if (active) setHydrated(true);
       }
-    } catch {
-      // ignore corrupted local storage
-    } finally {
-      setHydrated(true);
-    }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -234,20 +251,39 @@ export function EduProvider({ children }: { children: React.ReactNode }) {
   const importBackupJson = (raw: string) => {
     try {
       const parsed = JSON.parse(raw) as Partial<PersistedState>;
-      if (!parsed || typeof parsed !== "object") {
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
         return { ok: false, message: "JSON 格式不正確" };
+      }
+      const hasKnownKey =
+        "profile" in parsed ||
+        "masteryMap" in parsed ||
+        "mistakes" in parsed ||
+        "examAttempts" in parsed ||
+        "writingSubmissions" in parsed ||
+        "masteredVocabIds" in parsed;
+      if (!hasKnownKey) {
+        return { ok: false, message: "檔案缺少學習紀錄欄位，請確認是本系統匯出的備份檔" };
       }
       setState((prev) => ({
         profile: {
           ...prev.profile,
-          ...(parsed.profile ?? {}),
+          ...(parsed.profile && typeof parsed.profile === "object" && !Array.isArray(parsed.profile)
+            ? parsed.profile
+            : {}),
           geminiApiKey: prev.profile.geminiApiKey,
         },
-        masteryMap: parsed.masteryMap ?? prev.masteryMap,
-        mistakes: parsed.mistakes ?? prev.mistakes,
-        examAttempts: parsed.examAttempts ?? prev.examAttempts,
-        writingSubmissions: parsed.writingSubmissions ?? prev.writingSubmissions,
-        masteredVocabIds: parsed.masteredVocabIds ?? prev.masteredVocabIds,
+        masteryMap:
+          parsed.masteryMap && typeof parsed.masteryMap === "object" && !Array.isArray(parsed.masteryMap)
+            ? parsed.masteryMap
+            : prev.masteryMap,
+        mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : prev.mistakes,
+        examAttempts: Array.isArray(parsed.examAttempts) ? parsed.examAttempts : prev.examAttempts,
+        writingSubmissions: Array.isArray(parsed.writingSubmissions)
+          ? parsed.writingSubmissions
+          : prev.writingSubmissions,
+        masteredVocabIds: Array.isArray(parsed.masteredVocabIds)
+          ? parsed.masteredVocabIds
+          : prev.masteredVocabIds,
       }));
       return { ok: true, message: "學習紀錄已成功匯入！" };
     } catch {

@@ -34,28 +34,37 @@ export default function ExamCenterPage() {
   const [examYear, setExamYear] = useState<number | "all">(115);
   const [examUnitId, setExamUnitId] = useState<string>("all");
   const [examSourceFilter, setExamSourceFilter] = useState<"all" | "original" | "variation">("all");
-  const [loadedBank, setLoadedBank] = useState<PracticeQuestion[]>(() =>
-    PRACTICE_QUESTIONS.filter((q) => q.subjectId === "math")
+  const [bankBySubject, setBankBySubject] = useState<Partial<Record<SubjectId, PracticeQuestion[]>>>({});
+  const loadedBank = useMemo(
+    () => bankBySubject[examSubject] ?? PRACTICE_QUESTIONS.filter((q) => q.subjectId === examSubject),
+    [bankBySubject, examSubject]
   );
-  const [bankLoading, setBankLoading] = useState(true);
+  const bankLoading = !bankBySubject[examSubject];
   const [examPage, setExamPage] = useState(1);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const [speechRate, setSpeechRate] = useState(0.92);
 
   useEffect(() => {
+    if (bankBySubject[examSubject]) return;
     let cancelled = false;
-    setBankLoading(true);
     loadFullSubjectQuestions(examSubject).then((list) => {
       if (!cancelled) {
-        setLoadedBank(list);
-        setBankLoading(false);
+        setBankBySubject((prev) => ({ ...prev, [examSubject]: list }));
       }
     });
     return () => {
       cancelled = true;
     };
-  }, [examSubject]);
+  }, [examSubject, bankBySubject]);
+
+  useEffect(() => {
+    return () => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
 
   const subjectUnits = useMemo(() => getNodesBySubject(examSubject), [examSubject]);
 
@@ -98,6 +107,7 @@ export default function ExamCenterPage() {
   }, [submitted, examQuestions, answers]);
 
   const handleSubmitExam = () => {
+    if (examQuestions.length === 0) return;
     setSubmitted(true);
     let correct = 0;
     const weakNodes = new Set<string>();
@@ -156,7 +166,9 @@ export default function ExamCenterPage() {
   };
 
   // --- Tab 2: Placement Calculator State ---
-  const [districtId, setDistrictId] = useState<ExamDistrictId>(profile.district);
+  const [customDistrictId, setCustomDistrictId] = useState<ExamDistrictId | null>(null);
+  const districtId = customDistrictId ?? profile.district;
+  const setDistrictId = (id: ExamDistrictId) => setCustomDistrictId(id);
   const [subjectLevels, setSubjectLevels] = useState<Record<string, CapLevel>>({
     chinese: "A",
     english: "A",
@@ -193,6 +205,7 @@ export default function ExamCenterPage() {
     const reader = new FileReader();
     reader.onload = () => setPhotoDataUrl(String(reader.result ?? ""));
     reader.readAsDataURL(file);
+    e.target.value = "";
   };
 
   const handleGradeSubmit = async (e: React.FormEvent) => {
@@ -442,6 +455,11 @@ export default function ExamCenterPage() {
                   )}
                 </div>
 
+                {examQuestions.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
+                    此篩選條件下尚無符合的題目，請切換年份、108 課綱單元或題型篩選！
+                  </div>
+                ) : (
                 <div className="space-y-4">
                   {pagedExamQuestions.map((q, idx) => {
                     const sub = SUBJECTS.find((s) => s.id === q.subjectId);
@@ -563,10 +581,11 @@ export default function ExamCenterPage() {
                 );
               })}
             </div>
+                )}
               </>
             )}
 
-            {!submitted && (
+            {!submitted && !bankLoading && examQuestions.length > 0 && (
               <div className="mt-6 flex items-center justify-between rounded-xl bg-slate-50 p-4">
                 <span className="text-xs text-slate-600">
                   已作答 {Object.keys(answers).length} / {examQuestions.length} 題
