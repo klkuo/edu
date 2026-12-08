@@ -1,6 +1,8 @@
 import type { PracticeQuestion } from "@/types/edu";
+import { CAP_BANK_MATH_SCI } from "./cap-past-bank-math-sci";
+import { CAP_BANK_LANG_SOC } from "./cap-past-bank-lang-soc";
 
-export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
+const CORE_PRACTICE_QUESTIONS: PracticeQuestion[] = [
   // 數學
   {
     id: "q-math-1",
@@ -453,6 +455,12 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     explanation: "新型引導寫作重點在於「解讀資訊＋獨立思辨」，照抄數據最高多停在 3～4 級分，結合自身觀察與省思才能展現立意深度。",
     socraticHint: "閱卷老師已經看過題本上的圖表了，他最想看到的是你照抄數字，還是你的「觀點與省思」？",
   },
+];
+
+export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
+  ...CAP_BANK_MATH_SCI,
+  ...CAP_BANK_LANG_SOC,
+  ...CORE_PRACTICE_QUESTIONS,
 ];
 
 export const WRITING_PROMPTS = [

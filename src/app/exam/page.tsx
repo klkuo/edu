@@ -30,14 +30,22 @@ export default function ExamCenterPage() {
 
   // --- Tab 1: Mock Exam State ---
   const [examSubject, setExamSubject] = useState<SubjectId | "all">("all");
+  const [examYear, setExamYear] = useState<number | "all">("all");
+  const [examSourceFilter, setExamSourceFilter] = useState<"all" | "original" | "variation">("all");
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const [speechRate, setSpeechRate] = useState(0.92);
 
   const examQuestions = useMemo(() => {
-    if (examSubject === "all") return PRACTICE_QUESTIONS;
-    return PRACTICE_QUESTIONS.filter((q) => q.subjectId === examSubject);
-  }, [examSubject]);
+    return PRACTICE_QUESTIONS.filter((q) => {
+      if (examSubject !== "all" && q.subjectId !== examSubject) return false;
+      if (examYear !== "all" && q.capYear !== examYear) return false;
+      if (examSourceFilter === "original" && q.sourceType !== "cap_past") return false;
+      if (examSourceFilter === "variation" && (!q.variationType || q.variationType === "original"))
+        return false;
+      return true;
+    });
+  }, [examSubject, examYear, examSourceFilter]);
 
   const examResult = useMemo(() => {
     if (!submitted) return null;
@@ -211,47 +219,95 @@ export default function ExamCenterPage() {
         <div className="p-5 sm:p-6">
           {/* TAB 1: MOCK EXAM */}
           <div role="tabpanel" aria-labelledby="exam-tab-mock" hidden={activeTab !== "mock"}>
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => resetExam("all")}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                    examSubject === "all"
-                      ? "bg-slate-900 text-white"
-                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                  }`}
-                >
-                  五科綜合 ({PRACTICE_QUESTIONS.length} 題)
-                </button>
-                {SUBJECTS.filter((s) => s.id !== "writing").map((sub) => (
+            <div className="mb-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-2">
                   <button
-                    key={sub.id}
                     type="button"
-                    onClick={() => resetExam(sub.id)}
+                    onClick={() => resetExam("all")}
                     className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                      examSubject === sub.id
-                        ? "bg-blue-600 text-white"
+                      examSubject === "all"
+                        ? "bg-slate-900 text-white"
                         : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                     }`}
                   >
-                    {sub.name}
+                    五科綜合 ({PRACTICE_QUESTIONS.length} 題)
                   </button>
-                ))}
+                  {SUBJECTS.filter((s) => s.id !== "writing").map((sub) => (
+                    <button
+                      key={sub.id}
+                      type="button"
+                      onClick={() => resetExam(sub.id)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                        examSubject === sub.id
+                          ? "bg-blue-600 text-white"
+                          : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                      }`}
+                    >
+                      {sub.name}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2 text-xs text-slate-600">
+                  <span>英聽語速：</span>
+                  {[0.8, 0.92, 1.1].map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => setSpeechRate(r)}
+                      className={`rounded px-2 py-1 font-medium ${
+                        speechRate === r ? "bg-blue-100 text-blue-800" : "bg-slate-100"
+                      }`}
+                    >
+                      {r}x
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-slate-600">
-                <span>英聽語速：</span>
-                {[0.8, 0.92, 1.1].map((r) => (
+              <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 text-xs">
+                <span className="font-semibold text-slate-500">年份：</span>
+                {(["all", 115, 114, 113, 112] as const).map((yr) => (
                   <button
-                    key={r}
+                    key={String(yr)}
                     type="button"
-                    onClick={() => setSpeechRate(r)}
-                    className={`rounded px-2 py-1 font-medium ${
-                      speechRate === r ? "bg-blue-100 text-blue-800" : "bg-slate-100"
+                    onClick={() => {
+                      setExamYear(yr);
+                      setAnswers({});
+                      setSubmitted(false);
+                    }}
+                    className={`rounded-lg px-2.5 py-1 font-medium ${
+                      examYear === yr
+                        ? "bg-indigo-600 text-white"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                     }`}
                   >
-                    {r}x
+                    {yr === "all" ? "全部年份" : `${yr} 年`}
+                  </button>
+                ))}
+
+                <span className="ml-2 font-semibold text-slate-500">題型：</span>
+                {[
+                  { id: "all" as const, label: "真題＋變化題" },
+                  { id: "original" as const, label: "🏷️ 僅歷屆真題" },
+                  { id: "variation" as const, label: "🔄 僅變化類似題" },
+                ].map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => {
+                      setExamSourceFilter(f.id);
+                      setAnswers({});
+                      setSubmitted(false);
+                    }}
+                    className={`rounded-lg px-2.5 py-1 font-medium ${
+                      examSourceFilter === f.id
+                        ? "bg-emerald-600 text-white"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    }`}
+                  >
+                    {f.label}
                   </button>
                 ))}
               </div>
@@ -319,8 +375,19 @@ export default function ExamCenterPage() {
                           {sub?.name}
                         </span>
                         {q.capYear && (
-                          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-600">
-                            {q.capYear} 會考概念
+                          <span className="rounded bg-blue-50 px-1.5 py-0.5 font-semibold text-blue-700">
+                            {q.capQuestionNo
+                              ? `${q.capYear} 會考 第 ${q.capQuestionNo} 題`
+                              : `${q.capYear} 變化延伸`}
+                          </span>
+                        )}
+                        {q.variationType && q.variationType !== "original" && (
+                          <span className="rounded bg-violet-50 px-1.5 py-0.5 font-semibold text-violet-700">
+                            {q.variationType === "number_swap"
+                              ? "🔄 數據變換"
+                              : q.variationType === "trap_reverse"
+                              ? "⚠️ 反向陷阱"
+                              : "🌟 情境延伸"}
                           </span>
                         )}
                       </div>

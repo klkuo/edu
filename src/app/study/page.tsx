@@ -36,13 +36,26 @@ function StudyRoomContent() {
   const mastery = masteryMap[node.id];
 
   const [activeTab, setActiveTab] = useState<StudyTab>("quiz");
+  const [quizFilter, setQuizFilter] = useState<"all" | "original" | "variation">("all");
 
   // Related practice questions (matching this node or same subject)
-  const relatedQuestions = useMemo(() => {
+  const allRelatedQuestions = useMemo(() => {
     const exact = PRACTICE_QUESTIONS.filter((q) => q.nodeIds.includes(node.id));
     if (exact.length > 0) return exact;
-    return PRACTICE_QUESTIONS.filter((q) => q.subjectId === node.subjectId).slice(0, 2);
+    return PRACTICE_QUESTIONS.filter((q) => q.subjectId === node.subjectId).slice(0, 3);
   }, [node.id, node.subjectId]);
+
+  const relatedQuestions = useMemo(() => {
+    if (quizFilter === "original") {
+      return allRelatedQuestions.filter((q) => q.sourceType === "cap_past");
+    }
+    if (quizFilter === "variation") {
+      return allRelatedQuestions.filter(
+        (q) => q.variationType && q.variationType !== "original"
+      );
+    }
+    return allRelatedQuestions;
+  }, [allRelatedQuestions, quizFilter]);
 
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [checkedQuestions, setCheckedQuestions] = useState<Record<string, boolean>>({});
@@ -367,25 +380,78 @@ function StudyRoomContent() {
           <div className="p-5">
             {/* Tab 1: Quiz */}
             <div role="tabpanel" aria-labelledby="tab-quiz" hidden={activeTab !== "quiz"}>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    { id: "all" as const, label: `全部 (${allRelatedQuestions.length})` },
+                    {
+                      id: "original" as const,
+                      label: `🏷️ 歷屆真題 (${allRelatedQuestions.filter((q) => q.sourceType === "cap_past").length})`,
+                    },
+                    {
+                      id: "variation" as const,
+                      label: `🔄 變化類似題 (${allRelatedQuestions.filter((q) => q.variationType && q.variationType !== "original").length})`,
+                    },
+                  ].map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setQuizFilter(f.id)}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                        quizFilter === f.id
+                          ? "bg-slate-900 text-white"
+                          : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div className="space-y-5">
                 {relatedQuestions.length === 0 ? (
-                  <p className="text-sm text-slate-500">本段落尚無題目，請直接使用費曼檢核或 AI 家教出題練習！</p>
+                  <p className="text-sm text-slate-500">此篩選條件下尚無題目，請切換回「全部」練習！</p>
                 ) : (
                   relatedQuestions.map((q, idx) => {
                     const chosen = selectedAnswers[q.id];
                     const checked = checkedQuestions[q.id];
                     const isCorrect = chosen === q.correctIndex;
+                    const varBadge =
+                      q.variationType === "number_swap"
+                        ? { text: "🔄 數據／條件變化", cls: "bg-violet-50 text-violet-700 border-violet-200" }
+                        : q.variationType === "trap_reverse"
+                        ? { text: "⚠️ 反向陷阱變體", cls: "bg-amber-50 text-amber-800 border-amber-200" }
+                        : q.variationType === "context_shift"
+                        ? { text: "🌟 生活情境變化", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" }
+                        : q.sourceType === "cap_past"
+                        ? {
+                            text: q.capQuestionNo
+                              ? `🏷️ ${q.capYear} 會考 第 ${q.capQuestionNo} 題`
+                              : `🏷️ ${q.capYear ?? ""} 會考概念題`,
+                            cls: "bg-blue-50 text-blue-700 border-blue-200",
+                          }
+                        : null;
                     return (
                       <div key={q.id} className="rounded-xl border border-slate-200 p-4">
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="font-bold text-slate-700">
-                            檢核題 {idx + 1}
-                            {q.capYear ? `（${q.capYear} 會考概念）` : ""}
-                          </span>
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-bold text-slate-700">第 {idx + 1} 題</span>
+                            {varBadge && (
+                              <span className={`rounded border px-2 py-0.5 text-[11px] font-bold ${varBadge.cls}`}>
+                                {varBadge.text}
+                              </span>
+                            )}
+                          </div>
                           <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-600">
                             難度 {q.difficulty}
                           </span>
                         </div>
+                        {q.variationLabel && (
+                          <div className="mt-1.5 text-[11px] font-medium text-indigo-700">
+                            {q.variationLabel}
+                          </div>
+                        )}
 
                         {q.audioTranscript && (
                           <button

@@ -16,12 +16,18 @@ export interface SubjectMeta {
   subDisciplines?: string[];
 }
 
+export type VariationType = 'original' | 'number_swap' | 'trap_reverse' | 'context_shift';
+
 export interface PracticeQuestion {
   id: string;
   subjectId: SubjectId;
   nodeIds: string[];
   sourceType: 'practice' | 'cap_past' | 'mock';
   capYear?: number;
+  capQuestionNo?: number;
+  variationType?: VariationType;
+  variationLabel?: string;
+  parentQuestionId?: string;
   difficulty: 'A' | 'B' | 'C';
   stem: string;
   options: [string, string, string, string];
