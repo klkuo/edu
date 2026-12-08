@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { getNodeById } from "@/data/curriculum";
 import { SUBJECTS } from "@/data/subjects";
+import { MathText } from "@/components/MathText";
 import { useEdu } from "@/lib/storage";
 import type { SubjectId } from "@/types/edu";
 
@@ -180,7 +181,9 @@ export default function MistakesPage() {
                   </button>
                 </div>
 
-                <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-900">{m.stem}</p>
+                <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-900">
+                  <MathText text={m.stem} />
+                </p>
 
                 {m.imageDataUrl && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -194,17 +197,17 @@ export default function MistakesPage() {
                 <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <div className="rounded-xl bg-rose-50 px-3 py-2 text-xs text-rose-900">
                     <strong>當時錯答：</strong>
-                    {m.userWrongAnswer}
+                    <MathText text={m.userWrongAnswer} />
                   </div>
                   <div className="rounded-xl bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
                     <strong>正確答案：</strong>
-                    {m.correctAnswer}
+                    <MathText text={m.correctAnswer} />
                   </div>
                 </div>
 
                 <div className="mt-3 rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
                   <strong>解析與反思：</strong>
-                  {m.explanation}
+                  <MathText text={m.explanation} />
                 </div>
 
                 {!m.resolved && (

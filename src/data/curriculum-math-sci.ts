@@ -12,17 +12,22 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     title: "負數四則運算、絕對值與科學記號",
     summary: "建立數線距離感與大數／微數的科學記號表示法，這是國中三年所有代數與理化計算的地基。",
     keyPoints: [
-      "絕對值 |a - b| 的幾何意義是數線上 a 與 b 兩點的距離。",
-      "科學記號標準格式：a × 10^n，其中 1 ≤ a < 10 且 n 為整數。",
+      "絕對值 $|a - b|$ 的幾何意義是數線上 $a$ 與 $b$ 兩點的距離。",
+      "科學記號標準格式：$a \\times 10^n$，其中 $1 \\le a < 10$ 且 $n$ 為整數。",
       "乘除時先處理係數再合併指數；加減時需先化為相同次方。",
     ],
-    formulasOrRules: ["|a - b| = 數線上距離", "10^m × 10^n = 10^(m+n)", "a × 10^n (1 ≤ a < 10)"],
+    formulasOrRules: [
+      "$|a - b| =$ 數線上距離",
+      "$10^m \\times 10^n = 10^{m+n}$",
+      "$a \\times 10^n \\ (1 \\le a < 10)$",
+    ],
     misconceptions: [
-      "常誤寫成 12 × 10^5（係數必須小於 10，應為 1.2 × 10^6）。",
-      "負數偶次方 (-2)^2 = 4，但 -2^2 = -4，括號位置決定正負號。",
+      "常誤寫成 $12 \\times 10^5$（係數必須小於 $10$，應為 $1.2 \\times 10^6$）。",
+      "負數偶次方 $(-2)^2 = 4$，但 $-2^2 = -4$，括號位置決定正負號。",
     ],
     capFrequency: "high",
-    feynmanPrompt: "請用自己的話解釋：為什麼科學記號規定前面的數字 a 一定要介於 1 和 10 之間？以及 (-3)^2 和 -3^2 差在哪？",
+    feynmanPrompt:
+      "請用自己的話解釋：為什麼科學記號規定前面的數字 $a$ 一定要介於 $1$ 和 $10$ 之間？以及 $(-3)^2$ 和 $-3^2$ 差在哪？",
     feynmanKeywords: ["唯一", "位數", "10", "括號", "負號"],
     edges: [
       { targetId: "math-7a-2", type: "extension", reason: "熟悉負數運算後才能順利解一元一次方程式" },
@@ -94,17 +99,22 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     title: "乘法公式、方根運算與畢氏定理",
     summary: "八上核心樞紐：乘法公式與因式分解打通二次方程式，畢氏定理連結幾何與坐標距離。",
     keyPoints: [
-      "熟記三大乘法公式：(a±b)² = a² ± 2ab + b²、(a+b)(a-b) = a² - b²。",
-      "直角三角形兩股平方和等於斜邊平方：a² + b² = c²，常用畢氏數 (3,4,5)、(5,12,13)、(7,24,25)、(8,15,17)。",
+      "熟記三大乘法公式：$(a \\pm b)^2 = a^2 \\pm 2ab + b^2$、$(a+b)(a-b) = a^2 - b^2$。",
+      "直角三角形兩股平方和等於斜邊平方：$a^2 + b^2 = c^2$，常用畢氏數 $(3,4,5)$、$(5,12,13)$、$(7,24,25)$、$(8,15,17)$。",
       "因式分解順序：先提公因式 → 再看乘法公式 → 最後十字交乘法。",
     ],
-    formulasOrRules: ["a² - b² = (a+b)(a-b)", "a² + b² = c²", "兩點距離 = √[(x₁-x₂)² + (y₁-y₂)²]"],
+    formulasOrRules: [
+      "$a^2 - b^2 = (a+b)(a-b)$",
+      "$a^2 + b^2 = c^2$",
+      "兩點距離 $= \\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}$",
+    ],
     misconceptions: [
-      "常錯寫 √(a² + b²) = a + b（根號不能直接拆加減！）。",
+      "常錯寫 $\\sqrt{a^2 + b^2} = a + b$（根號不能直接拆加減！）。",
       "誤以為題目給的兩邊一定是兩股，忘記檢查是否為斜邊。",
     ],
     capFrequency: "high",
-    feynmanPrompt: "請解釋為什麼 √(3² + 4²) 不是 3 + 4 = 7，並說說畢氏定理怎麼幫我們算出坐標平面上兩點的距離？",
+    feynmanPrompt:
+      "請解釋為什麼 $\\sqrt{3^2 + 4^2}$ 不是 $3 + 4 = 7$，並說說畢氏定理怎麼幫我們算出坐標平面上兩點的距離？",
     feynmanKeywords: ["平方", "直角三角形", "斜邊", "5", "坐標"],
     edges: [
       { targetId: "math-7a-2", type: "prerequisite", reason: "分配律與移項法則為多項式運算基礎" },
@@ -126,13 +136,13 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
       "判別式 D = b² - 4ac：D > 0 兩相異實根；D = 0 重根；D < 0 無實數解。",
       "兩根之和與積的概念可快速驗算解是否正確。",
     ],
-    formulasOrRules: ["x = [-b ± √(b² - 4ac)] / 2a", "D = b² - 4ac"],
+    formulasOrRules: ["$x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$", "$D = b^2 - 4ac$"],
     misconceptions: [
-      "等號兩邊直接同除以 x（會把 x = 0 的解弄丟！應移項提出公因式 x）。",
-      "忘記先把方程式整理成 ax² + bx + c = 0 才套公式解。",
+      "等號兩邊直接同除以 $x$（會把 $x = 0$ 的解弄丟！應移項提出公因式 $x$）。",
+      "忘記先把方程式整理成 $ax^2 + bx + c = 0$ 才套公式解。",
     ],
     capFrequency: "high",
-    feynmanPrompt: "解 x² = 5x 時，為什麼不能直接兩邊同除以 x 得到 x = 5？正確做法是什麼？",
+    feynmanPrompt: "解 $x^2 = 5x$ 時，為什麼不能直接兩邊同除以 $x$ 得到 $x = 5$？正確做法是什麼？",
     feynmanKeywords: ["0", "遺漏", "移項", "公因式"],
     edges: [
       { targetId: "math-8a-1", type: "prerequisite", reason: "依賴乘法公式、因式分解與平方根觀念" },
@@ -204,11 +214,11 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     title: "圓心角、圓周角、切線與外心／內心／重心",
     summary: "整合國中幾何所有工具的綜合戰場，會考幾乎年年必考 2～3 題。",
     keyPoints: [
-      "圓心角 = 所對弧度；圓周角 = 所對弧度的一半；直徑所對圓周角必為 90°。",
-      "外心（中垂線交點，到三頂點等距）；內心（角平分線交點，到三邊等距，面積 = ½ r s）；重心（中線交點，頂點到重心：重心到對邊中點 = 2:1）。",
+      "圓心角 = 所對弧度；圓周角 = 所對弧度的一半；直徑所對圓周角必為 $90^\\circ$。",
+      "外心（中垂線交點，到三頂點等距）；內心（角平分線交點，到三邊等距，面積 $= \\dfrac{1}{2} r s$）；重心（中線交點，頂點到重心：重心到對邊中點 $= 2:1$）。",
       "圓外一點到圓的兩條切線段等長，且圓心到切點垂直於切線。",
     ],
-    formulasOrRules: ["△面積 = ½ × r × (a+b+c)", "重心切出 6 個等面積小三角形"],
+    formulasOrRules: ["$\\triangle$ 面積 $= \\dfrac{1}{2} r (a+b+c)$", "重心切出 6 個等面積小三角形"],
     misconceptions: [
       "常把外心與內心的作圖線搞混（記法：外心看頂點→中垂線；內心看邊→角平分線）。",
       "鈍角三角形的外心落在三角形外部，直角三角形外心在斜邊中點。",
@@ -231,17 +241,17 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     title: "拋物線頂點極值、盒狀圖與古典機率",
     summary: "九下壓軸：用二次函數求生活最大利潤／最高點，用盒狀圖與機率解讀資料素養題。",
     keyPoints: [
-      "頂點式 y = a(x - h)² + k：頂點為 (h, k)，對稱軸 x = h；a > 0 開口向上有最小值 k，a < 0 開口向下有最大值 k。",
-      "四分位距 IQR = Q₃ - Q₁，盒狀圖中每個區間各佔全體資料約 25%。",
-      "古典機率 P = 符合事件數 / 所有等可能結果數，可用樹狀圖或表格避免漏算。",
+      "頂點式 $y = a(x - h)^2 + k$：頂點為 $(h, k)$，對稱軸 $x = h$；$a > 0$ 開口向上有最小值 $k$，$a < 0$ 開口向下有最大值 $k$。",
+      "四分位距 $\\text{IQR} = Q_3 - Q_1$，盒狀圖中每個區間各佔全體資料約 25%。",
+      "古典機率 $P = \\dfrac{\\text{符合事件數}}{\\text{所有等可能結果數}}$，可用樹狀圖或表格避免漏算。",
     ],
-    formulasOrRules: ["y = a(x - h)² + k", "IQR = Q₃ - Q₁"],
+    formulasOrRules: ["$y = a(x - h)^2 + k$", "$\\text{IQR} = Q_3 - Q_1$"],
     misconceptions: [
-      "看到 y = (x + 3)² - 2 誤以為頂點是 (3, -2)，其實是 (-3, -2)。",
+      "看到 $y = (x + 3)^2 - 2$ 誤以為頂點是 $(3, -2)$，其實是 $(-3, -2)$。",
       "誤以為盒狀圖箱子越長代表人數越多（其實人數比例都是 25%，箱子長代表資料越分散）。",
     ],
     capFrequency: "high",
-    feynmanPrompt: "在盒狀圖裡，如果 Q₁ 到 Q₂ 這一段特別長，代表這群人「人數特別多」還是「分數特別分散」？為什麼？",
+    feynmanPrompt: "在盒狀圖裡，如果 $Q_1$ 到 $Q_2$ 這一段特別長，代表這群人「人數特別多」還是「分數特別分散」？為什麼？",
     feynmanKeywords: ["25%", "分散", "四分之一", "差距"],
     edges: [
       { targetId: "math-8a-2", type: "prerequisite", reason: "將一般式化為頂點式需要八上的配方法" },
@@ -293,7 +303,7 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     formulasOrRules: ["Aa × Aa ⇒ 表現型 3 顯 : 1 隱", "能量傳遞效率 ≈ 10%"],
     misconceptions: [
       "忘記人類體細胞有 23 對（46 條）染色體，但生殖細胞只有 23 條不成對。",
-      "誤以為第一胎生男生，第二胎生女生的機率就會大於 1/2（每胎獨立事件皆為 1/2）。",
+      "誤以為第一胎生男生，第二胎生女生的機率就會大於 $\\dfrac{1}{2}$（每胎獨立事件皆為 $\\dfrac{1}{2}$）。",
     ],
     capFrequency: "high",
     feynmanPrompt: "請解釋「細胞分裂」和「減數分裂」在染色體數量變化上有什麼不同？為什麼配子一定要減半？",
@@ -313,11 +323,11 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     title: "密度計算、波與光學成像、比熱熱平衡",
     summary: "八上物理入門三大支柱：密度、光學透鏡成像與熱量 H = m × s × ΔT，會考實驗題必備。",
     keyPoints: [
-      "密度 D = M / V：同種純物質在固定溫度下密度為定值，與質量大小無關。",
-      "凸透鏡成像口訣：物在 2F 外→縮小倒立實像；2F 上→等大倒立實像；F~2F→放大倒立實像；F 內→放大正立虛像。",
-      "熱平衡無熱量散失時：H吸 = H放，即 m₁s₁ΔT₁ = m₂s₂ΔT₂。",
+      "密度 $D = \\dfrac{M}{V}$：同種純物質在固定溫度下密度為定值，與質量大小無關。",
+      "凸透鏡成像口訣：物在 $2F$ 外→縮小倒立實像；$2F$ 上→等大倒立實像；$F\\sim 2F$→放大倒立實像；$F$ 內→放大正立虛像。",
+      "熱平衡無熱量散失時：$H_{\\text{吸}} = H_{\\text{放}}$，即 $m_1 s_1 \\Delta T_1 = m_2 s_2 \\Delta T_2$。",
     ],
-    formulasOrRules: ["D = M / V", "H = m × s × ΔT", "v = f × λ"],
+    formulasOrRules: ["$D = \\dfrac{M}{V}$", "$H = m \\times s \\times \\Delta T$", "$v = f \\times \\lambda$"],
     misconceptions: [
       "誤以為把一塊鐵切一半，它的密度也會變一半（密度是物質特性，不變！）。",
       "比熱越大代表「越難升溫也越難降溫」，不是「吸熱越多溫度越高」。",
@@ -344,7 +354,11 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
       "pH = -log[H⁺]：pH 每差 1，氫離子濃度差 10 倍；酸鹼中和為放熱反應（H⁺ + OH⁻ → H₂O）。",
       "浮力 B = 排開液體重 = V排 × D液；浮體時 B = 物重 W；沉體時 B < W。",
     ],
-    formulasOrRules: ["莫耳數 n = 質量 / 分子量", "B = V排 × D液", "P = F / A = h × D"],
+    formulasOrRules: [
+      "莫耳數 $n = \\dfrac{\\text{質量}}{\\text{分子量}}$",
+      "$B = V_{\\text{排}} \\times D_{\\text{液}}$",
+      "$P = \\dfrac{F}{A} = h \\times D$",
+    ],
     misconceptions: [
       "誤以為浮體沉入越深浮力越大，其實完全沒入成為沉體後，排開體積不變，浮力就不再增加。",
       "稀釋強酸（如鹽酸）時，不管加多少水，pH 值只會趨近 7，絕對不會變成鹼性（>7）。",
@@ -353,7 +367,7 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     feynmanPrompt: "一艘鐵船和一塊同樣重量的實心鐵塊丟進水裡，為什麼鐵船會浮起來、鐵塊會沉下去？請用「排開水的體積」解釋。",
     feynmanKeywords: ["浮力", "排開", "體積", "物重", "密度"],
     edges: [
-      { targetId: "sci-8a-1", type: "prerequisite", reason: "浮力與液體壓力直接建立在密度 D = M/V 概念上" },
+      { targetId: "sci-8a-1", type: "prerequisite", reason: "浮力與液體壓力直接建立在密度 $D = \\dfrac{M}{V}$ 概念上" },
       { targetId: "sci-9a-1", type: "extension", reason: "受力平衡觀念直接銜接九上牛頓運動定律與功與能" },
     ],
   },
@@ -371,7 +385,7 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
       "牛頓三大定律：慣性（合力=0 則靜者恆靜、動者等速）；F = ma；作用力與反作用力（大小相等、方向相反、作用在不同物體上，不可抵銷）。",
       "作功 W = F × S（力與位移方向平行才作功）；無阻力時動能＋位能守恆。",
     ],
-    formulasOrRules: ["F = m × a", "W = F × S", "Ek = ½mv²，U = mgh"],
+    formulasOrRules: ["$F = m \\times a$", "$W = F \\times S$", "$E_k = \\dfrac{1}{2}mv^2$，$U = mgh$"],
     misconceptions: [
       "把「作用力與反作用力」和「兩力平衡」搞混（兩力平衡作用在同一物體上才可抵銷）。",
       "誤以為物體在移動就一定有淨力作用（等速度運動合力為 0！）。",
@@ -395,11 +409,11 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     title: "歐姆定律、電功率、台灣板塊地震與季風天文",
     summary: "九下壓軸結合電學生活計算與台灣最常考的地科素養題（地震帶、梅雨颱風、日月食月相）。",
     keyPoints: [
-      "歐姆定律 V = IR；電功率 P = IV = I²R = V²/R；一度電 = 1 千瓦 × 1 小時。",
+      "歐姆定律 $V = IR$；電功率 $P = IV = I^2 R = \\dfrac{V^2}{R}$；一度電 $= 1$ 千瓦 $\\times 1$ 小時。",
       "台灣位於歐亞板塊與菲律賓海板塊聚合交界處，花東縱谷為板塊縫合線。",
       "日食必發生於農曆初一（朔，月在日地之間）；月食必發生於農曆十五（望，地在日月之間）。",
     ],
-    formulasOrRules: ["V = I × R", "P = I × V", "1 度電 = 1 kWh = 3.6 × 10⁶ J"],
+    formulasOrRules: ["$V = I \\times R$", "$P = I \\times V = \\dfrac{V^2}{R}$", "$1$ 度電 $= 1\\text{ kWh} = 3.6 \\times 10^6\\text{ J}$"],
     misconceptions: [
       "混淆串聯與並聯特性（家用電器是並聯，電壓皆 110V；開越多電器總電流越大，易跳電）。",
       "誤以為台灣夏天吹東北季風（夏天吹西南季風、冬天吹東北季風）。",

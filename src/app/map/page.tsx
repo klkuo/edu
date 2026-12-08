@@ -15,6 +15,7 @@ import {
 import { ALL_KNOWLEDGE_NODES, getNodeById } from "@/data/curriculum";
 import { FULL_SYLLABUS } from "@/data/syllabus";
 import { SEMESTERS, SUBJECTS } from "@/data/subjects";
+import { MathText } from "@/components/MathText";
 import { useEdu } from "@/lib/storage";
 import type { Semester, SubjectId } from "@/types/edu";
 
@@ -286,9 +287,11 @@ function KnowledgeMapContent() {
                                 )}
                               </div>
 
-                              <ul className="mt-2 space-y-1 pl-4 text-xs leading-relaxed text-slate-600 list-disc">
+                              <ul className="mt-2 space-y-1.5 pl-4 text-xs leading-relaxed text-slate-600 list-disc">
                                 {ch.topics.map((topic, ti) => (
-                                  <li key={ti}>{topic}</li>
+                                  <li key={ti}>
+                                    <MathText text={topic} />
+                                  </li>
                                 ))}
                               </ul>
                             </div>

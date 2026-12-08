@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 import { EduProvider } from "@/lib/storage";
 import { Navbar } from "@/components/Navbar";

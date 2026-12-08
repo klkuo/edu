@@ -17,6 +17,7 @@ import { getNodeById } from "@/data/curriculum";
 import { PRACTICE_QUESTIONS, WRITING_PROMPTS } from "@/data/questions";
 import { CAP_LEVELS, EXAM_DISTRICTS, SUBJECTS, scoreToCapLevel } from "@/data/subjects";
 import { gradeWritingOrMath } from "@/lib/ai";
+import { MathText } from "@/components/MathText";
 import { useEdu } from "@/lib/storage";
 import type { CapLevel, ExamDistrictId, SubjectId } from "@/types/edu";
 
@@ -342,7 +343,9 @@ export default function ExamCenterPage() {
                       </div>
                     )}
 
-                    <p className="mt-2.5 text-sm font-medium leading-relaxed text-slate-900">{q.stem}</p>
+                    <p className="mt-2.5 text-sm font-medium leading-relaxed text-slate-900">
+                      <MathText text={q.stem} />
+                    </p>
 
                     <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {q.options.map((opt, oi) => {
@@ -366,7 +369,9 @@ export default function ExamCenterPage() {
                             className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-left text-sm transition ${style}`}
                           >
                             <span className="font-bold">{String.fromCharCode(65 + oi)}.</span>
-                            <span>{opt}</span>
+                            <span>
+                              <MathText text={opt} />
+                            </span>
                           </button>
                         );
                       })}
@@ -375,7 +380,7 @@ export default function ExamCenterPage() {
                     {submitted && (
                       <div className="mt-3 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
                         <strong className="text-slate-900">詳解：</strong>
-                        {q.explanation}
+                        <MathText text={q.explanation} />
                         {q.audioTranscript && (
                           <div className="mt-1.5 text-slate-500">
                             <strong>英聽原文：</strong>

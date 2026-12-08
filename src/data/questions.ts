@@ -10,9 +10,15 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     capYear: 112,
     difficulty: "B",
     stem: "某晶片廠測得單一元件寬度為 0.0000045 公尺，若以科學記號表示，下列何者正確？",
-    options: ["4.5 × 10⁻⁶ 公尺", "45 × 10⁻⁷ 公尺", "0.45 × 10⁻⁵ 公尺", "4.5 × 10⁻⁵ 公尺"],
+    options: [
+      "$4.5 \\times 10^{-6}$ 公尺",
+      "$45 \\times 10^{-7}$ 公尺",
+      "$0.45 \\times 10^{-5}$ 公尺",
+      "$4.5 \\times 10^{-5}$ 公尺",
+    ],
     correctIndex: 0,
-    explanation: "科學記號格式為 a × 10^n，其中 1 ≤ a < 10。將 0.0000045 的小數點向右移 6 位得 4.5，因此為 4.5 × 10⁻⁶。",
+    explanation:
+      "科學記號格式為 $a \\times 10^n$，其中 $1 \\le a < 10$。將 $0.0000045$ 的小數點向右移 $6$ 位得 $4.5$，因此為 $4.5 \\times 10^{-6}$。",
     socraticHint: "先檢查哪幾個選項前面的係數滿足「大於等於 1 且小於 10」，再數小數點向右移動了幾位！",
   },
   {
@@ -35,10 +41,11 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     sourceType: "practice",
     difficulty: "B",
     stem: "一直角三角形兩股長分別為 6 公分與 8 公分，則其斜邊長為何？",
-    options: ["10 公分", "12 公分", "14 公分", "√28 公分"],
+    options: ["10 公分", "12 公分", "14 公分", "$\\sqrt{28}$ 公分"],
     correctIndex: 0,
-    explanation: "由畢氏定理：斜邊 = √(6² + 8²) = √(36 + 64) = √100 = 10 公分（也是常見畢氏數 3-4-5 的 2 倍）。",
-    socraticHint: "記得 6 和 8 是「兩股」，套用 a² + b² = c²，或想想常見的 3-4-5 直角三角形！",
+    explanation:
+      "由畢氏定理：斜邊 $= \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$ 公分（也是常見畢氏數 $3\\text{-}4\\text{-}5$ 的 $2$ 倍）。",
+    socraticHint: "記得 6 和 8 是「兩股」，套用 $a^2 + b^2 = c^2$，或想想常見的 3-4-5 直角三角形！",
   },
   {
     id: "q-math-4",
@@ -47,8 +54,8 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     sourceType: "cap_past",
     capYear: 111,
     difficulty: "A",
-    stem: "解一元二次方程式 x² - 6x = 0，其解為何？",
-    options: ["x = 0 或 x = 6", "x = 6", "x = -6 或 x = 0", "x = ±√6"],
+    stem: "解一元二次方程式 $x^2 - 6x = 0$，其解為何？",
+    options: ["$x = 0$ 或 $x = 6$", "$x = 6$", "$x = -6$ 或 $x = 0$", "$x = \\pm\\sqrt{6}$"],
     correctIndex: 0,
     explanation: "提出公因式 x 得 x(x - 6) = 0，故 x = 0 或 x = 6。切勿兩邊同除以 x 而漏掉 x = 0。",
     socraticHint: "千萬不要直接兩邊除以 x！試著把左邊「提出公因式 x」看看。",
@@ -63,7 +70,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     stem: "若 △ABC ～ △DEF，且對應邊 AB : DE = 3 : 5。已知 △ABC 的面積為 27，則 △DEF 的面積為何？",
     options: ["75", "45", "60", "81"],
     correctIndex: 0,
-    explanation: "相似三角形面積比＝對應邊長比的平方，故面積比 = 3² : 5² = 9 : 25。設 △DEF 面積為 x，則 27 : x = 9 : 25 ⇒ x = 75。",
+    explanation: "相似三角形面積比＝對應邊長比的平方，故面積比 $= 3^2 : 5^2 = 9 : 25$。設 $\\triangle DEF$ 面積為 $x$，則 $27 : x = 9 : 25 \\Rightarrow x = 75$。",
     socraticHint: "小心！邊長比是 3 : 5，那「面積比」會是 3 : 5 還是要平方呢？",
   },
   {
@@ -91,7 +98,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     sourceType: "cap_past",
     capYear: 113,
     difficulty: "A",
-    stem: "二次函數 y = -2(x + 3)² + 5 的圖形頂點坐標與極值敘述，下列何者正確？",
+    stem: "二次函數 $y = -2(x + 3)^2 + 5$ 的圖形頂點坐標與極值敘述，下列何者正確？",
     options: [
       "頂點為 (-3, 5)，有最大值 5",
       "頂點為 (3, 5)，有最大值 5",
@@ -131,7 +138,8 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     stem: "有一均勻實心銅塊質量為 178 公克、體積為 20 立方公分。若將它切掉一半，剩餘銅塊的密度為何？",
     options: ["8.9 g/cm³", "4.45 g/cm³", "17.8 g/cm³", "無法判斷"],
     correctIndex: 0,
-    explanation: "密度 D = M / V = 178 / 20 = 8.9 g/cm³。密度為純物質特性，切掉一半時質量與體積同比例減半，密度維持不變。",
+    explanation:
+      "密度 $D = \\dfrac{M}{V} = \\dfrac{178}{20} = 8.9\\text{ g/cm}^3$。密度為純物質特性，切掉一半時質量與體積同比例減半，密度維持不變。",
     socraticHint: "切掉一半後，質量變一半，體積也變一半，相除之後結果會變嗎？",
   },
   {
@@ -162,7 +170,8 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     stem: "一物體由靜止開始做等加速度直線運動，其 v-t 圖為通過原點的斜直線，在 t = 4 秒時速度達 12 m/s，則這 4 秒內的位移為多少公尺？",
     options: ["24 公尺", "48 公尺", "12 公尺", "3 公尺"],
     correctIndex: 0,
-    explanation: "v-t 圖線與時間軸圍成的面積即為位移。此為底 4、高 12 的直角三角形，面積 = ½ × 4 × 12 = 24 公尺。",
+    explanation:
+      "$v\\text{-}t$ 圖線與時間軸圍成的面積即為位移。此為底 $4$、高 $12$ 的直角三角形，面積 $= \\dfrac{1}{2} \\times 4 \\times 12 = 24$ 公尺。",
     socraticHint: "還記得 v-t 圖裡，「斜率」代表加速度，那「圍出來的三角形面積」代表什麼物理量？",
   },
   {

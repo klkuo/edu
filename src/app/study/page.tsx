@@ -20,6 +20,7 @@ import { ALL_KNOWLEDGE_NODES, getNodeById } from "@/data/curriculum";
 import { PRACTICE_QUESTIONS } from "@/data/questions";
 import { SUBJECTS } from "@/data/subjects";
 import { askSocraticTutor, evaluateFeynmanExplanation } from "@/lib/ai";
+import { MathText } from "@/components/MathText";
 import { useEdu } from "@/lib/storage";
 
 type StudyTab = "quiz" | "tutor" | "feynman";
@@ -180,7 +181,9 @@ function StudyRoomContent() {
                     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-blue-700">
                       {i + 1}
                     </span>
-                    <span>{kp}</span>
+                    <span>
+                      <MathText text={kp} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -196,9 +199,9 @@ function StudyRoomContent() {
                   {node.formulasOrRules.map((f, i) => (
                     <span
                       key={i}
-                      className="rounded-lg border border-indigo-200 bg-white px-2.5 py-1 text-xs font-semibold text-indigo-900"
+                      className="rounded-lg border border-indigo-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-indigo-900"
                     >
-                      {f}
+                      <MathText text={f} />
                     </span>
                   ))}
                 </div>
@@ -211,9 +214,11 @@ function StudyRoomContent() {
                 <AlertTriangle className="h-4 w-4 text-amber-600" aria-hidden="true" />
                 會考高頻迷思與陷阱提醒
               </h2>
-              <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-amber-950">
+              <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-amber-950">
                 {node.misconceptions.map((m, i) => (
-                  <li key={i}>{m}</li>
+                  <li key={i}>
+                    <MathText text={m} />
+                  </li>
                 ))}
               </ul>
             </div>
@@ -251,7 +256,9 @@ function StudyRoomContent() {
                       <span className="text-[11px] font-semibold text-slate-500">{target.semester}</span>
                     </div>
                     <div className="mt-1.5 text-sm font-bold text-slate-900">{target.title}</div>
-                    <p className="mt-0.5 text-xs text-slate-600">{edge.reason}</p>
+                    <p className="mt-0.5 text-xs text-slate-600">
+                      <MathText text={edge.reason} />
+                    </p>
                   </Link>
                 );
               })}
@@ -324,7 +331,7 @@ function StudyRoomContent() {
                         )}
 
                         <p className="mt-2.5 text-sm font-medium leading-relaxed text-slate-900">
-                          {q.stem}
+                          <MathText text={q.stem} />
                         </p>
 
                         <div className="mt-3 space-y-2">
@@ -351,7 +358,9 @@ function StudyRoomContent() {
                                 className={`flex w-full items-start gap-2 rounded-lg border px-3 py-2 text-left text-sm transition ${optStyle}`}
                               >
                                 <span className="font-bold">{String.fromCharCode(65 + oi)}.</span>
-                                <span>{opt}</span>
+                                <span>
+                                  <MathText text={opt} />
+                                </span>
                               </button>
                             );
                           })}
@@ -382,7 +391,7 @@ function StudyRoomContent() {
 
                         {showHint[q.id] && !checked && (
                           <div className="mt-2.5 rounded-lg bg-indigo-50 p-3 text-xs text-indigo-900">
-                            💡 {q.socraticHint}
+                            💡 <MathText text={q.socraticHint} />
                           </div>
                         )}
 
@@ -399,7 +408,9 @@ function StudyRoomContent() {
                                 ? "✅ 答對了！本段落熟練度 +15"
                                 : "❌ 答錯了，已自動收錄進「智慧錯題本」安排間隔複習！"}
                             </div>
-                            <p className="mt-1">{q.explanation}</p>
+                            <p className="mt-1">
+                              <MathText text={q.explanation} />
+                            </p>
                           </div>
                         )}
                       </div>
@@ -425,7 +436,7 @@ function StudyRoomContent() {
                             : "border border-slate-200 bg-white text-slate-800"
                         }`}
                       >
-                        {msg.text}
+                        <MathText text={msg.text} />
                       </div>
                     </div>
                   ))}
@@ -464,7 +475,7 @@ function StudyRoomContent() {
                     費曼檢核任務（真正懂了才講得出來！）
                   </div>
                   <p className="mt-2 text-sm font-semibold leading-relaxed text-violet-950">
-                    {node.feynmanPrompt}
+                    <MathText text={node.feynmanPrompt} />
                   </p>
                 </div>
 
