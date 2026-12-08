@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { ALL_KNOWLEDGE_NODES } from "@/data/curriculum";
 import { EXAM_DISTRICTS, SUBJECTS } from "@/data/subjects";
+import { MathText } from "@/components/MathText";
 import { useEdu } from "@/lib/storage";
 
 export default function DashboardPage() {
@@ -186,8 +187,12 @@ export default function DashboardPage() {
                         </span>
                       )}
                     </div>
-                    <h3 className="mt-2 text-sm font-bold text-slate-900">{node.title}</h3>
-                    <p className="mt-1 line-clamp-2 text-xs text-slate-600">{node.summary}</p>
+                    <h3 className="mt-2 text-sm font-bold text-slate-900">
+                      <MathText text={node.title} />
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-xs text-slate-600">
+                      <MathText text={node.summary} />
+                    </p>
                   </div>
                   <div className="mt-3 flex items-center justify-between text-xs">
                     <span className="text-slate-500">目前熟練度 {score}%</span>

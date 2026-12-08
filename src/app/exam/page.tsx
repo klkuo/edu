@@ -295,7 +295,7 @@ export default function ExamCenterPage() {
                             href={`/study?node=${nid}`}
                             className="rounded-lg border border-rose-200 bg-white px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50"
                           >
-                            {n.semester}｜{n.title} →
+                            {n.semester}｜<MathText text={n.title} /> →
                           </Link>
                         );
                       })}

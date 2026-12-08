@@ -166,7 +166,7 @@ export default function MistakesPage() {
                         href={`/study?node=${node.id}`}
                         className="font-medium text-blue-600 hover:underline"
                       >
-                        🔗 回到「{node.semester} {node.title}」補強
+                        🔗 回到「{node.semester} <MathText text={node.title} />」補強
                       </Link>
                     )}
                   </div>

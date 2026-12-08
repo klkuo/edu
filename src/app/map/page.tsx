@@ -247,7 +247,7 @@ function KnowledgeMapContent() {
                           </span>
                         </div>
                         <p className="mt-2 text-xs font-medium leading-relaxed text-slate-700">
-                          🎯 學期主軸：{entry.theme}
+                          🎯 學期主軸：<MathText text={entry.theme} />
                         </p>
                       </div>
 
@@ -271,7 +271,7 @@ function KnowledgeMapContent() {
                                     </span>
                                   </div>
                                   <h3 className="mt-1 text-sm font-bold text-slate-900">
-                                    {idx + 1}. {ch.title}
+                                    {idx + 1}. <MathText text={ch.title} />
                                   </h3>
                                 </div>
 
@@ -365,8 +365,12 @@ function KnowledgeMapContent() {
                           <div className="mt-2 text-xs font-medium text-slate-500">
                             {node.unitTitle}（{node.curriculumCode}）
                           </div>
-                          <h3 className="mt-1 text-base font-bold text-slate-900">{node.title}</h3>
-                          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{node.summary}</p>
+                          <h3 className="mt-1 text-base font-bold text-slate-900">
+                            <MathText text={node.title} />
+                          </h3>
+                          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                            <MathText text={node.summary} />
+                          </p>
 
                           {node.edges.length > 0 && (
                             <div className="mt-3 space-y-1.5 rounded-xl bg-slate-50 p-2.5">
@@ -390,7 +394,7 @@ function KnowledgeMapContent() {
                                     className="block truncate text-[11px] text-slate-600 hover:text-blue-700 hover:underline"
                                   >
                                     <span className="mr-1 font-semibold text-indigo-700">[{label}]</span>
-                                    {target.semester} {target.title}
+                                    {target.semester} <MathText text={target.title} />
                                   </Link>
                                 );
                               })}

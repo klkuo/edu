@@ -167,8 +167,12 @@ function StudyRoomContent() {
               </span>
             </div>
 
-            <h1 className="mt-3 text-xl font-bold text-slate-900 sm:text-2xl">{node.title}</h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">{node.summary}</p>
+            <h1 className="mt-3 text-xl font-bold text-slate-900 sm:text-2xl">
+              <MathText text={node.title} />
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <MathText text={node.summary} />
+            </p>
 
             {/* Key Points */}
             <div className="mt-5">
@@ -282,7 +286,9 @@ function StudyRoomContent() {
                       </span>
                       <span className="text-[11px] font-semibold text-slate-500">{target.semester}</span>
                     </div>
-                    <div className="mt-1.5 text-sm font-bold text-slate-900">{target.title}</div>
+                    <div className="mt-1.5 text-sm font-bold text-slate-900">
+                      <MathText text={target.title} />
+                    </div>
                     <p className="mt-0.5 text-xs text-slate-600">
                       <MathText text={edge.reason} />
                     </p>
