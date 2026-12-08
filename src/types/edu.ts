@@ -34,6 +34,7 @@ export interface PracticeQuestion {
   correctIndex: number;
   explanation: string;
   socraticHint: string;
+  imageUrl?: string; // 歷屆會考原卷裁切題圖
   audioTranscript?: string; // 英聽語音模擬逐字稿
 }
 

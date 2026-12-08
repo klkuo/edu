@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -21,9 +21,11 @@ import { ALL_KNOWLEDGE_NODES, getNodeById } from "@/data/curriculum";
 import { PRACTICE_QUESTIONS } from "@/data/questions";
 import { SUBJECTS } from "@/data/subjects";
 import { askSocraticTutor, evaluateFeynmanExplanation } from "@/lib/ai";
+import { loadFullSubjectQuestions } from "@/lib/capBank";
 import { MathText } from "@/components/MathText";
 import { StudyDiagram } from "@/components/StudyDiagram";
 import { useEdu } from "@/lib/storage";
+import type { PracticeQuestion } from "@/types/edu";
 
 type StudyTab = "quiz" | "tutor" | "feynman";
 
@@ -38,13 +40,28 @@ function StudyRoomContent() {
 
   const [activeTab, setActiveTab] = useState<StudyTab>("quiz");
   const [quizFilter, setQuizFilter] = useState<"all" | "original" | "variation">("all");
+  const [quizPage, setQuizPage] = useState(1);
+  const [subjectBank, setSubjectBank] = useState<PracticeQuestion[]>(() =>
+    PRACTICE_QUESTIONS.filter((q) => q.subjectId === node.subjectId)
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    setQuizPage(1);
+    loadFullSubjectQuestions(node.subjectId).then((list) => {
+      if (!cancelled) setSubjectBank(list);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [node.subjectId, node.id]);
 
   // Related practice questions (matching this node or same subject)
   const allRelatedQuestions = useMemo(() => {
-    const exact = PRACTICE_QUESTIONS.filter((q) => q.nodeIds.includes(node.id));
+    const exact = subjectBank.filter((q) => q.nodeIds.includes(node.id));
     if (exact.length > 0) return exact;
-    return PRACTICE_QUESTIONS.filter((q) => q.subjectId === node.subjectId).slice(0, 3);
-  }, [node.id, node.subjectId]);
+    return subjectBank.slice(0, 6);
+  }, [subjectBank, node.id]);
 
   const relatedQuestions = useMemo(() => {
     if (quizFilter === "original") {
@@ -57,6 +74,13 @@ function StudyRoomContent() {
     }
     return allRelatedQuestions;
   }, [allRelatedQuestions, quizFilter]);
+
+  const QUIZ_PAGE_SIZE = 6;
+  const totalQuizPages = Math.max(1, Math.ceil(relatedQuestions.length / QUIZ_PAGE_SIZE));
+  const pagedQuestions = useMemo(() => {
+    const start = (Math.min(quizPage, totalQuizPages) - 1) * QUIZ_PAGE_SIZE;
+    return relatedQuestions.slice(start, start + QUIZ_PAGE_SIZE);
+  }, [relatedQuestions, quizPage, totalQuizPages]);
 
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [checkedQuestions, setCheckedQuestions] = useState<Record<string, boolean>>({});
@@ -400,7 +424,10 @@ function StudyRoomContent() {
                     <button
                       key={f.id}
                       type="button"
-                      onClick={() => setQuizFilter(f.id)}
+                      onClick={() => {
+                        setQuizFilter(f.id);
+                        setQuizPage(1);
+                      }}
                       className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
                         quizFilter === f.id
                           ? "bg-slate-900 text-white"
@@ -411,13 +438,36 @@ function StudyRoomContent() {
                     </button>
                   ))}
                 </div>
+                {totalQuizPages > 1 && (
+                  <div className="flex items-center gap-1.5 text-xs">
+                    <button
+                      type="button"
+                      disabled={quizPage <= 1}
+                      onClick={() => setQuizPage((p) => Math.max(1, p - 1))}
+                      className="rounded border border-slate-200 px-2 py-0.5 disabled:opacity-40"
+                    >
+                      上頁
+                    </button>
+                    <span className="font-semibold text-slate-600">
+                      {Math.min(quizPage, totalQuizPages)}/{totalQuizPages}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={quizPage >= totalQuizPages}
+                      onClick={() => setQuizPage((p) => Math.min(totalQuizPages, p + 1))}
+                      className="rounded border border-slate-200 px-2 py-0.5 disabled:opacity-40"
+                    >
+                      下頁
+                    </button>
+                  </div>
+                )}
               </div>
 
               <div className="space-y-5">
-                {relatedQuestions.length === 0 ? (
+                {pagedQuestions.length === 0 ? (
                   <p className="text-sm text-slate-500">此篩選條件下尚無題目，請切換回「全部」練習！</p>
                 ) : (
-                  relatedQuestions.map((q, idx) => {
+                  pagedQuestions.map((q, idx) => {
                     const chosen = selectedAnswers[q.id];
                     const checked = checkedQuestions[q.id];
                     const isCorrect = chosen === q.correctIndex;
@@ -468,9 +518,21 @@ function StudyRoomContent() {
                           </button>
                         )}
 
-                        <p className="mt-2.5 text-sm font-medium leading-relaxed text-slate-900">
+                        <p className="mt-2.5 whitespace-pre-line text-sm font-medium leading-relaxed text-slate-900">
                           <MathText text={q.stem} />
                         </p>
+
+                        {q.imageUrl && (
+                          <div className="mt-2.5 overflow-hidden rounded-lg border border-slate-200 bg-white p-1.5">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={q.imageUrl}
+                              alt={`${q.capYear ?? ""} 年會考原卷題圖`}
+                              loading="lazy"
+                              className="max-h-72 w-auto rounded object-contain"
+                            />
+                          </div>
+                        )}
 
                         <div className="mt-3 space-y-2">
                           {q.options.map((opt, oi) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Award,
@@ -13,13 +13,14 @@ import {
   Sparkles,
   Volume2,
 } from "lucide-react";
-import { getNodeById } from "@/data/curriculum";
+import { getNodeById, getNodesBySubject } from "@/data/curriculum";
 import { PRACTICE_QUESTIONS, WRITING_PROMPTS } from "@/data/questions";
 import { CAP_LEVELS, EXAM_DISTRICTS, SUBJECTS, scoreToCapLevel } from "@/data/subjects";
 import { gradeWritingOrMath } from "@/lib/ai";
+import { loadFullSubjectQuestions } from "@/lib/capBank";
 import { MathText } from "@/components/MathText";
 import { useEdu } from "@/lib/storage";
-import type { CapLevel, ExamDistrictId, SubjectId } from "@/types/edu";
+import type { CapLevel, ExamDistrictId, PracticeQuestion, SubjectId } from "@/types/edu";
 
 type ExamTab = "mock" | "placement" | "writing";
 
@@ -29,23 +30,52 @@ export default function ExamCenterPage() {
   const [activeTab, setActiveTab] = useState<ExamTab>("mock");
 
   // --- Tab 1: Mock Exam State ---
-  const [examSubject, setExamSubject] = useState<SubjectId | "all">("all");
-  const [examYear, setExamYear] = useState<number | "all">("all");
+  const [examSubject, setExamSubject] = useState<SubjectId>("math");
+  const [examYear, setExamYear] = useState<number | "all">(115);
+  const [examUnitId, setExamUnitId] = useState<string>("all");
   const [examSourceFilter, setExamSourceFilter] = useState<"all" | "original" | "variation">("all");
+  const [loadedBank, setLoadedBank] = useState<PracticeQuestion[]>(() =>
+    PRACTICE_QUESTIONS.filter((q) => q.subjectId === "math")
+  );
+  const [bankLoading, setBankLoading] = useState(true);
+  const [examPage, setExamPage] = useState(1);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const [speechRate, setSpeechRate] = useState(0.92);
 
+  useEffect(() => {
+    let cancelled = false;
+    setBankLoading(true);
+    loadFullSubjectQuestions(examSubject).then((list) => {
+      if (!cancelled) {
+        setLoadedBank(list);
+        setBankLoading(false);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [examSubject]);
+
+  const subjectUnits = useMemo(() => getNodesBySubject(examSubject), [examSubject]);
+
   const examQuestions = useMemo(() => {
-    return PRACTICE_QUESTIONS.filter((q) => {
-      if (examSubject !== "all" && q.subjectId !== examSubject) return false;
+    return loadedBank.filter((q) => {
       if (examYear !== "all" && q.capYear !== examYear) return false;
+      if (examUnitId !== "all" && !q.nodeIds.includes(examUnitId)) return false;
       if (examSourceFilter === "original" && q.sourceType !== "cap_past") return false;
       if (examSourceFilter === "variation" && (!q.variationType || q.variationType === "original"))
         return false;
       return true;
     });
-  }, [examSubject, examYear, examSourceFilter]);
+  }, [loadedBank, examYear, examUnitId, examSourceFilter]);
+
+  const EXAM_PAGE_SIZE = examYear === "all" ? 15 : 60;
+  const totalExamPages = Math.max(1, Math.ceil(examQuestions.length / EXAM_PAGE_SIZE));
+  const pagedExamQuestions = useMemo(() => {
+    const start = (Math.min(examPage, totalExamPages) - 1) * EXAM_PAGE_SIZE;
+    return examQuestions.slice(start, start + EXAM_PAGE_SIZE);
+  }, [examQuestions, examPage, totalExamPages, EXAM_PAGE_SIZE]);
 
   const examResult = useMemo(() => {
     if (!submitted) return null;
@@ -93,12 +123,11 @@ export default function ExamCenterPage() {
     });
     const ratio = examQuestions.length ? correct / examQuestions.length : 0;
     const level = scoreToCapLevel(ratio);
-    const title =
-      examSubject === "all"
-        ? "五科綜合會考實戰"
-        : `${SUBJECTS.find((s) => s.id === examSubject)?.name ?? ""}會考實戰`;
+    const title = `${examYear === "all" ? "歷屆" : `${examYear} 年`}${
+      SUBJECTS.find((s) => s.id === examSubject)?.name ?? ""
+    }會考實戰`;
     addExamAttempt({
-      subjectId: examSubject === "all" ? "math" : examSubject,
+      subjectId: examSubject,
       title,
       correctCount: correct,
       totalCount: examQuestions.length,
@@ -107,8 +136,12 @@ export default function ExamCenterPage() {
     });
   };
 
-  const resetExam = (nextSub?: SubjectId | "all") => {
-    if (nextSub) setExamSubject(nextSub);
+  const resetExam = (nextSub?: SubjectId) => {
+    if (nextSub) {
+      setExamSubject(nextSub);
+      setExamUnitId("all");
+    }
+    setExamPage(1);
     setAnswers({});
     setSubmitted(false);
   };
@@ -220,19 +253,11 @@ export default function ExamCenterPage() {
           {/* TAB 1: MOCK EXAM */}
           <div role="tabpanel" aria-labelledby="exam-tab-mock" hidden={activeTab !== "mock"}>
             <div className="mb-5 space-y-3">
+              <div className="rounded-xl bg-blue-50 px-3.5 py-2 text-xs text-blue-900">
+                📚 已完整掛載 <strong>112～115 年全四屆、五科共 856 題官方會考真題</strong>（每題皆對照官方解答並自動匹配國七～九 108 課綱單元，含原卷圖表裁切圖）！
+              </div>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => resetExam("all")}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                      examSubject === "all"
-                        ? "bg-slate-900 text-white"
-                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                    }`}
-                  >
-                    五科綜合 ({PRACTICE_QUESTIONS.length} 題)
-                  </button>
                   {SUBJECTS.filter((s) => s.id !== "writing").map((sub) => (
                     <button
                       key={sub.id}
@@ -274,6 +299,7 @@ export default function ExamCenterPage() {
                     type="button"
                     onClick={() => {
                       setExamYear(yr);
+                      setExamPage(1);
                       setAnswers({});
                       setSubmitted(false);
                     }}
@@ -283,14 +309,34 @@ export default function ExamCenterPage() {
                         : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                     }`}
                   >
-                    {yr === "all" ? "全部年份" : `${yr} 年`}
+                    {yr === "all" ? "全部 4 屆" : `${yr} 年整卷`}
                   </button>
                 ))}
 
-                <span className="ml-2 font-semibold text-slate-500">題型：</span>
+                <span className="ml-1 font-semibold text-slate-500">108 課綱單元：</span>
+                <select
+                  aria-label="篩選 108 課綱單元"
+                  value={examUnitId}
+                  onChange={(e) => {
+                    setExamUnitId(e.target.value);
+                    setExamPage(1);
+                    setAnswers({});
+                    setSubmitted(false);
+                  }}
+                  className="max-w-xs rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
+                >
+                  <option value="all">全部單元（共 {loadedBank.length} 題）</option>
+                  {subjectUnits.map((u) => (
+                    <option key={u.id} value={u.id}>
+                      {u.semester}｜{u.unitTitle}
+                    </option>
+                  ))}
+                </select>
+
+                <span className="ml-1 font-semibold text-slate-500">題型：</span>
                 {[
                   { id: "all" as const, label: "真題＋變化題" },
-                  { id: "original" as const, label: "🏷️ 僅歷屆真題" },
+                  { id: "original" as const, label: "🏷️ 僅官方真題" },
                   { id: "variation" as const, label: "🔄 僅變化類似題" },
                 ].map((f) => (
                   <button
@@ -298,6 +344,7 @@ export default function ExamCenterPage() {
                     type="button"
                     onClick={() => {
                       setExamSourceFilter(f.id);
+                      setExamPage(1);
                       setAnswers({});
                       setSubmitted(false);
                     }}
@@ -362,57 +409,113 @@ export default function ExamCenterPage() {
             )}
 
             {/* Questions List */}
-            <div className="space-y-4">
-              {examQuestions.map((q, idx) => {
-                const sub = SUBJECTS.find((s) => s.id === q.subjectId);
-                const chosen = answers[q.id];
-                return (
-                  <div key={q.id} className="rounded-xl border border-slate-200 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-slate-900">第 {idx + 1} 題</span>
-                        <span className={`rounded border px-1.5 py-0.5 font-semibold ${sub?.badgeClass}`}>
-                          {sub?.name}
-                        </span>
-                        {q.capYear && (
-                          <span className="rounded bg-blue-50 px-1.5 py-0.5 font-semibold text-blue-700">
-                            {q.capQuestionNo
-                              ? `${q.capYear} 會考 第 ${q.capQuestionNo} 題`
-                              : `${q.capYear} 變化延伸`}
-                          </span>
-                        )}
-                        {q.variationType && q.variationType !== "original" && (
-                          <span className="rounded bg-violet-50 px-1.5 py-0.5 font-semibold text-violet-700">
-                            {q.variationType === "number_swap"
-                              ? "🔄 數據變換"
-                              : q.variationType === "trap_reverse"
-                              ? "⚠️ 反向陷阱"
-                              : "🌟 情境延伸"}
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-slate-500">難度 {q.difficulty}</span>
+            {bankLoading ? (
+              <div className="py-12 text-center text-sm text-slate-500">
+                正在載入 112～115 年完整官方會考題庫…
+              </div>
+            ) : (
+              <>
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                  <span>
+                    目前篩選共 <strong>{examQuestions.length}</strong> 題
+                    {totalExamPages > 1 && `（第 ${Math.min(examPage, totalExamPages)} / ${totalExamPages} 頁）`}
+                  </span>
+                  {totalExamPages > 1 && (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={examPage <= 1}
+                        onClick={() => setExamPage((p) => Math.max(1, p - 1))}
+                        className="rounded-lg border border-slate-200 px-2.5 py-1 font-medium text-slate-700 disabled:opacity-40"
+                      >
+                        上一頁
+                      </button>
+                      <button
+                        type="button"
+                        disabled={examPage >= totalExamPages}
+                        onClick={() => setExamPage((p) => Math.min(totalExamPages, p + 1))}
+                        className="rounded-lg border border-slate-200 px-2.5 py-1 font-medium text-slate-700 disabled:opacity-40"
+                      >
+                        下一頁
+                      </button>
                     </div>
+                  )}
+                </div>
 
-                    {q.audioTranscript && (
-                      <div className="mt-2.5 flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => speakAudio(q.audioTranscript!)}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
-                        >
-                          <Volume2 className="h-4 w-4" aria-hidden="true" />
-                          播放英聽對話
-                        </button>
-                        <span className="text-[11px] text-slate-500">
-                          （使用瀏覽器語音引擎模擬考場英聽）
-                        </span>
-                      </div>
-                    )}
+                <div className="space-y-4">
+                  {pagedExamQuestions.map((q, idx) => {
+                    const sub = SUBJECTS.find((s) => s.id === q.subjectId);
+                    const matchedNode = q.nodeIds[0] ? getNodeById(q.nodeIds[0]) : undefined;
+                    const chosen = answers[q.id];
+                    return (
+                      <div key={q.id} className="rounded-xl border border-slate-200 p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-bold text-slate-900">
+                              第 {(Math.min(examPage, totalExamPages) - 1) * EXAM_PAGE_SIZE + idx + 1} 題
+                            </span>
+                            <span className={`rounded border px-1.5 py-0.5 font-semibold ${sub?.badgeClass}`}>
+                              {sub?.name}
+                            </span>
+                            {q.capYear && (
+                              <span className="rounded bg-blue-50 px-1.5 py-0.5 font-semibold text-blue-700">
+                                {q.capQuestionNo
+                                  ? `${q.capYear} 會考 第 ${q.capQuestionNo} 題`
+                                  : `${q.capYear} 變化延伸`}
+                              </span>
+                            )}
+                            {q.variationType && q.variationType !== "original" && (
+                              <span className="rounded bg-violet-50 px-1.5 py-0.5 font-semibold text-violet-700">
+                                {q.variationType === "number_swap"
+                                  ? "🔄 數據變換"
+                                  : q.variationType === "trap_reverse"
+                                  ? "⚠️ 反向陷阱"
+                                  : "🌟 情境延伸"}
+                              </span>
+                            )}
+                            {matchedNode && (
+                              <Link
+                                href={`/study?node=${matchedNode.id}`}
+                                className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700"
+                              >
+                                🔗 {matchedNode.semester}・{matchedNode.unitTitle}
+                              </Link>
+                            )}
+                          </div>
+                          <span className="text-slate-500">難度 {q.difficulty}</span>
+                        </div>
 
-                    <p className="mt-2.5 text-sm font-medium leading-relaxed text-slate-900">
-                      <MathText text={q.stem} />
-                    </p>
+                        {q.audioTranscript && (
+                          <div className="mt-2.5 flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => speakAudio(q.audioTranscript!)}
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                            >
+                              <Volume2 className="h-4 w-4" aria-hidden="true" />
+                              播放英聽對話
+                            </button>
+                            <span className="text-[11px] text-slate-500">
+                              （使用瀏覽器語音引擎模擬考場英聽）
+                            </span>
+                          </div>
+                        )}
+
+                        <p className="mt-2.5 whitespace-pre-line text-sm font-medium leading-relaxed text-slate-900">
+                          <MathText text={q.stem} />
+                        </p>
+
+                        {q.imageUrl && (
+                          <div className="mt-2.5 overflow-hidden rounded-lg border border-slate-200 bg-white p-1.5">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={q.imageUrl}
+                              alt={`${q.capYear ?? ""} 年會考第 ${q.capQuestionNo ?? ""} 題原卷題圖`}
+                              loading="lazy"
+                              className="max-h-80 w-auto rounded object-contain"
+                            />
+                          </div>
+                        )}
 
                     <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {q.options.map((opt, oi) => {
@@ -460,6 +563,8 @@ export default function ExamCenterPage() {
                 );
               })}
             </div>
+              </>
+            )}
 
             {!submitted && (
               <div className="mt-6 flex items-center justify-between rounded-xl bg-slate-50 p-4">
