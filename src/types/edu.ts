@@ -37,6 +37,12 @@ export interface KnowledgeEdge {
   reason: string;
 }
 
+export interface RealLifeScenario {
+  title: string;
+  scenario: string;
+  takeaway: string;
+}
+
 export interface KnowledgeNode {
   id: string;
   subjectId: SubjectId;
@@ -49,6 +55,7 @@ export interface KnowledgeNode {
   keyPoints: string[];
   formulasOrRules?: string[];
   misconceptions: string[];
+  realLifeScenarios?: RealLifeScenario[];
   capFrequency: 'high' | 'medium' | 'low';
   feynmanPrompt: string;
   feynmanKeywords: string[];

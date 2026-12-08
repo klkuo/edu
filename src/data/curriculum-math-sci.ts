@@ -25,6 +25,18 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
       "常誤寫成 $12 \\times 10^5$（係數必須小於 $10$，應為 $1.2 \\times 10^6$）。",
       "負數偶次方 $(-2)^2 = 4$，但 $-2^2 = -4$，括號位置決定正負號。",
     ],
+    realLifeScenarios: [
+      {
+        title: "台積電 2 奈米晶片製程與手機儲存空間",
+        scenario: "新聞常說台積電研發「2 奈米」晶片，其實就是 $2 \\times 10^{-9}$ 公尺，比人類頭髮還細數萬倍；買手機看 $1\\text{ TB} = 10^{12}$ Bytes，用科學記號才不會數零數到眼花。",
+        takeaway: "遇到極大（天文距離、國庫預算）或極小（病毒、奈米晶片）的數字，科學記號讓位數一眼就看懂。",
+      },
+      {
+        title: "地下室樓層與高山氣溫差",
+        scenario: "從地下 3 樓（$-3$）搭電梯到地上 5 樓（$+5$），共經過 $|5 - (-3)| = 8$ 層樓，這就是絕對值的距離意義。",
+        takeaway: "兩點之間的距離永遠是正的，直接用「大減小」或加絕對值就不會算錯。",
+      },
+    ],
     capFrequency: "high",
     feynmanPrompt:
       "請用自己的話解釋：為什麼科學記號規定前面的數字 $a$ 一定要介於 $1$ 和 $10$ 之間？以及 $(-3)^2$ 和 $-3^2$ 差在哪？",
@@ -32,6 +44,40 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     edges: [
       { targetId: "math-7a-2", type: "extension", reason: "熟悉負數運算後才能順利解一元一次方程式" },
       { targetId: "sci-8a-1", type: "cross_subject", reason: "理化密度、莫耳數與奈米尺度大量使用科學記號" },
+    ],
+  },
+  {
+    id: "math-7a-3",
+    subjectId: "math",
+    semester: "7A",
+    subDiscipline: "數與代數",
+    unitTitle: "標準分解式與因倍數",
+    curriculumCode: "N-7-2 / N-7-3",
+    title: "質因數分解、最大公因數與最小公倍數",
+    summary: "用短除法把數字拆成質數積木，快速解決分組、排班、鋪磁磚與分數通分約分問題。",
+    keyPoints: [
+      "質數只有 $1$ 和本身兩個因數；$2$ 是唯一的偶數質數；$1$ 不是質數也不是合數。",
+      "最大公因數（GCD）：取共同質因數的「較小次方」；最小公倍數（LCM）：取所有質因數的「較大次方」。",
+      "兩數乘積等於其最大公因數與最小公倍數的乘積：$a \\times b = (a, b) \\times [a, b]$。",
+    ],
+    formulasOrRules: ["$a \\times b = (a,b) \\times [a,b]$", "標準分解式：底數必為質數且由小到大排列"],
+    misconceptions: [
+      "誤以為 $1$ 是質數，或把 $51 = 3 \\times 17$、$91 = 7 \\times 13$ 誤認成質數。",
+      "求三個數的最小公倍數時，忘記「任兩數有公因數就要繼續除」。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "公車同時發車與班級分組",
+        scenario: "307 路公車每 12 分鐘一班、262 路每 18 分鐘一班，早上 7:00 同時發車，下一次同時發車就是找最小公倍數 $[12, 18] = 36$ 分鐘後（7:36）。",
+        takeaway: "「週期重複、何時再相遇」找最小公倍數；「平分物品、切最大正方形」找最大公因數。",
+      },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "遇到應用題時，怎麼判斷這一題應該算「最大公因數」還是「最小公倍數」？請舉一個生活例子。",
+    feynmanKeywords: ["平分", "裁切", "重複", "同時", "倍數"],
+    edges: [
+      { targetId: "math-7a-1", type: "prerequisite", reason: "乘方表示法承接指數律觀念" },
+      { targetId: "math-8a-1", type: "extension", reason: "標準分解式幫我們在八上快速化簡平方根與最簡根式" },
     ],
   },
   {
@@ -44,14 +90,21 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     title: "移項法則與應用問題列式",
     summary: "將中文情境翻譯成數學等式，透過等量公理解出未知數，是所有應用題建模的起點。",
     keyPoints: [
-      "設未知數 x 時，優先設「基準量」或「題目最後問的量」。",
+      "設未知數 $x$ 時，優先設「基準量」或「題目最後問的量」。",
       "分數型方程式優先「等號兩邊同乘最小公倍數」去分母，降低計算失誤。",
-      "解出 x 後務必代回情境檢查合理性（例如人數、長度不可為負）。",
+      "解出 $x$ 後務必代回情境檢查合理性（例如人數、長度不可為負）。",
     ],
-    formulasOrRules: ["等量加法／乘法公理", "距離 = 速率 × 時間", "售價 = 定價 × 折數"],
+    formulasOrRules: ["等量加法／乘法公理", "距離 $=$ 速率 $\\times$ 時間", "售價 $=$ 定價 $\\times$ 折數"],
     misconceptions: [
-      "去括號時遇到負號忘記分配給括號內每一項，例如 -(x - 3) 錯寫成 -x - 3。",
+      "去括號時遇到負號忘記分配給括號內每一項，例如 $-(x - 3)$ 錯寫成 $-x - 3$。",
       "化簡代數式（沒有等號）時錯誤使用「同乘公倍數」把分母消掉。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "超商「第二件 6 折」vs「買二送一」誰比較划算？",
+        scenario: "飲料原價 $x$ 元，第二件 6 折平均每瓶 $\\dfrac{x + 0.6x}{2} = 0.8x$（8 折）；買二送一平均每瓶 $\\dfrac{2x}{3} \\approx 0.67x$（67 折）。列個代數式立刻不被促銷字眼騙到！",
+        takeaway: "把未知價錢設成 $x$，所有折扣與團購分攤外送費都能一秒算清楚。",
+      },
     ],
     capFrequency: "high",
     feynmanPrompt: "請說明「化簡代數式」跟「解方程式」在處理分母時，最大的差別是什麼？",
@@ -71,14 +124,21 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     title: "聯立方程式、直線方程式與比例式",
     summary: "把代數方程式與平面幾何結合：聯立方程式的解，就是坐標平面上兩條直線的交點。",
     keyPoints: [
-      "二元一次方程式 ax + by = c 在坐標平面上的圖形為一條直線。",
+      "二元一次方程式 $ax + by = c$ 在坐標平面上的圖形為一條直線。",
       "聯立方程式有唯一解＝兩直線交於一點；無解＝兩直線平行；無限多組解＝兩直線重合。",
-      "比例式 a : b = c : d 可設 a = rk, b = sk 簡化複雜應用題。",
+      "比例式 $a : b = c : d$ 可設 $a = rk, b = sk$ 簡化複雜應用題。",
     ],
-    formulasOrRules: ["內項乘積 = 外項乘積", "y = ax + b（a 決定斜率，b 為 y 截距）"],
+    formulasOrRules: ["內項乘積 $=$ 外項乘積", "$y = ax + b$（$a$ 決定斜率，$b$ 為 $y$ 截距）"],
     misconceptions: [
-      "把「正比 y = kx」與「一次函數 y = ax + b」混淆，忘記正比直線必過原點 (0, 0)。",
+      "把「正比 $y = kx$」與「一次函數 $y = ax + b$」混淆，忘記正比直線必過原點 $(0, 0)$。",
       "象限符號判斷錯誤，尤其點在坐標軸上時「不屬於任何象限」。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "電信月租費方案交叉點與手搖飲比例",
+        scenario: "A 方案月租 299 元每分鐘 2 元，B 方案月租 499 元免費；畫成兩條直線 $y = 299 + 2x$ 與 $y = 499$，交點 $x = 100$ 分鐘就是「超過 100 分鐘改選 B 方案更省錢」的臨界點！",
+        takeaway: "兩條直線的交點就是生活決策的「黃金交叉點」。",
+      },
     ],
     capFrequency: "high",
     feynmanPrompt: "為什麼「聯立方程式的解」會剛好是「兩條直線的交點」？如果兩條線平行代表什麼？",
@@ -87,6 +147,40 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
       { targetId: "math-7a-2", type: "prerequisite", reason: "加減消去法與代入消去法都建立在一元一次方程式上" },
       { targetId: "math-9a-1", type: "extension", reason: "比例式是九上「相似形」邊長對應比例的核心工具" },
       { targetId: "sci-9a-1", type: "cross_subject", reason: "理化直線運動 x-t、v-t 圖形判讀直接對應一次函數斜率概念" },
+    ],
+  },
+  {
+    id: "math-7b-2",
+    subjectId: "math",
+    semester: "7B",
+    subDiscipline: "函數與統計",
+    unitTitle: "一元一次不等式與統計圖表",
+    curriculumCode: "A-7-7 / D-7-1",
+    title: "不等式變號法則、線對稱與平均／中位數",
+    summary: "處理生活「至少、不超過、預算上限」的範圍問題，並學會用中位數看穿極端值造成的平均數陷阱。",
+    keyPoints: [
+      "不等式兩邊同乘或同除以「負數」時，不等號方向必須反轉（如 $-2x > 6 \\Rightarrow x < -3$）。",
+      "數線表示範圍：空心圓代表不含端點（$>$ 或 $<$），實心點代表包含端點（$\\ge$ 或 $\\le$）。",
+      "中位數不受極端值影響，常比平均數更能反映真實多數人的水準。",
+    ],
+    formulasOrRules: ["同乘除負數必變號", "中位數：資料由小到大排列取最中間值"],
+    misconceptions: [
+      "兩邊同除以負數時忘記把 $>$ 改成 $<$。",
+      "算中位數前忘記先把數據「由小到大排序」。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "電梯載重上限與「平均薪資」陷阱",
+        scenario: "電梯標示限重 $800$ 公斤，已站 8 位平均 65 公斤的大人，還能再進幾位 50 公斤的學生？列式 $520 + 50x \\le 800 \\Rightarrow x \\le 5.6$，最多只能再進 5 人！另外，班上若有一位神人考 100 分拉高平均，看「中位數」才準。",
+        takeaway: "不等式幫我們守住安全與預算紅線；中位數幫我們避開極端值誤導。",
+      },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "為什麼不等式兩邊同除以負數（例如 $-1$）時，大於和小於一定要交換方向？請用數線上的數字舉例說明。",
+    feynmanKeywords: ["數線", "相反", "負數", "大小"],
+    edges: [
+      { targetId: "math-7a-2", type: "prerequisite", reason: "移項與去分母步驟承接一元一次方程式" },
+      { targetId: "math-9b-1", type: "extension", reason: "中位數概念延伸至九下四分位數與盒狀圖" },
     ],
   },
   {
@@ -112,6 +206,13 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
       "常錯寫 $\\sqrt{a^2 + b^2} = a + b$（根號不能直接拆加減！）。",
       "誤以為題目給的兩邊一定是兩股，忘記檢查是否為斜邊。",
     ],
+    realLifeScenarios: [
+      {
+        title: "買「55 吋電視」其實量的是哪裡？",
+        scenario: "電視與手機說的「55 吋」、「6.7 吋」指的都是螢幕**對角線**長度！若一台 16:9 電視寬 48 吋、高 27 吋，對角線就是 $\\sqrt{48^2 + 27^2} \\approx 55$ 吋。另外搬家時量沙發能不能轉過直角走廊、木工師傅抓 3-4-5 確認牆角是不是 $90^\\circ$，全都是畢氏定理！",
+        takeaway: "畢氏定理是建築、裝潢與 3C 螢幕尺寸背後最實用的直角尺。",
+      },
+    ],
     capFrequency: "high",
     feynmanPrompt:
       "請解釋為什麼 $\\sqrt{3^2 + 4^2}$ 不是 $3 + 4 = 7$，並說說畢氏定理怎麼幫我們算出坐標平面上兩點的距離？",
@@ -130,10 +231,10 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     unitTitle: "一元二次方程式",
     curriculumCode: "A-8-7",
     title: "因式分解、配方法與公式解判別式",
-    summary: "從線性跨入二次世界的門檻，判別式 D = b² - 4ac 決定解的個數，更預告九下二次函數拋物線與 x 軸交點。",
+    summary: "從線性跨入二次世界的門檻，判別式 $D = b^2 - 4ac$ 決定解的個數，更預告九下二次函數拋物線與 $x$ 軸交點。",
     keyPoints: [
       "解題優先順序：能十字交乘先分解 → 不能分解用配方法或公式解。",
-      "判別式 D = b² - 4ac：D > 0 兩相異實根；D = 0 重根；D < 0 無實數解。",
+      "判別式 $D = b^2 - 4ac$：$D > 0$ 兩相異實根；$D = 0$ 重根；$D < 0$ 無實數解。",
       "兩根之和與積的概念可快速驗算解是否正確。",
     ],
     formulasOrRules: ["$x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$", "$D = b^2 - 4ac$"],
@@ -141,12 +242,57 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
       "等號兩邊直接同除以 $x$（會把 $x = 0$ 的解弄丟！應移項提出公因式 $x$）。",
       "忘記先把方程式整理成 $ax^2 + bx + c = 0$ 才套公式解。",
     ],
+    realLifeScenarios: [
+      {
+        title: "園遊會攤位定價與相框留白寬度",
+        scenario: "班級園遊會賣飲料，每降價 $x$ 元就能多賣 $10x$ 杯，總收入 $(50 - x)(100 + 10x)$ 展開就是一元二次式！解方程式就能算出要定價多少才能達成目標營收。",
+        takeaway: "只要兩個會互相牽動的量相乘（單價×數量、長×寬），就會出現一元二次方程式。",
+      },
+    ],
     capFrequency: "high",
     feynmanPrompt: "解 $x^2 = 5x$ 時，為什麼不能直接兩邊同除以 $x$ 得到 $x = 5$？正確做法是什麼？",
     feynmanKeywords: ["0", "遺漏", "移項", "公因式"],
     edges: [
       { targetId: "math-8a-1", type: "prerequisite", reason: "依賴乘法公式、因式分解與平方根觀念" },
       { targetId: "math-9b-1", type: "extension", reason: "配方法直接延伸為九下二次函數頂點式 y = a(x-h)² + k" },
+    ],
+  },
+  {
+    id: "math-8b-2",
+    subjectId: "math",
+    semester: "8B",
+    subDiscipline: "數與代數",
+    unitTitle: "數列級數與線型函數",
+    curriculumCode: "N-8-3 / F-8-1",
+    title: "等差數列級數、等比數列與一次函數圖形",
+    summary: "從生活規律找出第 $n$ 項公式與總和，並用線型函數看懂計程車跳表與水電階梯費率。",
+    keyPoints: [
+      "等差數列第 $n$ 項：$a_n = a_1 + (n-1)d$；等差中項 $b = \\dfrac{a+c}{2}$。",
+      "等差級數和：$S_n = \\dfrac{n(a_1 + a_n)}{2} = \\dfrac{n[2a_1 + (n-1)d]}{2}$。",
+      "線型函數包含一次函數 $y = ax + b$（斜直線）與常數函數 $y = c$（水平線）。",
+    ],
+    formulasOrRules: [
+      "$a_n = a_1 + (n-1)d$",
+      "$S_n = \\dfrac{n(a_1 + a_n)}{2}$",
+      "等比數列：$a_n = a_1 r^{n-1}$",
+    ],
+    misconceptions: [
+      "算第 $n$ 項時誤乘成 $n \\cdot d$（從第 1 項到第 $n$ 項只有 $n-1$ 個間隔！）。",
+      "把圖形排座位的「首項」與「公差」看錯。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "電影院階梯座位、存錢筒計畫與計程車跳表",
+        scenario: "電影院第 1 排 20 個座位，每往後一排多 2 個座位，共 15 排，不用一排排加，用等差級數和 $S_{15}$ 三秒算出總座位數！計程車起跳 85 元、之後每 200 公尺加 5 元，畫出來就是分段線型函數。",
+        takeaway: "只要有「固定間隔增加」就是等差數列，「固定倍數成長（如複利、細胞分裂）」就是等比數列。",
+      },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "為什麼等差數列第 $n$ 項公式裡是 $(n - 1)d$ 而不是 $n \\times d$？",
+    feynmanKeywords: ["間隔", "第一項", "減一", "公差"],
+    edges: [
+      { targetId: "math-7b-1", type: "prerequisite", reason: "一次函數圖形承接七下直角坐標直線概念" },
+      { targetId: "math-9b-1", type: "extension", reason: "從線型函數進一步銜接九下二次函數拋物線" },
     ],
   },
   {
@@ -163,10 +309,17 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
       "中垂線上一點到兩端點等距；角平分線上一點到兩邊等距。",
       "平行四邊形對角線互相平分；菱形對角線互相垂直平分；矩形對角線等長且平分。",
     ],
-    formulasOrRules: ["三角形外角 = 兩遠內角和", "n 邊形內角和 = (n-2) × 180°"],
+    formulasOrRules: ["三角形外角 $=$ 兩遠內角和", "$n$ 邊形內角和 $= (n-2) \\times 180^\\circ$"],
     misconceptions: [
       "把 SSA 誤認為全等性質，或在非選證明時直接把「看起來相等」當已知條件。",
       "忘記矩形、菱形、正方形都屬於特殊的平行四邊形。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "為什麼腳踏車車架用三角形、校門伸縮門用平行四邊形？",
+        scenario: "因為三角形具有 **SSS 唯一穩定性**，三邊長度固定後形狀絕不會變形，所以腳踏車架、高壓電塔、橋樑桁架全都是三角形；反過來說，平行四邊形邊長固定卻能改變角度，正好用來做可以拉開收合的「電動伸縮鐵門」！",
+        takeaway: "三角形穩固不變形（SSS），平行四邊形靈活可伸縮——幾何性質就在每天路過的校門口。",
+      },
     ],
     capFrequency: "high",
     feynmanPrompt: "為什麼兩個三角形有兩個邊長和一個角相等（SSA），卻不一定全等？哪種特殊角度下它會成立？",
@@ -187,16 +340,23 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     summary: "會考幾何壓軸題常客！透過平行線截比例線段與 AA 相似，快速找出隱藏比例關係。",
     keyPoints: [
       "最常用判別法是 AA 相似（只要找到兩組對應角相等即相似）。",
-      "相似三角形對應邊長比 = 高比 = 周長比 = r；對應面積比 = r²。",
+      "相似三角形對應邊長比 $=$ 高比 $=$ 周長比 $= r$；對應面積比 $= r^2$。",
       "平行線截比例線段與三角形兩邊中點連線（平行第三邊且長度為其一半）。",
     ],
-    formulasOrRules: ["邊長比 = a : b ⇒ 面積比 = a² : b²", "直角三角形母子相似定理"],
+    formulasOrRules: ["邊長比 $= a : b \\Rightarrow$ 面積比 $= a^2 : b^2$", "直角三角形母子相似定理"],
     misconceptions: [
       "算面積比時忘記將邊長比「平方」。",
       "沒有對齊對應頂點順序，導致比例式分子分母寫反。",
     ],
+    realLifeScenarios: [
+      {
+        title: "影印機縮放 A4 → A3 與不爬樹量旗桿高度",
+        scenario: "影印店把 A4 放大成 A3 時倍率按 $141\\%$（$\\sqrt{2}$ 倍），長寬各變 $\\sqrt{2}$ 倍，面積就剛好變 $(\\sqrt{2})^2 = 2$ 倍！同樣道理，買 12 吋披薩比 6 吋披薩直徑大 2 倍，其實面積足足大了 $2^2 = 4$ 倍，買大披薩划算超多！",
+        takeaway: "邊長變 $k$ 倍，面積變 $k^2$ 倍——買披薩或測建築高度都超好用！",
+      },
+    ],
     capFrequency: "high",
-    feynmanPrompt: "如果兩個相似三角形的邊長比是 2 : 3，為什麼面積比會是 4 : 9 而不是 2 : 3？",
+    feynmanPrompt: "如果兩個相似三角形的邊長比是 $2 : 3$，為什麼面積比會是 $4 : 9$ 而不是 $2 : 3$？",
     feynmanKeywords: ["底", "高", "乘", "平方", "面積"],
     edges: [
       { targetId: "math-7b-1", type: "prerequisite", reason: "需要熟練比例式與內外項乘積" },
@@ -214,7 +374,7 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     title: "圓心角、圓周角、切線與外心／內心／重心",
     summary: "整合國中幾何所有工具的綜合戰場，會考幾乎年年必考 2～3 題。",
     keyPoints: [
-      "圓心角 = 所對弧度；圓周角 = 所對弧度的一半；直徑所對圓周角必為 $90^\\circ$。",
+      "圓心角 $=$ 所對弧度；圓周角 $=$ 所對弧度的一半；直徑所對圓周角必為 $90^\\circ$。",
       "外心（中垂線交點，到三頂點等距）；內心（角平分線交點，到三邊等距，面積 $= \\dfrac{1}{2} r s$）；重心（中線交點，頂點到重心：重心到對邊中點 $= 2:1$）。",
       "圓外一點到圓的兩條切線段等長，且圓心到切點垂直於切線。",
     ],
@@ -222,6 +382,13 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     misconceptions: [
       "常把外心與內心的作圖線搞混（記法：外心看頂點→中垂線；內心看邊→角平分線）。",
       "鈍角三角形的外心落在三角形外部，直角三角形外心在斜邊中點。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "三個社區合蓋捷運站（外心）vs 三條馬路蓋消防局（內心）",
+        scenario: "想在三個社區之間蓋一座大家走過去一樣遠的捷運站，就找**外心**（到三頂點等距）；想在三條大馬路圍成的三角公園裡蓋一座到三條路最短距離相等的消防局，就找**內心**（到三邊等距）；用一支筆尖頂住三角形厚紙板不掉下來，支點就是**重心**！",
+        takeaway: "外心看「點」、內心看「邊」、重心看「平衡」，背起來永遠不會混。",
+      },
     ],
     capFrequency: "high",
     feynmanPrompt: "請用一句口訣或邏輯區分「外心、內心、重心」各自是什麼線的交點，以及最重要的性質？",
@@ -250,12 +417,53 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
       "看到 $y = (x + 3)^2 - 2$ 誤以為頂點是 $(3, -2)$，其實是 $(-3, -2)$。",
       "誤以為盒狀圖箱子越長代表人數越多（其實人數比例都是 25%，箱子長代表資料越分散）。",
     ],
+    realLifeScenarios: [
+      {
+        title: "籃球三分球拋物線、段考盒狀圖與手遊抽卡機率",
+        scenario: "投籃出手後球的軌跡就是開口向下的拋物線，頂點 $(h, k)$ 就是最高點；看模擬考成績單的盒狀圖，只要你的分數超過 $Q_3$ 就穩居全校前 $25\\%$！手遊說單抽五星機率 $2\\%$，連抽兩次都沒中的機率是 $(0.98)^2$。",
+        takeaway: "二次函數找最高點／最大利潤，盒狀圖看你在群體的相對排名。",
+      },
+    ],
     capFrequency: "high",
     feynmanPrompt: "在盒狀圖裡，如果 $Q_1$ 到 $Q_2$ 這一段特別長，代表這群人「人數特別多」還是「分數特別分散」？為什麼？",
     feynmanKeywords: ["25%", "分散", "四分之一", "差距"],
     edges: [
       { targetId: "math-8a-2", type: "prerequisite", reason: "將一般式化為頂點式需要八上的配方法" },
       { targetId: "math-7b-1", type: "prerequisite", reason: "坐標平移與圖形交點概念承接七下直角坐標" },
+    ],
+  },
+  {
+    id: "math-9b-2",
+    subjectId: "math",
+    semester: "9B",
+    subDiscipline: "幾何",
+    unitTitle: "立體圖形與會考非選壓軸",
+    curriculumCode: "S-9-12 / S-9-13",
+    title: "柱體／錐體表面積體積、展開圖與非選寫作",
+    summary: "把立體圖形攤平成平面展開圖計算最短路徑與表面積，並掌握會考數學非選 3 分拿滿技巧。",
+    keyPoints: [
+      "柱體體積 $=$ 底面積 $\\times$ 高；表面積 $= 2 \\times$ 底面積 $+$ 底面周長 $\\times$ 高。",
+      "圓錐展開圖側面為扇形：扇形半徑 $=$ 圓錐斜高，扇形弧長 $=$ 底圓周長。",
+      "立體表面最短路徑（如螞蟻爬長方體或圓柱）：務必先畫「平面展開圖」，再連直線套畢氏定理。",
+    ],
+    formulasOrRules: ["柱體體積 $= B \\times h$", "圓柱側面積 $= 2\\pi r \\times h$"],
+    misconceptions: [
+      "求立體表面最短距離時忘記展開，直接沿著稜線折線加總。",
+      "圓錐側面扇形的圓心角忘記用「底圓周長 $\\div$ 側面整圓周長 $\\times 360^\\circ$」算。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "飲料紙盒包裝省紙設計與甜筒蛋捲皮",
+        scenario: "超商鋁箔包與圓柱汽水罐要在相同容量下用最少的紙板或鋁皮（最小表面積），靠的就是立體展開圖公式；霜淇淋甜筒攤開其實就是一個大扇形！",
+        takeaway: "遇到立體圖形別硬想，動手畫「展開圖」就能瞬間降維成平面幾何。",
+      },
+    ],
+    capFrequency: "medium",
+    feynmanPrompt: "如果一隻螞蟻要從長方體盒子的左下角爬到右上角，為什麼不能直接把長、寬、高加起來，而要畫展開圖？",
+    feynmanKeywords: ["展開圖", "直線", "最短", "畢氏定理"],
+    edges: [
+      { targetId: "math-8a-1", type: "prerequisite", reason: "展開圖求最短路徑必用畢氏定理" },
+      { targetId: "math-9a-2", type: "prerequisite", reason: "圓錐展開圖扇形弧長承接圓形公式" },
     ],
   },
 
@@ -267,23 +475,64 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     subDiscipline: "生物",
     unitTitle: "細胞、養分與生物體運輸",
     curriculumCode: "Da-Ⅳ-1 / Bb-Ⅳ-2",
-    title: "細胞構造、酵素作用與光合／呼吸作用",
-    summary: "理解生命運作的微觀引擎：從細胞胞器分工到植物光合作用與動植物循環運輸。",
+    title: "細胞構造、滲透作用、酵素與光合／呼吸作用",
+    summary: "理解生命運作的微觀引擎：從細胞胞器分工、水分滲透到酵素反應與植物光合／呼吸作用。",
     keyPoints: [
       "植物細胞比動物細胞多出細胞壁、葉綠體與較大液胞。",
       "酵素成分為蛋白質，具專一性與重複使用性，受溫度與酸鹼值影響（高溫會永久變性）。",
       "光合作用（葉綠體）：水＋二氧化碳 → 葡萄糖＋氧氣；呼吸作用（粒線體）：全天候進行。",
     ],
-    formulasOrRules: ["CO₂ + H₂O --(光/葉綠體)--> 葡萄糖 + O₂"],
+    formulasOrRules: ["$\\text{CO}_2 + \\text{H}_2\\text{O} \\xrightarrow{\\text{光/葉綠體}} \\text{葡萄糖} + \\text{O}_2$"],
     misconceptions: [
       "誤以為植物白天只行光合作用、晚上才行呼吸作用（事實上植物 24 小時都在呼吸！）。",
       "誤以為低溫會破壞酵素結構（低溫只是降低活性，回溫可恢復；高溫才會永久破壞）。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "醃高麗菜灑鹽出水、吃鳳梨咬舌頭與酵素洗衣精",
+        scenario: "做台式泡菜時灑鹽，菜葉外部鹽度高（高張溶液），水分因**滲透作用**跑出細胞所以菜變軟出水！吃新鮮鳳梨舌頭刺痛，是因為「鳳梨酵素」分解了口腔表面的蛋白質；如果先煮過或加鹽水，酵素變性或活性降低就不咬舌了！",
+        takeaway: "廚房料理到處都是滲透壓與酵素蛋白質的活教材。",
+      },
     ],
     capFrequency: "high",
     feynmanPrompt: "為什麼把食物放進冰箱「低溫」能保鮮，但加熱煮熟「高溫」之後酵素就再也回不來了？",
     feynmanKeywords: ["活性", "蛋白質", "破壞", "恢復", "變性"],
     edges: [
+      { targetId: "sci-7a-2", type: "extension", reason: "細胞吸收養分後，由動植物運輸與恆定系統接手運作" },
       { targetId: "sci-7b-1", type: "extension", reason: "細胞構造延伸至七下細胞分裂與遺傳基因" },
+    ],
+  },
+  {
+    id: "sci-7a-2",
+    subjectId: "science",
+    semester: "7A",
+    subDiscipline: "生物",
+    unitTitle: "運輸、神經內分泌與恆定性",
+    curriculumCode: "Db-Ⅳ-2 / Db-Ⅳ-4",
+    title: "維管束運輸、血液循環、反射與血糖體溫恆定",
+    summary: "理解人體如何像精密的自動空調一樣，靠循環、神經與激素維持體溫、血糖與水分平衡。",
+    keyPoints: [
+      "植物維管束：木質部（內側，由下往上運水與礦物質）、韌皮部（外側，雙向運送養分）。",
+      "神經反射（如手燙到縮回）由「脊髓」控制不經大腦，速度最快以保護身體。",
+      "飯後血糖上升→胰島素分泌降血糖；飢餓或緊張→升糖素／腎上腺素升血糖。",
+    ],
+    formulasOrRules: ["體循環：左心室→主動脈→全身→右心房", "肺循環：右心室→肺動脈→肺→左心房"],
+    misconceptions: [
+      "誤以為所有動脈血都是充氧血（肺動脈流的是缺氧血、肺靜脈才是充氧血！）。",
+      "把「反射動作（脊髓／腦幹）」誤當成由大腦決定。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "喝珍奶後想睡覺、手摸熱鍋秒縮回與跑完步臉紅出汗",
+        scenario: "手碰到燙鍋蓋在「感覺到痛」之前就已經先縮回來，是因為訊號走脊髓反射弧搶先救你！大熱天跑完 800 公尺臉紅出汗，是皮膚微血管擴張＋汗腺排汗散熱，這就是人體的**體溫恆定**機制。",
+        takeaway: "反射保命靠脊髓、長期調節靠內分泌激素，兩套系統聯手維持生命恆定。",
+      },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "為什麼手指不小心碰到熱水壺時，常常是「手先縮回來，下一秒才覺得好燙」？請用神經傳導路徑解釋。",
+    feynmanKeywords: ["脊髓", "反射", "大腦", "路徑", "保護"],
+    edges: [
+      { targetId: "sci-7a-1", type: "prerequisite", reason: "消化吸收後的養分透過血液循環送到全身細胞" },
     ],
   },
   {
@@ -292,18 +541,25 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     semester: "7B",
     subDiscipline: "生物",
     unitTitle: "生殖、遺傳與生態系",
-    curriculumCode: "Fc-Ⅳ-1 / Gc-Ⅳ-2",
-    title: "減數分裂、孟德爾遺傳與能量金字塔",
-    summary: "會考生物最常考的計算與圖表單元：棋盤方格算遺傳機率、食物網動態平衡分析。",
+    curriculumCode: "Fc-Ⅳ-1 / Fc-Ⅳ-3",
+    title: "減數分裂、孟德爾遺傳與棋盤方格機率",
+    summary: "會考生物最常考的計算與圖表單元：染色體套數變化、棋盤方格算遺傳機率與 ABO 血型。",
     keyPoints: [
-      "細胞分裂（體細胞）：複製 1 次、分裂 1 次，染色體套數不變（2n → 2n）；減數分裂（配子）：複製 1 次、分裂 2 次（2n → n）。",
-      "顯性基因（A）與隱性基因（a）組合可用棋盤方格計算子代性狀比例。",
-      "生態系中能量單向流動（每上升一階層約保留 10%），物質則可循環利用。",
+      "細胞分裂（體細胞）：複製 1 次、分裂 1 次，染色體套數不變（$2n \\rightarrow 2n$）；減數分裂（配子）：複製 1 次、分裂 2 次（$2n \\rightarrow n$）。",
+      "顯性基因（$A$）與隱性基因（$a$）組合可用棋盤方格計算子代性狀比例。",
+      "人類性染色體：女性 $XX$、男性 $XY$，決定胎兒性別的是精子帶 $X$ 還是 $Y$。",
     ],
-    formulasOrRules: ["Aa × Aa ⇒ 表現型 3 顯 : 1 隱", "能量傳遞效率 ≈ 10%"],
+    formulasOrRules: ["$Aa \\times Aa \\Rightarrow$ 表現型 $3$ 顯 $: 1$ 隱", "每胎生男生女獨立機率皆為 $\\dfrac{1}{2}$"],
     misconceptions: [
       "忘記人類體細胞有 23 對（46 條）染色體，但生殖細胞只有 23 條不成對。",
       "誤以為第一胎生男生，第二胎生女生的機率就會大於 $\\dfrac{1}{2}$（每胎獨立事件皆為 $\\dfrac{1}{2}$）。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "為什麼雙眼皮爸媽會生出單眼皮小孩？AB 型爸媽生不出 O 型？",
+        scenario: "如果爸媽都是雙眼皮但各帶一個隱性單眼皮基因（$Aa \\times Aa$），小孩就有 $\\dfrac{1}{4}$ 機率拿到 $aa$ 變單眼皮！同樣的，爸爸 AB 型（$I^A I^B$）一定會給出 $I^A$ 或 $I^B$，所以小孩絕不會是 O 型（$ii$）。",
+        takeaway: "棋盤方格不只是考題，更是看懂家族特徵與血型遺傳的密碼表。",
+      },
     ],
     capFrequency: "high",
     feynmanPrompt: "請解釋「細胞分裂」和「減數分裂」在染色體數量變化上有什麼不同？為什麼配子一定要減半？",
@@ -311,6 +567,40 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     edges: [
       { targetId: "sci-7a-1", type: "prerequisite", reason: "需先了解細胞核與染色體的基本定位" },
       { targetId: "math-9b-1", type: "cross_subject", reason: "遺傳棋盤方格本質上就是數學的古典機率計算" },
+      { targetId: "sci-7b-2", type: "extension", reason: "遺傳變異是達爾文天擇說與演化的原料" },
+    ],
+  },
+  {
+    id: "sci-7b-2",
+    subjectId: "science",
+    semester: "7B",
+    subDiscipline: "生物",
+    unitTitle: "演化、生物分類與生態系",
+    curriculumCode: "Gc-Ⅳ-1 / Gc-Ⅳ-2",
+    title: "達爾文天擇說、五界分類與 10% 能量金字塔",
+    summary: "理解生物多樣性怎麼在自然選擇下演化而來，並看懂食物網與生態系物質循環、能量流動。",
+    keyPoints: [
+      "天擇四步驟：個體差異 → 過度繁殖 → 生存競爭 → 適者生存（並非生物主動想要演化）。",
+      "林奈二名法：屬名（首字大寫）＋種小名（小寫），同屬必同科、界門綱目科屬種。",
+      "生態系中能量單向流動（每上升一階層約保留 $10\\%$），物質（碳、氮）則可循環利用。",
+    ],
+    formulasOrRules: ["分類階級：界 → 門 → 綱 → 目 → 科 → 屬 → 種", "能量傳遞效率 $\\approx 10\\%$"],
+    misconceptions: [
+      "誤以為細菌是「因為吃了抗生素才突變出抗藥性」（正確：突變原本就隨機存在，抗生素只是篩選出抗藥菌！）。",
+      "誤以為能量可以在生態系中循環再利用（能量會以熱能散失，不能循環）。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "為什麼醫生叫你抗生素一定要吃完整個療程？",
+        scenario: "如果吃兩天覺得好就停藥，體內殘存下來的剛好是抗藥性較強的細菌，它們大量繁殖後就變「超級細菌」，這正是生活中正在上演的**天擇**！另外，多吃蔬食比吃牛肉更低碳，也是因為食物鏈每高一階就有 $90\\%$ 能量散失。",
+        takeaway: "演化不是「用進廢退」，而是環境篩選原本就存在的個體差異。",
+      },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "為什麼亂停抗生素容易養出「抗藥性細菌」？這是細菌主動變強，還是天擇篩選的結果？",
+    feynmanKeywords: ["個體差異", "篩選", "存活", "繁殖", "天擇"],
+    edges: [
+      { targetId: "sci-7b-1", type: "prerequisite", reason: "基因突變與有性生殖重組提供了天擇所需的個體差異" },
     ],
   },
   {
@@ -318,26 +608,68 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     subjectId: "science",
     semester: "8A",
     subDiscipline: "理化",
-    unitTitle: "基本測量、密度與熱學",
-    curriculumCode: "Aa-Ⅳ-1 / Ba-Ⅳ-3",
-    title: "密度計算、波與光學成像、比熱熱平衡",
-    summary: "八上物理入門三大支柱：密度、光學透鏡成像與熱量 H = m × s × ΔT，會考實驗題必備。",
+    unitTitle: "基本測量、密度與光學波動",
+    curriculumCode: "Aa-Ⅳ-1 / Ba-Ⅳ-2",
+    title: "密度計算、溶液濃度、波動與凸凹透鏡成像",
+    summary: "八上物理入門支柱：密度 $D = \\dfrac{M}{V}$、波速 $v = f\\lambda$ 與光學透鏡成像，會考實驗題必備。",
     keyPoints: [
       "密度 $D = \\dfrac{M}{V}$：同種純物質在固定溫度下密度為定值，與質量大小無關。",
       "凸透鏡成像口訣：物在 $2F$ 外→縮小倒立實像；$2F$ 上→等大倒立實像；$F\\sim 2F$→放大倒立實像；$F$ 內→放大正立虛像。",
-      "熱平衡無熱量散失時：$H_{\\text{吸}} = H_{\\text{放}}$，即 $m_1 s_1 \\Delta T_1 = m_2 s_2 \\Delta T_2$。",
+      "近視眼成像在視網膜前，需配戴「凹透鏡」發散光線矯正；遠視／老花配戴「凸透鏡」。",
     ],
-    formulasOrRules: ["$D = \\dfrac{M}{V}$", "$H = m \\times s \\times \\Delta T$", "$v = f \\times \\lambda$"],
+    formulasOrRules: ["$D = \\dfrac{M}{V}$", "$v = f \\times \\lambda$", "重量百分濃度 $= \\dfrac{\\text{溶質}}{\\text{溶液}} \\times 100\\%$"],
     misconceptions: [
       "誤以為把一塊鐵切一半，它的密度也會變一半（密度是物質特性，不變！）。",
-      "比熱越大代表「越難升溫也越難降溫」，不是「吸熱越多溫度越高」。",
+      "把聲音的「響度（振幅）」與「音調（頻率）」搞混。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "珍奶冰塊為什麼浮在上面？近視眼鏡為什麼中間薄邊緣厚？",
+        scenario: "水結冰時體積膨脹、密度降到約 $0.9\\text{ g/cm}^3$（比液態水 $1.0$ 小），所以冰塊浮在飲料上、冬天湖面結冰湖底魚兒才不會凍死！近視眼鏡是**凹透鏡**（中間薄、邊緣厚），幫過早聚焦的光線稍微散開，剛好打在視網膜上。",
+        takeaway: "密度決定浮沉，透鏡形狀決定光線聚散——每天戴的眼鏡與喝的飲料都是理化！",
+      },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "為什麼近視眼要戴「凹透鏡」而不是「凸透鏡」？如果把一整塊冰塊切一半，它的密度會改變嗎？",
+    feynmanKeywords: ["視網膜", "發散", "不變", "特性", "密度"],
+    edges: [
+      { targetId: "math-7a-1", type: "prerequisite", reason: "測量單位換算與估算常使用科學記號" },
+      { targetId: "sci-8a-2", type: "extension", reason: "物質密度與微觀粒子觀點銜接熱學與原子結構" },
+      { targetId: "sci-8b-1", type: "extension", reason: "密度概念直接成為八下浮力與液體壓力核心" },
+    ],
+  },
+  {
+    id: "sci-8a-2",
+    subjectId: "science",
+    semester: "8A",
+    subDiscipline: "理化",
+    unitTitle: "熱學比熱與元素週期表",
+    curriculumCode: "Ba-Ⅳ-3 / Ja-Ⅳ-1",
+    title: "熱量 $H = ms\\Delta T$、熱平衡與原子週期表",
+    summary: "掌握比熱與三態變化熱量計算，並認識質子、中子、電子與元素週期表同族性質規律。",
+    keyPoints: [
+      "熱平衡無熱量散失時：$H_{\\text{吸}} = H_{\\text{放}}$，即 $m_1 s_1 \\Delta T_1 = m_2 s_2 \\Delta T_2$。",
+      "比熱越大代表「難升溫也難降溫」（水的比熱高達 $1\\text{ cal/g}\\cdot^\\circ\\text{C}$）。",
+      "原子序 $=$ 質子數 $=$ 電中性原子電子數；同族元素（縱行）化學性質相似。",
+    ],
+    formulasOrRules: ["$H = m \\times s \\times \\Delta T$", "質量數 $=$ 質子數 $+$ 中子數"],
+    misconceptions: [
+      "誤以為「比熱越大吸熱後溫度上升越快」（剛好相反，比熱越大溫度變化越小！）。",
+      "誤以為冰塊融化成水的過程中溫度會上升（三態變化時吸熱用來破壞結構，溫度維持 $0^\\circ\\text{C}$ 不變）。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "中午海邊沙灘超燙但海水涼涼的、保溫瓶真空層設計",
+        scenario: "同樣曬太陽，沙子比熱只有水的 $\\dfrac{1}{5}$，所以沙灘瞬間飆高溫燙腳、海水卻涼爽，這也造成白天吹海風、晚上吹陸風！保溫瓶用「夾層真空」阻斷傳導與對流、內壁鍍銀反射熱輻射，把熱傳播三招全擋下來。",
+        takeaway: "水的高比熱調節了台灣海島氣候，也幫人體維持恆溫。",
+      },
     ],
     capFrequency: "high",
     feynmanPrompt: "中午去海邊時，為什麼沙灘非常燙腳，但海水卻涼涼的？請用「比熱」的概念解釋。",
     feynmanKeywords: ["比熱", "水", "沙", "升溫", "溫度變化"],
     edges: [
-      { targetId: "math-7a-1", type: "prerequisite", reason: "測量單位換算與估算常使用科學記號" },
-      { targetId: "sci-8b-1", type: "extension", reason: "物質密度與微觀粒子觀點銜接八下化學反應與莫耳" },
+      { targetId: "sci-8a-1", type: "prerequisite", reason: "物質三態變化與測量觀念承接八上前半" },
+      { targetId: "sci-8b-1", type: "extension", reason: "原子結構與週期表直接銜接八下化學反應式與莫耳" },
     ],
   },
   {
@@ -348,11 +680,11 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     unitTitle: "化學反應、酸鹼鹽與浮力",
     curriculumCode: "Je-Ⅳ-1 / Ka-Ⅳ-2",
     title: "質量守恆、莫耳數、酸鹼中和與阿基米德浮力",
-    summary: "八下是理化難度跳升的分水嶺，搞懂莫耳橋梁與浮力受力分析，九年級就能輕鬆領先。",
+    summary: "八下是理化難度跳升的分水嶺，搞懂莫耳橋梁、pH 值與浮力受力分析，九年級就能輕鬆領先。",
     keyPoints: [
-      "化學反應前後原子種類與數目不變（質量守恆）；反應係數比 = 分子數比 = 莫耳數比。",
-      "pH = -log[H⁺]：pH 每差 1，氫離子濃度差 10 倍；酸鹼中和為放熱反應（H⁺ + OH⁻ → H₂O）。",
-      "浮力 B = 排開液體重 = V排 × D液；浮體時 B = 物重 W；沉體時 B < W。",
+      "化學反應前後原子種類與數目不變（質量守恆）；反應係數比 $=$ 分子數比 $=$ 莫耳數比。",
+      "pH 每差 $1$，氫離子濃度差 $10$ 倍；酸鹼中和為放熱反應（$\\text{H}^+ + \\text{OH}^- \\rightarrow \\text{H}_2\\text{O}$）。",
+      "浮力 $B = V_{\\text{排}} \\times D_{\\text{液}}$；浮體時 $B = W$；沉體時 $B < W$。",
     ],
     formulasOrRules: [
       "莫耳數 $n = \\dfrac{\\text{質量}}{\\text{分子量}}$",
@@ -361,7 +693,14 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     ],
     misconceptions: [
       "誤以為浮體沉入越深浮力越大，其實完全沒入成為沉體後，排開體積不變，浮力就不再增加。",
-      "稀釋強酸（如鹽酸）時，不管加多少水，pH 值只會趨近 7，絕對不會變成鹼性（>7）。",
+      "稀釋強酸（如鹽酸）時，不管加多少水，pH 值只會趨近 7，絕對不會變成鹼性（$>7$）。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "胃酸過多吃胃藥、死海不會沉下去與鐵船浮在海上",
+        scenario: "吃太撐胃酸過多時，胃藥裡的弱鹼成分（如碳酸氫鈉、氫氧化鋁）會進行**酸鹼中和**緩解不適！實心鐵塊會沉但數萬噸鐵船能浮，是因為船身做成中空大幅增加排開水體積 $V_{\\text{排}}$，讓浮力大到撐起船重；死海鹽度高、$D_{\\text{液}}$ 大，人躺著就能看報紙！",
+        takeaway: "酸鹼中和看離子反應，浮體永遠記住「浮力＝物重」，沉體看「排開體積」。",
+      },
     ],
     capFrequency: "high",
     feynmanPrompt: "一艘鐵船和一塊同樣重量的實心鐵塊丟進水裡，為什麼鐵船會浮起來、鐵塊會沉下去？請用「排開水的體積」解釋。",
@@ -381,14 +720,21 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
     title: "x-t / v-t 圖判讀、F = ma 與力學能守恆",
     summary: "會考物理最核心大魔王！看懂圖形斜率與面積、畫出受力圖，就能破解 80% 力學計算題。",
     keyPoints: [
-      "v-t 圖中：斜率代表加速度 a，圖線與時間軸圍成的面積代表位移 Δx。",
-      "牛頓三大定律：慣性（合力=0 則靜者恆靜、動者等速）；F = ma；作用力與反作用力（大小相等、方向相反、作用在不同物體上，不可抵銷）。",
-      "作功 W = F × S（力與位移方向平行才作功）；無阻力時動能＋位能守恆。",
+      "$v\\text{-}t$ 圖中：斜率代表加速度 $a$，圖線與時間軸圍成的面積代表位移 $\\Delta x$。",
+      "牛頓三大定律：慣性（合力 $= 0$ 則靜者恆靜、動者等速）；$F = ma$；作用力與反作用力（大小相等、方向相反、作用在不同物體上，不可抵銷）。",
+      "作功 $W = F \\times S$（力與位移方向平行才作功）；無阻力時動能＋位能守恆。",
     ],
     formulasOrRules: ["$F = m \\times a$", "$W = F \\times S$", "$E_k = \\dfrac{1}{2}mv^2$，$U = mgh$"],
     misconceptions: [
       "把「作用力與反作用力」和「兩力平衡」搞混（兩力平衡作用在同一物體上才可抵銷）。",
-      "誤以為物體在移動就一定有淨力作用（等速度運動合力為 0！）。",
+      "誤以為物體在移動就一定有淨力作用（等速度運動合力為 $0$！）。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "公車緊急煞車往前撲、雲霄飛車俯衝與安全氣囊",
+        scenario: "公車突然急煞，腳停住了但上半身因為**慣性**繼續往前衝；雲霄飛車爬到最高點時重力位能 $mgh$ 最大、往下俯衝時不斷轉成動能 $\\dfrac{1}{2}mv^2$，所以越低處速度越快！安全氣囊則是延長碰撞時間來減小撞擊力。",
+        takeaway: "搭公車抓緊扶手是對抗慣性，雲霄飛車則是力學能守恆的最佳大型實驗室。",
+      },
     ],
     capFrequency: "high",
     feynmanPrompt: "手提著書包在平地上「等速度」往前走，為什麼物理上說手對書包「沒有作功」？",
@@ -413,10 +759,21 @@ export const MATH_AND_SCIENCE_NODES: KnowledgeNode[] = [
       "台灣位於歐亞板塊與菲律賓海板塊聚合交界處，花東縱谷為板塊縫合線。",
       "日食必發生於農曆初一（朔，月在日地之間）；月食必發生於農曆十五（望，地在日月之間）。",
     ],
-    formulasOrRules: ["$V = I \\times R$", "$P = I \\times V = \\dfrac{V^2}{R}$", "$1$ 度電 $= 1\\text{ kWh} = 3.6 \\times 10^6\\text{ J}$"],
+    formulasOrRules: [
+      "$V = I \\times R$",
+      "$P = I \\times V = \\dfrac{V^2}{R}$",
+      "$1$ 度電 $= 1\\text{ kWh} = 3.6 \\times 10^6\\text{ J}$",
+    ],
     misconceptions: [
       "混淆串聯與並聯特性（家用電器是並聯，電壓皆 110V；開越多電器總電流越大，易跳電）。",
       "誤以為台灣夏天吹東北季風（夏天吹西南季風、冬天吹東北季風）。",
+    ],
+    realLifeScenarios: [
+      {
+        title: "延長線同時插吹風機＋電鍋會跳電、手機無線充電原理",
+        scenario: "家裡插座全部是**並聯**（電壓都是 110V），同時開吹風機（1100W $\\Rightarrow 10\\text{A}$）和微波爐（1100W $\\Rightarrow 10\\text{A}$），總電流達 $20\\text{A}$ 超過延長線 $15\\text{A}$ 上限就會跳電或發熱走火！手機無線充電板則是利用**法拉第電磁感應**隔空生電。",
+        takeaway: "高功率發熱電器（吹風機、電鍋、氣炸鍋）千萬別插在同一條延長線上！",
+      },
     ],
     capFrequency: "high",
     feynmanPrompt: "為什麼家裡延長線同時插太多高功率電器（如吹風機＋電鍋）容易跳電或走火？請用「並聯」與「總電流」說明。",

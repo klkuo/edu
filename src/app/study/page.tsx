@@ -9,6 +9,7 @@ import {
   BookOpen,
   Bot,
   CheckCircle2,
+  Compass,
   GitBranch,
   HelpCircle,
   Lightbulb,
@@ -222,6 +223,32 @@ function StudyRoomContent() {
                 ))}
               </ul>
             </div>
+
+            {/* Real-life Scenarios (數學 / 理化 / 生物 / 地科生活應用) */}
+            {node.realLifeScenarios && node.realLifeScenarios.length > 0 && (
+              <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+                <h2 className="flex items-center gap-1.5 text-xs font-bold text-emerald-900">
+                  <Compass className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                  生活使用情境（為什麼要學這個？）
+                </h2>
+                <div className="mt-2.5 space-y-3">
+                  {node.realLifeScenarios.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-lg border border-emerald-200/80 bg-white/90 p-3 text-xs leading-relaxed"
+                    >
+                      <div className="font-bold text-emerald-950">🌟 {item.title}</div>
+                      <p className="mt-1 text-slate-700">
+                        <MathText text={item.scenario} />
+                      </p>
+                      <div className="mt-1.5 rounded bg-emerald-50 px-2 py-1 font-medium text-emerald-800">
+                        💡 記憶關鍵：<MathText text={item.takeaway} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Knowledge Graph Connections (融會貫通核心) */}
