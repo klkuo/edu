@@ -19,6 +19,7 @@ import { PRACTICE_QUESTIONS, WRITING_PROMPTS } from "@/data/questions";
 import { CAP_LEVELS, EXAM_DISTRICTS, SUBJECTS, scoreToCapLevel } from "@/data/subjects";
 import { gradeWritingOrMath } from "@/lib/ai";
 import { loadFullSubjectQuestions } from "@/lib/capBank";
+import { speakDialogue } from "@/lib/tts";
 import { MathText } from "@/components/MathText";
 import { useEdu } from "@/lib/storage";
 import type { CapLevel, ExamDistrictId, PracticeQuestion, SubjectId } from "@/types/edu";
@@ -49,7 +50,7 @@ function ExamCenterContent() {
   const examUnitId = searchParams.get("unit") || "all";
 
   // --- Tab 1: Mock Exam State ---
-  const [examSourceFilter, setExamSourceFilter] = useState<"all" | "original" | "variation">("all");
+  const [examSourceFilter, setExamSourceFilter] = useState<"all" | "original" | "variation" | "listening">("all");
   const [bankBySubject, setBankBySubject] = useState<Partial<Record<SubjectId, PracticeQuestion[]>>>({});
   const loadedBank = useMemo(
     () => bankBySubject[examSubject] ?? PRACTICE_QUESTIONS.filter((q) => q.subjectId === examSubject),
@@ -86,6 +87,7 @@ function ExamCenterContent() {
 
   const examQuestions = useMemo(() => {
     return loadedBank.filter((q) => {
+      if (examSourceFilter === "listening") return Boolean(q.audioTranscript);
       if (examYear !== "all" && q.capYear !== examYear) return false;
       if (examUnitId !== "all" && !q.nodeIds.includes(examUnitId)) return false;
       if (examSourceFilter === "original" && q.sourceType !== "cap_past") return false;
@@ -188,6 +190,9 @@ function ExamCenterContent() {
   const resetExam = (nextSub?: SubjectId) => {
     if (nextSub) {
       updateExamParams({ subject: nextSub, unit: "all" });
+      if (nextSub !== "english" && examSourceFilter === "listening") {
+        setExamSourceFilter("all");
+      }
     }
     setExamPage(1);
     setAnswers({});
@@ -195,12 +200,7 @@ function ExamCenterContent() {
   };
 
   const speakAudio = (text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
-    u.rate = speechRate;
-    window.speechSynthesis.speak(u);
+    speakDialogue(text, speechRate);
   };
 
   // --- Tab 2: Placement Calculator State ---
@@ -389,6 +389,9 @@ function ExamCenterContent() {
                   { id: "all" as const, label: "真題＋變化題" },
                   { id: "original" as const, label: "🏷️ 僅官方真題" },
                   { id: "variation" as const, label: "🔄 僅變化類似題" },
+                  ...(examSubject === "english"
+                    ? [{ id: "listening" as const, label: "🎧 英聽整卷 (21 題)" }]
+                    : []),
                 ].map((f) => (
                   <button
                     key={f.id}

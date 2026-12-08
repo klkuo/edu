@@ -37,6 +37,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
     ]
   },
   {
@@ -72,6 +75,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
     ]
   },
   {
@@ -107,6 +113,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
     ]
   },
   {
@@ -142,6 +151,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
     ]
   },
   {
@@ -177,6 +189,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
     ]
   },
   {
@@ -212,6 +227,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
     ]
   },
   {
@@ -247,6 +265,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
     ]
   },
   {
@@ -282,6 +303,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
     ]
   },
   {
@@ -317,6 +341,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
     ]
   },
   {
@@ -352,6 +379,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
     ]
   },
   {
@@ -387,6 +417,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
     ]
   },
   {
@@ -421,6 +454,22 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "targetId": "eng-7a-1",
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
+      }
+    ],
+    "formulasOrRules": [
+      "現在進行式：Be (am/is/are) + V-ing",
+      "祈使句：原形動詞開頭；否定 Don't + V原形"
+    ],
+    "exampleSentences": [
+      {
+        "en": "Look! The students are practicing basketball on the playground.",
+        "zh": "看！學生們正在操場上練習打籃球。",
+        "highlight": "Look! + are practicing（現在進行式）"
+      },
+      {
+        "en": "Don't run in the hallway, please.",
+        "zh": "請不要在走廊上奔跑。",
+        "highlight": "Don't + 原形動詞（否定祈使句）"
       }
     ]
   },
@@ -457,6 +506,22 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "三單動詞變化：一般 +s；ch/sh/s/x/o +es；子音+y 去y+ies",
+      "助動詞 do / does / can 後面接原形動詞"
+    ],
+    "exampleSentences": [
+      {
+        "en": "She studies English for thirty minutes every night.",
+        "zh": "她每天晚上讀三十分鐘英文。",
+        "highlight": "studies（第三人稱單數現在式）"
+      },
+      {
+        "en": "Does your brother play the guitar?",
+        "zh": "你哥哥會彈吉他嗎？",
+        "highlight": "Does + 主詞 + 原形動詞"
+      }
     ]
   },
   {
@@ -491,6 +556,22 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "targetId": "eng-7b-1",
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
+      }
+    ],
+    "formulasOrRules": [
+      "過去簡單式：V-ed 或不規則變化；did + 原形動詞",
+      "時間線索：yesterday, last week, two days ago"
+    ],
+    "exampleSentences": [
+      {
+        "en": "We visited the science museum with our teacher yesterday.",
+        "zh": "我們昨天和老師一起參觀了科博館。",
+        "highlight": "visited ... yesterday（過去式）"
+      },
+      {
+        "en": "Did you bring your umbrella this morning?",
+        "zh": "你今天早上有帶雨傘嗎？",
+        "highlight": "Did + 主詞 + bring（原形）"
       }
     ]
   },
@@ -527,6 +608,22 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "未來式：will + V原形 / be going to + V原形",
+      "天氣表達：It is rainy/sunny. / It rains a lot in summer."
+    ],
+    "exampleSentences": [
+      {
+        "en": "It is going to rain this afternoon, so take a raincoat.",
+        "zh": "今天下午要下雨了，所以帶件雨衣吧。",
+        "highlight": "be going to + V原形"
+      },
+      {
+        "en": "We have a lot of rain in Taipei in winter.",
+        "zh": "台北冬天有很多雨。",
+        "highlight": "人/地方 + have + rain（名詞）"
+      }
     ]
   },
   {
@@ -561,6 +658,22 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "targetId": "eng-8a-1",
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
+      }
+    ],
+    "formulasOrRules": [
+      "接 to V：want, plan, decide, hope, need",
+      "接 V-ing：enjoy, practice, keep, finish, mind, avoid"
+    ],
+    "exampleSentences": [
+      {
+        "en": "I enjoy listening to English podcasts while walking home.",
+        "zh": "我喜歡走路回家時聽英文播客。",
+        "highlight": "enjoy + V-ing"
+      },
+      {
+        "en": "They decided to join the beach cleanup this Saturday.",
+        "zh": "他們決定這週六參加淨灘活動。",
+        "highlight": "decide + to V"
       }
     ]
   },
@@ -597,6 +710,22 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "人 + spend + 時間/錢 + (in) V-ing / on N",
+      "物 + cost + 人 + 錢｜It + takes + 人 + 時間 + to V"
+    ],
+    "exampleSentences": [
+      {
+        "en": "It took me twenty minutes to solve that math problem.",
+        "zh": "我花了二十分鐘解開那題數學。",
+        "highlight": "It takes + 人 + 時間 + to V"
+      },
+      {
+        "en": "She spent five hundred dollars on a new backpack.",
+        "zh": "她花了五百元買一個新背包。",
+        "highlight": "人 + spend + 錢 + on 物"
+      }
     ]
   },
   {
@@ -631,6 +760,22 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "targetId": "eng-8b-1",
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
+      }
+    ],
+    "formulasOrRules": [
+      "連綴動詞 look/sound/smell/taste/feel + 形容詞 / like + 名詞",
+      "使役 make/let/have + O + 原形動詞"
+    ],
+    "exampleSentences": [
+      {
+        "en": "The soup smells delicious, and it tastes even better!",
+        "zh": "這碗湯聞起來很香，喝起來更棒！",
+        "highlight": "smell / taste + 形容詞"
+      },
+      {
+        "en": "Our coach made us run three laps around the field.",
+        "zh": "教練要我們繞操場跑三圈。",
+        "highlight": "make + 受詞 + 原形動詞"
       }
     ]
   },
@@ -667,6 +812,22 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "If 條件子句：If + 現在簡單式, 主句 + will + V原形",
+      "不定代名詞：one... the other（兩者）/ one... another（三者以上）"
+    ],
+    "exampleSentences": [
+      {
+        "en": "If it is sunny tomorrow, we will go biking by the river.",
+        "zh": "如果明天放晴，我們就去河濱騎腳踏車。",
+        "highlight": "If 現在式代替未來式"
+      },
+      {
+        "en": "I have two pens. One is blue, and the other is red.",
+        "zh": "我有兩支筆，一支藍色，另一支紅色。",
+        "highlight": "兩者限定：one ... the other"
+      }
     ]
   },
   {
@@ -701,6 +862,22 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "targetId": "eng-9a-1",
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
+      }
+    ],
+    "formulasOrRules": [
+      "被動語態：be + p.p. (+ by + 行為者)",
+      "名詞子句／間接問句：疑問詞 + 主詞 + 動詞（不可倒裝！）"
+    ],
+    "exampleSentences": [
+      {
+        "en": "This historic bridge was built over a hundred years ago.",
+        "zh": "這座歷史古橋建於一百多年前。",
+        "highlight": "was built（過去式被動語態）"
+      },
+      {
+        "en": "Do you know where the nearest MRT station is?",
+        "zh": "你知道最近的捷運站在哪裡嗎？",
+        "highlight": "間接問句語序：where + S + V"
       }
     ]
   },
@@ -737,6 +914,22 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "關係代名詞：人用 who/that，物用 which/that；逗號後不可用 that",
+      "too + adj. + to V（太…而不能）＝ so + adj. + that + 否定句"
+    ],
+    "exampleSentences": [
+      {
+        "en": "The boy who is wearing a red cap is my cousin.",
+        "zh": "戴紅帽子的那個男孩是我表弟。",
+        "highlight": "關係代名詞 who 修飾先行詞 boy"
+      },
+      {
+        "en": "The box is too heavy for me to lift.",
+        "zh": "這箱子太重了，我搬不動。",
+        "highlight": "too ... to ... 句型"
+      }
     ]
   },
   {
@@ -771,6 +964,17 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "targetId": "eng-9b-1",
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
+      }
+    ],
+    "formulasOrRules": [
+      "長難句拆解法：先抓主詞＋主要動詞，再括號隔離介系詞片語與關係子句",
+      "克漏字黃金步驟：先讀完整段抓時態與轉折（but / however / so），再看選項"
+    ],
+    "exampleSentences": [
+      {
+        "en": "Although the chart shows a rise in sales, costs also grew sharply.",
+        "zh": "雖然圖表顯示銷量上升，但成本也大幅增加。",
+        "highlight": "Although 轉折對比句型"
       }
     ]
   },
@@ -807,6 +1011,17 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "比例式內項乘積＝外項乘積：$a:b = c:d \\Rightarrow ad = bc$",
+      "正比：$y = kx$（$k \\neq 0$）；反比：$xy = k$（$k \\neq 0$）"
+    ],
+    "realLifeScenarios": [
+      {
+        "title": "飲料特調與地圖比例尺",
+        "scenario": "紅茶與鮮奶比例為 $3:2$，若要調出 $500\\text{ mL}$ 鮮奶茶，設紅茶 $3r$、鮮奶 $2r$，得 $5r=500 \\Rightarrow r=100$。",
+        "takeaway": "連比與分配問題一律設參數 $r$，計算最穩不出錯。"
+      }
     ]
   },
   {
@@ -841,6 +1056,17 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "targetId": "math-8a-1",
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
+      }
+    ],
+    "formulasOrRules": [
+      "畢氏定理：$a^2 + b^2 = c^2$（$c$ 為斜邊）",
+      "常見畢氏數：$(3,4,5)$、$(5,12,13)$、$(7,24,25)$、$(8,15,17)$"
+    ],
+    "realLifeScenarios": [
+      {
+        "title": "梯子靠牆高度計算",
+        "scenario": "長 $2.5$ 公尺的梯子斜靠牆壁，梯腳距牆底 $0.7$ 公尺，由 $7\\text{-}24\\text{-}25$ 縮小 $10$ 倍立刻得知梯頂距地面 $2.4$ 公尺。",
+        "takeaway": "背熟四組畢氏數與倍數縮放，會考計算速度翻倍！"
       }
     ]
   },
@@ -877,6 +1103,17 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "一次函數：$y = ax + b$（$a \\neq 0$），$a$ 決定傾斜方向、$b$ 為 $y$ 軸截距",
+      "常數函數：$y = b$（水平直線）"
+    ],
+    "realLifeScenarios": [
+      {
+        "title": "手機月租費與計程車跳表",
+        "scenario": "基本月租 $199$ 元加上每分鐘 $2$ 元通話費，總費用 $y = 2x + 199$ 即標準線型函數。",
+        "takeaway": "題目給「固定底費＋每單位費率」就是 $y = ax + b$！"
+      }
     ]
   },
   {
@@ -911,6 +1148,18 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "targetId": "math-9a-2",
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
+      }
+    ],
+    "formulasOrRules": [
+      "外心：中垂線交點，$OA=OB=OC=R$；直角△外心在斜邊中點",
+      "內心：角平分線交點，面積 $= \\dfrac{1}{2}sr$（$s$ 為周長）",
+      "重心：中線交點，分中線 $2:1$，切出 6 塊等面積小三角形"
+    ],
+    "realLifeScenarios": [
+      {
+        "title": "三村莊共用消防站選址",
+        "scenario": "若要讓消防站到三個村莊（頂點）距離相等，應選在「外心」；若要到三條馬路（三邊）距離相等，則選在「內心」。",
+        "takeaway": "「到頂點等距→外心」、「到三邊等距→內心」是會考年年必考轉換！"
       }
     ]
   },
@@ -947,6 +1196,17 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "四分位距 $\\text{IQR} = Q_3 - Q_1$（代表中間 50% 資料的分散度）",
+      "古典機率 $P(A) = \\dfrac{\\text{符合條件的事件數}}{\\text{全部等可能情形數}}$"
+    ],
+    "realLifeScenarios": [
+      {
+        "title": "兩班段考成績盒狀圖比較",
+        "scenario": "甲班中位數較高但箱子很長，代表整體平均較高但同學程度落差大；乙班箱子短代表分數集中穩定。",
+        "takeaway": "盒狀圖只看得出 25%/50%/75% 位置，看不出「算術平均數」與「確切人數」！"
+      }
     ]
   },
   {
@@ -982,6 +1242,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
     ]
   },
   {
@@ -1017,6 +1280,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
     ]
   },
   {
@@ -1052,6 +1318,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
     ]
   },
   {
@@ -1087,6 +1356,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
     ]
   },
   {
@@ -1122,6 +1394,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
     ]
   },
   {
@@ -1157,6 +1432,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
     ]
   },
   {
@@ -1192,6 +1470,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
     ]
   },
   {
@@ -1227,6 +1508,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
     ]
   },
   {
@@ -1261,6 +1545,17 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "targetId": "sci-7a-1",
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
+      }
+    ],
+    "formulasOrRules": [
+      "光合作用：$\\text{水} + \\text{二氧化碳} \\xrightarrow{\\text{光能／葉綠體}} \\text{葡萄糖} + \\text{氧氣} + \\text{水}$",
+      "澱粉檢驗：碘液由黃褐色變藍黑色；葡萄糖檢驗：本氏液隔水加熱由藍變綠／黃／橙／紅"
+    ],
+    "realLifeScenarios": [
+      {
+        "title": "發燒為何會沒食慾？",
+        "scenario": "人體消化酵素最適溫度約 $37^\\circ\\text{C}$，發燒使體溫過高導致酵素活性下降，消化速度變慢。",
+        "takeaway": "低溫只會「暫時抑制」酵素活性，高溫則會使蛋白質變性而「永久失活」！"
       }
     ]
   },
@@ -1297,6 +1592,17 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "顯隱性雜交：$Aa \\times Aa \\rightarrow 1\\,AA : 2\\,Aa : 1\\,aa$（表現型 $3:1$）",
+      "人類性別決定：母親卵子只提供 $X$，父親精子提供 $X$ 或 $Y$，每胎生男生女機率皆為 $\\dfrac{1}{2}$"
+    ],
+    "realLifeScenarios": [
+      {
+        "title": "ABO 血型親子鑑定推論",
+        "scenario": "A 型（$I^A i$）與 B 型（$I^B i$）父母，透過棋盤方格可知子代有可能生出 A、B、AB、O 四種任何血型！",
+        "takeaway": "判斷血型可能性時，一定要把「異型合子 $I^A i$、$I^B i$」考慮進去。"
+      }
     ]
   },
   {
@@ -1331,6 +1637,18 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "targetId": "sci-8a-1",
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
+      }
+    ],
+    "formulasOrRules": [
+      "波速公式：$v = f \\times \\lambda = \\dfrac{\\lambda}{T}$",
+      "聲速（空氣中）：$v \\approx 331 + 0.6T\\text{ (m/s)}$",
+      "凸透鏡成像口訣：物近像遠像變大（實像區）"
+    ],
+    "realLifeScenarios": [
+      {
+        "title": "近視與遠視眼鏡選擇",
+        "scenario": "近視是成像在視網膜前方，須配戴「凹透鏡」發散光線使像後移；遠視／老花則配戴「凸透鏡」會聚光線。",
+        "takeaway": "凹透鏡不論物距遠近，永遠只成「正立縮小虛像」！"
       }
     ]
   },
@@ -1367,6 +1685,17 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "$[\\text{H}^+] = 10^{-\\text{pH}}\\,\\text{M}$；pH 每差 1，$[\\text{H}^+]$ 差 10 倍",
+      "酸鹼中和：$\\text{H}^+ + \\text{OH}^- \\rightarrow \\text{H}_2\\text{O} + \\text{熱量}$（放熱反應）"
+    ],
+    "realLifeScenarios": [
+      {
+        "title": "胃酸過多吃胃藥（制酸劑）",
+        "scenario": "胃藥含弱鹼性物質（如碳酸氫鈉或氫氧化鋁），可中和過多胃酸（鹽酸），使胃液 pH 值上升。",
+        "takeaway": "酸液稀釋時 pH 值會趨近 7，但永遠不會大於 7 變成鹼性！"
+      }
     ]
   },
   {
@@ -1402,6 +1731,17 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "固體壓力 $P = \\dfrac{F}{A}$；液體壓力 $P = h \\times D$",
+      "浮體浮力 $B = W_{\\text{物}}$；沉體浮力 $B = V_{\\text{物}} \\times D_{\\text{液}}$"
+    ],
+    "realLifeScenarios": [
+      {
+        "title": "貨輪從淡水河駛入海水",
+        "scenario": "船隻始終為浮體，故所受浮力等於船重「維持不變」；因海水密度較大，吃水線變淺（沒入體積變小）。",
+        "takeaway": "判斷浮力第一秒先問：「是浮體還是沉體？」浮體直接看物重！"
+      }
     ]
   },
   {
@@ -1436,6 +1776,17 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "targetId": "sci-9a-1",
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
+      }
+    ],
+    "formulasOrRules": [
+      "作功 $W = F \\times S$（力與位移須平行）；功率 $P = \\dfrac{W}{t}$",
+      "動能 $E_k = \\dfrac{1}{2}mv^2$；重力位能 $U = mgh$"
+    ],
+    "realLifeScenarios": [
+      {
+        "title": "提書包水平等速走進教室",
+        "scenario": "手對書包施力向上，但書包位移方向水平，兩者互相垂直（$90^\\circ$），故手對書包作功為 $0$！",
+        "takeaway": "簡單機械（滑輪、槓桿、斜面）可以省力或省時，但永遠「不能省功」！"
       }
     ]
   },
@@ -1507,6 +1858,17 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "電功率 $P = I \\times V = I^2 R = \\dfrac{V^2}{R}$",
+      "1 度電 $= 1\\text{ kWh} = 1000\\text{ W} \\times 3600\\text{ s} = 3.6 \\times 10^6\\text{ J}$"
+    ],
+    "realLifeScenarios": [
+      {
+        "title": "延長線同時插電鍋與吹風機跳電",
+        "scenario": "家用插座皆為並聯，高功率電器同時使用使總電流 $I_{\\text{總}} = I_1 + I_2$ 超過保險絲安全上限而斷電。",
+        "takeaway": "度數是「電能」單位（千瓦×小時），不是電功率單位！"
+      }
     ]
   },
   {
@@ -1541,6 +1903,17 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "targetId": "sci-9b-1",
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
+      }
+    ],
+    "formulasOrRules": [
+      "北半球氣流口訣：高氣壓「順時針外流、中心下沉、晴朗」；低氣壓「逆時針內流、中心上升、陰雨」",
+      "等壓線越密集，水平氣壓梯度力越大、風速越強"
+    ],
+    "realLifeScenarios": [
+      {
+        "title": "台灣五六月梅雨季成因",
+        "scenario": "北方大陸冷氣團與南方太平洋暖氣團勢力相當在台灣上空形成「滯留鋒」，帶來連日陰雨。",
+        "takeaway": "冷鋒過境後氣溫驟降、氣壓上升；暖鋒過境後氣溫回升。"
       }
     ]
   },
@@ -1577,6 +1950,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
     ]
   },
   {
@@ -1612,6 +1988,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
     ]
   },
   {
@@ -1647,6 +2026,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
     ]
   },
   {
@@ -1682,6 +2064,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
     ]
   },
   {
@@ -1717,6 +2102,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
     ]
   },
   {
@@ -1752,6 +2140,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
     ]
   },
   {
@@ -1787,6 +2178,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
     ]
   },
   {
@@ -1822,6 +2216,9 @@ export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
         "type": "extension",
         "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
       }
+    ],
+    "formulasOrRules": [
+      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
     ]
   }
 ];

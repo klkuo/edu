@@ -14,6 +14,7 @@ interface RawCapItem {
   img?: string;
   p?: string;
   pimg?: string;
+  exp?: string;
 }
 
 const subjectCache: Partial<Record<SubjectId, PracticeQuestion[]>> = {};
@@ -61,7 +62,9 @@ export async function loadFullSubjectQuestions(subjectId: SubjectId): Promise<Pr
           imageUrl: r.img ? `${basePath}${r.img}` : undefined,
           passage: r.p || undefined,
           passageImageUrl: r.pimg ? `${basePath}${r.pimg}` : undefined,
-          explanation: `【${r.y} 年國中教育會考官方參考答案：(${ansLetter})】本題對應 108 課綱「${node ? `${node.semester} ${node.title}` : r.nid}」，可點擊上方課綱標籤回學習室複習核心觀念或向 AI 家教提問細節。`,
+          explanation:
+            r.exp ||
+            `【${r.y} 年國中教育會考官方參考答案：(${ansLetter})】本題對應 108 課綱「${node ? `${node.semester} ${node.title}` : r.nid}」，可點擊上方課綱標籤回學習室複習核心觀念或向 AI 家教提問細節。`,
           socraticHint: node
             ? `提示：本題考的是「${node.unitTitle}」的核心概念——${node.keyPoints[0]}`
             : "仔細閱讀題幹關鍵詞與選項差異，先排除明顯與事實不符的選項！",

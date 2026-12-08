@@ -23,6 +23,7 @@ import { SUBJECTS } from "@/data/subjects";
 import { UNIT_DEEP_DIVE } from "@/data/unit-deep-dive";
 import { askSocraticTutor, evaluateFeynmanExplanation } from "@/lib/ai";
 import { loadFullSubjectQuestions } from "@/lib/capBank";
+import { speakDialogue } from "@/lib/tts";
 import { MathText } from "@/components/MathText";
 import { StudyDiagram } from "@/components/StudyDiagram";
 import { useEdu } from "@/lib/storage";
@@ -194,12 +195,7 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
   };
 
   const speakEnglish = (text: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "en-US";
-    utter.rate = 0.92;
-    window.speechSynthesis.speak(utter);
+    speakDialogue(text, 0.92);
   };
 
   return (

@@ -6,10 +6,12 @@ import {
   ArrowRight,
   BookOpen,
   Calendar,
+  CheckCircle2,
   ClipboardCheck,
   Flame,
   GitBranch,
   Languages,
+  ListChecks,
   RotateCcw,
   Sparkles,
   Target,
@@ -20,18 +22,43 @@ import { MathText } from "@/components/MathText";
 import { useEdu } from "@/lib/storage";
 
 export default function DashboardPage() {
-  const { profile, masteryMap, mistakes, examAttempts } = useEdu();
+  const { profile, masteryMap, mistakes, examAttempts, masteredVocabIds } = useEdu();
   const [nowTs, setNowTs] = useState<number | null>(null);
+  const [dailyDone, setDailyDone] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     let active = true;
     queueMicrotask(() => {
-      if (active) setNowTs(Date.now());
+      if (!active) return;
+      const ts = Date.now();
+      setNowTs(ts);
+      const todayKey = `cap_daily_checks_${new Date(ts).toISOString().slice(0, 10)}`;
+      try {
+        const saved = localStorage.getItem(todayKey);
+        if (saved) setDailyDone(JSON.parse(saved));
+      } catch {
+        // ignore storage errors
+      }
     });
     return () => {
       active = false;
     };
   }, []);
+
+  const toggleDailyTask = (taskId: string) => {
+    setDailyDone((prev) => {
+      const next = { ...prev, [taskId]: !prev[taskId] };
+      if (nowTs !== null) {
+        const todayKey = `cap_daily_checks_${new Date(nowTs).toISOString().slice(0, 10)}`;
+        try {
+          localStorage.setItem(todayKey, JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+      }
+      return next;
+    });
+  };
 
   const examTs = new Date(profile.capExamDate).getTime();
   const daysLeft =
@@ -52,10 +79,39 @@ export default function DashboardPage() {
     (m) => !m.resolved && (nowTs === null || new Date(m.nextReviewAt).getTime() <= nowTs + 86400000)
   );
 
-  // Recommend nodes that have cross-subject or prerequisite connections
-  const recommendedNodes = ALL_KNOWLEDGE_NODES.filter(
-    (n) => (masteryMap[n.id]?.score ?? 0) < 80
-  ).slice(0, 4);
+  // Recommend nodes sorted by lowest mastery score first
+  const recommendedNodes = [...ALL_KNOWLEDGE_NODES]
+    .filter((n) => (masteryMap[n.id]?.score ?? 0) < 80)
+    .sort((a, b) => (masteryMap[a.id]?.score ?? 0) - (masteryMap[b.id]?.score ?? 0))
+    .slice(0, 4);
+
+  const dailyPlanItems = [
+    {
+      id: "srs-mistakes",
+      minutes: dueMistakes.length > 0 ? "8 分鐘" : "已完成",
+      title:
+        dueMistakes.length > 0
+          ? `清零 ${Math.min(dueMistakes.length, 5)} 題到期錯題（目前待複習 ${dueMistakes.length} 題）`
+          : "今日無到期錯題，保持良好複習節奏！",
+      href: "/mistakes",
+      cta: dueMistakes.length > 0 ? "立即複習錯題" : "查看錯題本",
+    },
+    ...(recommendedNodes.slice(0, 2).map((n, i) => ({
+      id: `weak-node-${i}`,
+      minutes: "7 分鐘",
+      title: `打通弱點單元：${n.semester} ${n.unitTitle}（熟練度 ${masteryMap[n.id]?.score ?? 0}%）`,
+      href: `/study?node=${n.id}`,
+      cta: "進學習室",
+    }))),
+    {
+      id: "daily-vocab",
+      minutes: "8 分鐘",
+      title: `快刷 20 個英文高頻單字或片語（已精熟 ${masteredVocabIds.length} / 5,000 字）`,
+      href: "/vocab",
+      cta: "背單字去",
+    },
+  ];
+  const dailyCompletedCount = dailyPlanItems.filter((it) => dailyDone[it.id]).length;
 
   return (
     <div className="space-y-6">
@@ -126,6 +182,75 @@ export default function DashboardPage() {
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             複習待處理錯題（{dueMistakes.length}）
           </Link>
+        </div>
+      </section>
+
+      {/* Daily Smart 30-Minute Study Plan */}
+      <section className="rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50/70 via-white to-blue-50/70 p-5 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <ListChecks className="h-5 w-5 text-indigo-600" aria-hidden="true" />
+            <div>
+              <h2 className="text-base font-bold text-slate-900">
+                今日 30 分鐘智慧讀書清單
+              </h2>
+              <p className="text-xs text-slate-500">
+                依據你的到期錯題、最低熟練度單元與單字進度自動排程
+              </p>
+            </div>
+          </div>
+          <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-800">
+            今日完成 {dailyCompletedCount} / {dailyPlanItems.length}
+          </span>
+        </div>
+
+        <div className="mt-3.5 grid grid-cols-1 gap-2.5 md:grid-cols-2">
+          {dailyPlanItems.map((item) => {
+            const checked = Boolean(dailyDone[item.id]);
+            return (
+              <div
+                key={item.id}
+                className={`flex items-center justify-between gap-3 rounded-xl border p-3 transition ${
+                  checked
+                    ? "border-emerald-200 bg-emerald-50/60"
+                    : "border-slate-200 bg-white hover:border-indigo-300"
+                }`}
+              >
+                <div className="flex min-w-0 items-start gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => toggleDailyTask(item.id)}
+                    aria-label={`標記「${item.title}」為${checked ? "未完成" : "已完成"}`}
+                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition ${
+                      checked
+                        ? "border-emerald-600 bg-emerald-600 text-white"
+                        : "border-slate-300 bg-white text-transparent hover:border-indigo-400"
+                    }`}
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <div className="min-w-0">
+                    <div
+                      className={`text-xs font-semibold leading-snug ${
+                        checked ? "text-emerald-900 line-through" : "text-slate-800"
+                      }`}
+                    >
+                      {item.title}
+                    </div>
+                    <span className="mt-0.5 inline-block text-[11px] font-medium text-indigo-600">
+                      ⏱️ {item.minutes}
+                    </span>
+                  </div>
+                </div>
+                <Link
+                  href={item.href}
+                  className="shrink-0 rounded-lg bg-slate-900 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-blue-700"
+                >
+                  {item.cta}
+                </Link>
+              </div>
+            );
+          })}
         </div>
       </section>
 

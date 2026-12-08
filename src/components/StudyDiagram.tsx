@@ -4,6 +4,7 @@ import React from "react";
 import { Eye } from "lucide-react";
 import { renderSocialDiagram } from "./StudyDiagramGeoHist";
 import { renderStemOrLangDiagram } from "./StudyDiagramStemLang";
+import { renderExtraDiagram } from "./StudyDiagramExtra";
 import type { SubjectId } from "@/types/edu";
 
 interface StudyDiagramProps {
@@ -13,7 +14,7 @@ interface StudyDiagramProps {
 
 export function StudyDiagram({ nodeId, subjectId }: StudyDiagramProps) {
   const socialDiagram = subjectId === "social" ? renderSocialDiagram(nodeId) : null;
-  const diagram = socialDiagram ?? renderStemOrLangDiagram(nodeId);
+  const diagram = socialDiagram ?? renderStemOrLangDiagram(nodeId) ?? renderExtraDiagram(nodeId);
 
   if (!diagram) return null;
 
