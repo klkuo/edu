@@ -421,6 +421,208 @@ const CORE_PRACTICE_QUESTIONS: PracticeQuestion[] = [
     socraticHint: "公式 $H = m \\times s \\times \\Delta T$ 中，比熱 $s$ 越大，溫度變化 $\\Delta T$ 會越大還是越小？",
   },
   {
+    id: "q-eng-listen-2",
+    subjectId: "english",
+    nodeIds: ["eng-7a-1"],
+    sourceType: "practice",
+    difficulty: "C",
+    audioTranscript: "Question: Look at the kitchen. Mom is making sandwiches, and my brother is washing apples by the sink.",
+    stem: "【英聽模擬・辨識句意】請點擊上方播放鍵聆聽英文句子，選出最符合句意的描述：",
+    options: [
+      "媽媽正在洗蘋果，弟弟正在做三明治。",
+      "媽媽正在做三明治，弟弟正在水槽邊洗蘋果。",
+      "媽媽和弟弟都在客廳吃三明治。",
+      "弟弟正在幫媽媽切蘋果。",
+    ],
+    correctIndex: 1,
+    explanation: "關鍵動作為「Mom is making sandwiches（媽媽在做三明治）」與「brother is washing apples by the sink（弟弟在水槽邊洗蘋果）」，現在進行式 be + V-ing 表示正在進行的動作。",
+    socraticHint: "聽清楚主詞跟動作配對：誰在 making sandwiches？誰在 washing apples？",
+  },
+  {
+    id: "q-eng-listen-3",
+    subjectId: "english",
+    nodeIds: ["eng-7b-1"],
+    sourceType: "practice",
+    difficulty: "C",
+    audioTranscript: "Question: How often do you go to the library after school?",
+    stem: "【英聽模擬・基本問答】請聆聽問句，選出最適當的回應：",
+    options: [
+      "I went there with my sister yesterday.",
+      "It takes about fifteen minutes on foot.",
+      "Twice a week, usually on Tuesdays and Fridays.",
+      "Yes, there is a big library near our school.",
+    ],
+    correctIndex: 2,
+    explanation: "問句開頭為「How often（多久一次）」詢問頻率，應以頻率副詞或次數回答（Twice a week 一週兩次）。(B) 是回答 How long，(A) 是回答過去經驗。",
+    socraticHint: "抓問句最前面的疑問詞：How often 是在問時間長度，還是在問「頻率」？",
+  },
+  {
+    id: "q-eng-listen-4",
+    subjectId: "english",
+    nodeIds: ["eng-7b-1"],
+    sourceType: "practice",
+    difficulty: "B",
+    audioTranscript: "Question: Would you like me to carry those heavy boxes to the classroom for you?",
+    stem: "【英聽模擬・基本問答】請聆聽問句，選出最適當的回應：",
+    options: [
+      "No, I didn't buy any boxes today.",
+      "The classroom is on the third floor.",
+      "Yes, I like carrying heavy things every day.",
+      "That's very kind of you. Thanks a lot!",
+    ],
+    correctIndex: 3,
+    explanation: "「Would you like me to...?」是禮貌主動提供協助的句型，回答應表達感謝（That's very kind of you. Thanks a lot!）或委婉謝絕。",
+    socraticHint: "對方說 Would you like me to... 是在「主動幫忙」，哪個回應最自然有禮貌？",
+  },
+  {
+    id: "q-eng-listen-5",
+    subjectId: "english",
+    nodeIds: ["eng-8a-1"],
+    sourceType: "practice",
+    difficulty: "B",
+    audioTranscript: "Question: Why didn't Kevin join the basketball game this afternoon?",
+    stem: "【英聽模擬・基本問答】請聆聽問句，選出最適當的回應：",
+    options: [
+      "Because he hurt his right knee during practice yesterday.",
+      "He plays basketball better than anyone else in our class.",
+      "The game will start at four thirty on the playground.",
+      "Yes, he enjoys watching basketball games on TV.",
+    ],
+    correctIndex: 0,
+    explanation: "Why 問句詢問原因，且使用過去式 didn't join，回應應以 Because 說明沒參加的原因（昨天練習時傷到右膝）。",
+    socraticHint: "聽到 Why 開頭的問句，優先找表示原因（Because...）的選項！",
+  },
+  {
+    id: "q-eng-listen-6",
+    subjectId: "english",
+    nodeIds: ["eng-8a-1"],
+    sourceType: "practice",
+    difficulty: "B",
+    audioTranscript: "Question: How much did you spend on that blue jacket?",
+    stem: "【英聽模擬・基本問答】請聆聽問句，選出最適當的回應：",
+    options: [
+      "I spent two hours shopping at the mall.",
+      "About twelve hundred dollars. It was on sale.",
+      "Blue is my favorite color for winter clothes.",
+      "It took me twenty minutes to find the right size.",
+    ],
+    correctIndex: 1,
+    explanation: "How much 搭配 spend on + 物品，詢問「花了多少錢」；twelve hundred dollars（1200 元）且 on sale（特價中）完全切題。(A) 是花時間、(D) 是花時間。",
+    socraticHint: "注意問句是 How much（多少錢）而不是 How long（多久）！",
+  },
+  {
+    id: "q-eng-listen-7",
+    subjectId: "english",
+    nodeIds: ["eng-8b-1"],
+    sourceType: "practice",
+    difficulty: "B",
+    audioTranscript: "Question: Which season do you like better, spring or autumn?",
+    stem: "【英聽模擬・基本問答】請聆聽問句，選出最適當的回應：",
+    options: [
+      "Yes, I like both of them very much.",
+      "Winter is the coldest season of the year.",
+      "Autumn. The weather is cooler and less rainy.",
+      "I usually go to Japan in spring.",
+    ],
+    correctIndex: 2,
+    explanation: "Which... better, A or B? 是二選一比較問句，不能用 Yes/No 回答，應明確選出其中之一（Autumn）並說明理由（較涼爽且較少雨）。",
+    socraticHint: "選擇疑問句（A or B）絕對不能回答 Yes 或 No 喔！",
+  },
+  {
+    id: "q-eng-listen-8",
+    subjectId: "english",
+    nodeIds: ["eng-9a-1"],
+    sourceType: "practice",
+    difficulty: "A",
+    audioTranscript: "Question: Have you ever visited the night market in Tainan?",
+    stem: "【英聽模擬・基本問答】請聆聽問句，選出最適當的回應：",
+    options: [
+      "No, I don't go there on Mondays.",
+      "Yes, the food there is always fresh.",
+      "I will visit my grandparents next Sunday.",
+      "Not yet, but my family plans to go there this summer.",
+    ],
+    correctIndex: 3,
+    explanation: "Have you ever + p.p. 詢問「曾經……過嗎？」，標準否定回答可用 Not yet（還沒有），並順接未來計畫。",
+    socraticHint: "聽到 Have you ever...? 是在問「有沒有經驗」，哪個選項回答了還沒去過？",
+  },
+  {
+    id: "q-eng-listen-9",
+    subjectId: "english",
+    nodeIds: ["eng-8b-1", "eng-9b-1"],
+    sourceType: "practice",
+    difficulty: "B",
+    audioTranscript:
+      "Woman: Excuse me, is this the bus to the Science Museum? Man: No, this is Bus 205. It goes to the train station. You need to take Bus 308 across the street. Woman: Oh, thank you! How long do I have to wait? Man: It comes every ten minutes, and one just left two minutes ago. Question: What should the woman do next?",
+    stem: "【英聽模擬・言談理解】請聆聽男女對話，回答問題：What should the woman do next?",
+    options: [
+      "Cross the street and wait about eight minutes for Bus 308.",
+      "Get on Bus 205 and get off at the train station.",
+      "Walk to the Science Museum in ten minutes.",
+      "Wait two more minutes at the same bus stop.",
+    ],
+    correctIndex: 0,
+    explanation: "男子提醒她必須過馬路（across the street）搭 308 號公車；每 10 分鐘一班、剛開走 2 分鐘，因此大約再等 8 分鐘即可。",
+    socraticHint: "會考英聽很愛考「簡單時間加減」！每 10 分鐘一班、剛走 2 分鐘，還要等多久？在哪裡等？",
+  },
+  {
+    id: "q-eng-listen-10",
+    subjectId: "english",
+    nodeIds: ["eng-9a-1", "eng-9b-1"],
+    sourceType: "practice",
+    difficulty: "A",
+    audioTranscript:
+      "Boy: Mom, have you seen my English workbook? I thought I put it on the desk last night. Woman: You left it on the sofa after watching TV, so I put it inside your schoolbag this morning. Boy: Phew! Thanks, Mom. I almost ran late looking for it. Question: Where is the boy's English workbook now?",
+    stem: "【英聽模擬・言談理解】請聆聽母子對話，回答問題：Where is the boy's English workbook now?",
+    options: [
+      "On the desk.",
+      "Inside his schoolbag.",
+      "On the sofa.",
+      "In front of the TV.",
+    ],
+    correctIndex: 1,
+    explanation: "注意「現在位置（now）」的干擾陷阱！男孩以為在書桌（desk），昨晚其實留在沙發（sofa），但媽媽今早已經幫他放進書包（inside your schoolbag）了。",
+    socraticHint: "題目問的是「現在（now）」在哪裡，別被第一個聽到的地點 desk 或 sofa 騙了！",
+  },
+  {
+    id: "q-eng-listen-11",
+    subjectId: "english",
+    nodeIds: ["eng-8a-1", "eng-9b-1"],
+    sourceType: "practice",
+    difficulty: "A",
+    audioTranscript:
+      "Man: Good afternoon! Welcome to Sunny Bakery. How can I help you? Girl: I'd like two chocolate cakes and one cup of iced black tea. Man: Sure. Each cake is eighty dollars and the tea is forty dollars. Oh, today we have a special deal: buy two cakes and get a cup of tea for half price! Question: How much does the girl need to pay in total?",
+    stem: "【英聽模擬・言談理解】請聆聽烘焙坊點餐對話，回答問題：How much does the girl need to pay in total?",
+    options: [
+      "120 dollars.",
+      "160 dollars.",
+      "180 dollars.",
+      "200 dollars.",
+    ],
+    correctIndex: 2,
+    explanation: "兩個巧克力蛋糕 80 × 2 = 160 元；買兩個蛋糕享紅茶半價（half price），40 ÷ 2 = 20 元；總計 160 + 20 = 180 元。",
+    socraticHint: "先把原價算出來：蛋糕 80×2，紅茶 40；再套用 special deal「紅茶半價（half price）」！",
+  },
+  {
+    id: "q-eng-listen-12",
+    subjectId: "english",
+    nodeIds: ["eng-9a-1", "eng-9b-1"],
+    sourceType: "practice",
+    difficulty: "A",
+    audioTranscript:
+      "Announcement: Attention, students! Because of the heavy rain, tomorrow's outdoor sports day will not be held on the playground. Instead, the opening ceremony will start at eight thirty in the gym, and indoor games will begin at nine fifteen. Please wear your PE uniform and bring a water bottle. Question: What is the main purpose of this announcement?",
+    stem: "【英聽模擬・言談理解】請聆聽校園廣播，回答問題：What is the main purpose of this announcement?",
+    options: [
+      "To cancel tomorrow's classes because of a typhoon.",
+      "To invite parents to watch the outdoor race on the playground.",
+      "To ask students to buy new PE uniforms at the gym.",
+      "To tell students about the time and place changes for sports day.",
+    ],
+    correctIndex: 3,
+    explanation: "廣播主旨為因大雨將原訂操場戶外運動會改至體育館（gym）舉行，並說明開幕式（8:30）與室內比賽（9:15）時間與攜帶物品。",
+    socraticHint: "聽出關鍵轉折詞 Because of the heavy rain... Instead...，這則廣播是在通知活動「改期／改地點」還是「停課」？",
+  },
+  {
     id: "q-wri-1",
     subjectId: "writing",
     nodeIds: ["wri-7a-1", "wri-8a-1", "wri-9a-1"],
@@ -463,18 +665,77 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
   ...CORE_PRACTICE_QUESTIONS,
 ];
 
-export const WRITING_PROMPTS = [
+export interface WritingPromptItem {
+  id: string;
+  mode: "writing" | "math_non_choice";
+  title: string;
+  year: string;
+  instruction: string;
+  chartData?: {
+    title: string;
+    subtitle: string;
+    bars: { label: string; value: number; unit: string; color: string }[];
+  };
+}
+
+export const WRITING_PROMPTS: WritingPromptItem[] = [
+  {
+    id: "wp-114-chart",
+    mode: "writing",
+    title: "【圖表寫作】從「國中生每日課後時間分配」談你的時間選擇",
+    year: "114 圖表引導實戰",
+    instruction:
+      "下方為某國中針對九年級學生「平日放學後時間分配」的問卷統計圖表。請觀察圖表呈現的現象，思考這組數據反映出哪些生活現況或壓力，並結合自身經驗與反思寫成一篇文章（免訂題目，建議 400～600 字）。",
+    chartData: {
+      title: "國中生平日課後時間分配比例（複選統計）",
+      subtitle: "調查對象：某校九年級學生 400 人",
+      bars: [
+        { label: "補習與寫作業", value: 78, unit: "%", color: "#2563eb" },
+        { label: "滑手機／看短影音", value: 71, unit: "%", color: "#7c3aed" },
+        { label: "運動與戶外活動", value: 24, unit: "%", color: "#059669" },
+        { label: "課外閱讀與興趣", value: 19, unit: "%", color: "#d97706" },
+        { label: "與家人聊天互動", value: 32, unit: "%", color: "#0891b2" },
+      ],
+    },
+  },
+  {
+    id: "wp-112-chart",
+    mode: "writing",
+    title: "【圖表寫作】臺灣青少年最常接觸的影劇類型與觀影習慣",
+    year: "112 會考圖表概念題",
+    instruction:
+      "觀察下方青少年影劇類型偏好統計圖，思考為何某些類型特別受歡迎、某些類型較少人接觸？請不要只照抄百分比數字，試著歸納背後心理需求，並分享一部影響你最深的作品或經驗（免訂題目，建議 400～600 字）。",
+    chartData: {
+      title: "青少年最常觀看的影劇類型統計",
+      subtitle: "資料來源：模擬會考素養調查（單位：%）",
+      bars: [
+        { label: "懸疑推理", value: 64, unit: "%", color: "#4f46e5" },
+        { label: "青春校園", value: 58, unit: "%", color: "#0ea5e9" },
+        { label: "奇幻冒險", value: 52, unit: "%", color: "#8b5cf6" },
+        { label: "職場寫實", value: 29, unit: "%", color: "#10b981" },
+        { label: "歷史紀錄", value: 14, unit: "%", color: "#f59e0b" },
+      ],
+    },
+  },
   {
     id: "wp-113",
-    mode: "writing" as const,
+    mode: "writing",
     title: "會考新型引導：從「社群標題設計」看現代人的閱讀習慣",
     year: "113 會考概念題",
     instruction:
       "日常生活中，我們常在網路上看到許多吸睛標題（例如：「震驚！做這件事竟然讓成績翻倍」、「你一定要知道的三大秘密」）。請觀察這類現象，寫下你的看法、自身經驗或省思（免訂題目，建議 400～600 字）。",
   },
   {
+    id: "wp-115-multi",
+    mode: "writing",
+    title: "【六詞選二・新型引導】「倉鼠跑輪」與「停下來看看」的青春抉擇",
+    year: "114～115 新型引導",
+    instruction:
+      "面對每天如跑輪般重複的段考、模考與行程表，請從【盲從、堅持、逃避、喘息、專注、轉彎】六個詞彙中任選 2 個作為核心，結合自己的國中生活片段，書寫一段關於「停下或前進」的真實體悟（免訂題目，建議 450～600 字）。",
+  },
+  {
     id: "wp-111",
-    mode: "writing" as const,
+    mode: "writing",
     title: "多做多得？——談努力與選擇的平衡",
     year: "經典思辨題",
     instruction:
@@ -482,7 +743,7 @@ export const WRITING_PROMPTS = [
   },
   {
     id: "wp-narrative",
-    mode: "writing" as const,
+    mode: "writing",
     title: "那一天，我學會了放慢腳步",
     year: "記敘抒情必練",
     instruction:
@@ -490,10 +751,50 @@ export const WRITING_PROMPTS = [
   },
   {
     id: "math-nc-1",
-    mode: "math_non_choice" as const,
-    title: "數學非選實戰：相似三角形測旗桿高度",
+    mode: "math_non_choice",
+    title: "數學非選 1：相似三角形測旗桿高度（幾何應用）",
     year: "會考非選 3 分制",
     instruction:
       "題目：同一時刻陽光下，身高 160 公分的小明影子長 120 公分，測得身旁旗桿影子長 6 公尺。請寫出完整推理過程（說明為何相似、列出比例式並注意單位換算），求旗桿高度為多少公尺？",
+  },
+  {
+    id: "math-nc-2",
+    mode: "math_non_choice",
+    title: "數學非選 2：超商優惠方案比較（一元一次不等式）",
+    year: "會考非選 3 分制",
+    instruction:
+      "題目：某款原價每瓶 35 元的飲料，甲超商推出「買 2 送 1」，乙超商推出「單瓶直接打 7 折」。(1) 若小明需要買 6 瓶，哪一家較便宜？便宜多少元？ (2) 若小明總共買 5 瓶，請列式比較兩家花費並說明結論。",
+  },
+  {
+    id: "math-nc-3",
+    mode: "math_non_choice",
+    title: "數學非選 3：長方形紙片摺疊求線段長（畢氏定理）",
+    year: "會考非選 3 分制",
+    instruction:
+      "題目：已知長方形紙片 ABCD 中，AB = 6，BC = 10。今將紙片沿直線 AE 摺疊（E 點在 BC 上），使頂點 B 恰好落在 CD 邊上的 F 點。請完整寫出推導過程，求 (1) DF 與 CF 的長度；(2) 線段 CE 的長度。",
+  },
+  {
+    id: "math-nc-4",
+    mode: "math_non_choice",
+    title: "數學非選 4：圍籬最大面積設計（二次函數配方法）",
+    year: "會考非選 3 分制",
+    instruction:
+      "題目：農夫準備用總長 40 公尺的圍籬，靠著一面夠長的直線牆壁，圍出一個長方形菜園（靠牆那一邊不需圍籬）。設垂直於牆壁的兩邊長皆為 x 公尺，請寫出面積 y 與 x 的二次函數關係式，並用配方法求 x 為何值時菜園面積最大，最大面積為多少平方公尺？",
+  },
+  {
+    id: "math-nc-5",
+    mode: "math_non_choice",
+    title: "數學非選 5：圓外一點作兩切線證明（幾何推理）",
+    year: "會考非選 3 分制",
+    instruction:
+      "題目：已知 P 點為圓 O 外一點，直線 PA 與直線 PB 分別切圓 O 於 A、B 兩點。請連接 OA、OB、OP，利用三角形全等性質完整證明：(1) PA = PB；(2) 若 ∠APB = 60° 且圓 O 半徑為 5，求線段 OP 與 PA 的長度。",
+  },
+  {
+    id: "math-nc-6",
+    mode: "math_non_choice",
+    title: "數學非選 6：盒狀圖與抽獎公平性（統計與機率）",
+    year: "會考非選 3 分制",
+    instruction:
+      "題目：一個不透明袋子內有 3 顆紅球、2 顆白球，每球被抽中的機會均等。園遊會規則：一次隨機抽出 2 球（取後不放回），若「兩球同色」則算中獎，否則沒中獎。請用樹狀圖或列舉法算出中獎機率，並說明這個遊戲對玩家是否公平（中獎機率是否 ≥ 1/2）？",
   },
 ];

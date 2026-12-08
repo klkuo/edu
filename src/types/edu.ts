@@ -35,6 +35,8 @@ export interface PracticeQuestion {
   explanation: string;
   socraticHint: string;
   imageUrl?: string; // 歷屆會考原卷裁切題圖
+  passage?: string; // 題組閱讀原文／資料文字
+  passageImageUrl?: string; // 題組原卷資料／詩作／圖表裁切圖
   audioTranscript?: string; // 英聽語音模擬逐字稿
 }
 

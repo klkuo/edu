@@ -519,6 +519,40 @@ export default function ExamCenterPage() {
                           </div>
                         )}
 
+                        {(q.passageImageUrl || q.passage) && (
+                          <div className="mt-2.5 rounded-xl border border-amber-200 bg-amber-50/50 p-3">
+                            <div className="mb-1.5 text-[11px] font-bold text-amber-900">
+                              📖 題組閱讀資料
+                            </div>
+                            {q.passageImageUrl && (
+                              <div className="overflow-hidden rounded-lg border border-amber-200/80 bg-white p-1.5">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={q.passageImageUrl}
+                                  alt={`${q.capYear ?? ""} 年會考題組原卷閱讀資料`}
+                                  loading="lazy"
+                                  className="max-h-96 w-auto rounded object-contain"
+                                />
+                              </div>
+                            )}
+                            {q.passage &&
+                              (q.passageImageUrl ? (
+                                <details className="mt-2 text-xs text-slate-700">
+                                  <summary className="cursor-pointer font-semibold text-amber-800 hover:underline">
+                                    展開純文字版原文（方便選取／複製）
+                                  </summary>
+                                  <p className="mt-1.5 whitespace-pre-line leading-relaxed text-slate-800">
+                                    {q.passage}
+                                  </p>
+                                </details>
+                              ) : (
+                                <p className="whitespace-pre-line text-xs leading-relaxed text-slate-800">
+                                  {q.passage}
+                                </p>
+                              ))}
+                          </div>
+                        )}
+
                         <p className="mt-2.5 whitespace-pre-line text-sm font-medium leading-relaxed text-slate-900">
                           <MathText text={q.stem} />
                         </p>
@@ -740,6 +774,67 @@ export default function ExamCenterPage() {
                 <div className="rounded-xl bg-amber-50 p-4 text-xs leading-relaxed text-amber-950">
                   <div className="font-bold">{selectedPrompt.title}</div>
                   <p className="mt-1">{selectedPrompt.instruction}</p>
+                  {selectedPrompt.chartData && (
+                    <div className="mt-3 rounded-lg border border-amber-200 bg-white p-3">
+                      <div className="text-xs font-bold text-slate-900">
+                        📊 {selectedPrompt.chartData.title}
+                      </div>
+                      <div className="text-[11px] text-slate-500">
+                        {selectedPrompt.chartData.subtitle}
+                      </div>
+                      <svg
+                        viewBox="0 0 420 185"
+                        role="img"
+                        aria-label={selectedPrompt.chartData.title}
+                        className="mt-2 h-auto w-full"
+                      >
+                        {selectedPrompt.chartData.bars.map((bar, idx) => {
+                          const y = 12 + idx * 33;
+                          const barWidth = Math.max(8, (bar.value / 100) * 235);
+                          return (
+                            <g key={bar.label}>
+                              <text
+                                x="120"
+                                y={y + 15}
+                                textAnchor="end"
+                                fontSize="11"
+                                fill="#334155"
+                                fontWeight="600"
+                              >
+                                {bar.label}
+                              </text>
+                              <rect
+                                x="130"
+                                y={y + 3}
+                                width="235"
+                                height="18"
+                                rx="4"
+                                fill="#f1f5f9"
+                              />
+                              <rect
+                                x="130"
+                                y={y + 3}
+                                width={barWidth}
+                                height="18"
+                                rx="4"
+                                fill={bar.color}
+                              />
+                              <text
+                                x={136 + barWidth}
+                                y={y + 16}
+                                fontSize="11"
+                                fill="#0f172a"
+                                fontWeight="700"
+                              >
+                                {bar.value}
+                                {bar.unit}
+                              </text>
+                            </g>
+                          );
+                        })}
+                      </svg>
+                    </div>
+                  )}
                 </div>
 
                 <div>

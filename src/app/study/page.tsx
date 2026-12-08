@@ -581,6 +581,40 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
                           </button>
                         )}
 
+                        {(q.passageImageUrl || q.passage) && (
+                          <div className="mt-2.5 rounded-xl border border-amber-200 bg-amber-50/50 p-3">
+                            <div className="mb-1.5 text-[11px] font-bold text-amber-900">
+                              📖 題組閱讀資料
+                            </div>
+                            {q.passageImageUrl && (
+                              <div className="overflow-hidden rounded-lg border border-amber-200/80 bg-white p-1.5">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={q.passageImageUrl}
+                                  alt={`${q.capYear ?? ""} 年會考題組原卷閱讀資料`}
+                                  loading="lazy"
+                                  className="max-h-80 w-auto rounded object-contain"
+                                />
+                              </div>
+                            )}
+                            {q.passage &&
+                              (q.passageImageUrl ? (
+                                <details className="mt-2 text-xs text-slate-700">
+                                  <summary className="cursor-pointer font-semibold text-amber-800 hover:underline">
+                                    展開純文字版原文
+                                  </summary>
+                                  <p className="mt-1.5 whitespace-pre-line leading-relaxed text-slate-800">
+                                    {q.passage}
+                                  </p>
+                                </details>
+                              ) : (
+                                <p className="whitespace-pre-line text-xs leading-relaxed text-slate-800">
+                                  {q.passage}
+                                </p>
+                              ))}
+                          </div>
+                        )}
+
                         <p className="mt-2.5 whitespace-pre-line text-sm font-medium leading-relaxed text-slate-900">
                           <MathText text={q.stem} />
                         </p>
