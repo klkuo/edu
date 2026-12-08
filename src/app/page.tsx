@@ -15,6 +15,7 @@ import {
   RotateCcw,
   Sparkles,
   Target,
+  Zap,
 } from "lucide-react";
 import { ALL_KNOWLEDGE_NODES } from "@/data/curriculum";
 import { EXAM_DISTRICTS, SUBJECTS } from "@/data/subjects";
@@ -174,6 +175,13 @@ export default function DashboardPage() {
           >
             <Languages className="h-4 w-4" aria-hidden="true" />
             英語 1200／3000／5000 單字館
+          </Link>
+          <Link
+            href="/mnemonics"
+            className="inline-flex items-center gap-2 rounded-xl bg-amber-400/90 px-4 py-2.5 text-sm font-bold text-slate-900 shadow-sm hover:bg-amber-300"
+          >
+            <Zap className="h-4 w-4" aria-hidden="true" />
+            全科黃金口訣速記館
           </Link>
           <Link
             href="/mistakes"

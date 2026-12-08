@@ -14,6 +14,7 @@ import {
   RotateCcw,
   Settings,
   X,
+  Zap,
 } from "lucide-react";
 import { useEdu } from "@/lib/storage";
 import { SettingsDialog } from "./SettingsDialog";
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
   { href: "/map", label: "國七～九知識地圖", icon: Network },
   { href: "/study", label: "段落學習室", icon: BookOpen },
   { href: "/vocab", label: "英語單字館", icon: Languages },
+  { href: "/mnemonics", label: "口訣速記", icon: Zap },
   { href: "/exam", label: "會考實戰＆落點", icon: ClipboardCheck },
   { href: "/mistakes", label: "智慧錯題本", icon: RotateCcw },
 ];

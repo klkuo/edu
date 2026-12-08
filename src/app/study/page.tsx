@@ -18,6 +18,7 @@ import {
   Volume2,
 } from "lucide-react";
 import { ALL_KNOWLEDGE_NODES, getNodeById } from "@/data/curriculum";
+import { getMnemonicsByNodeId } from "@/data/mnemonics";
 import { PRACTICE_QUESTIONS } from "@/data/questions";
 import { SUBJECTS } from "@/data/subjects";
 import { UNIT_DEEP_DIVE } from "@/data/unit-deep-dive";
@@ -58,6 +59,7 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
     router.push(`/map?subject=${node.subjectId}`);
   };
   const deepDive = UNIT_DEEP_DIVE[node.id];
+  const nodeMnemonics = useMemo(() => getMnemonicsByNodeId(node.id), [node.id]);
   const combinedKeyPoints = useMemo(
     () => [...node.keyPoints, ...(deepDive?.extraKeyPoints ?? [])],
     [node.keyPoints, deepDive]
@@ -284,6 +286,39 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               <MathText text={node.summary} />
             </p>
+
+            {/* ⚡ 一句秒記黃金口訣 */}
+            {nodeMnemonics.length > 0 && (
+              <div className="mt-4 space-y-2.5">
+                {nodeMnemonics.map((mn) => (
+                  <div
+                    key={mn.id}
+                    className="rounded-xl border border-amber-300 bg-gradient-to-r from-amber-50 to-yellow-50/70 p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-extrabold text-amber-900">
+                        ⚡ 一句秒記黃金口訣｜{mn.title}
+                      </span>
+                      <Link
+                        href="/mnemonics"
+                        className="text-[11px] font-semibold text-amber-800 hover:underline"
+                      >
+                        看全科口訣速記館 →
+                      </Link>
+                    </div>
+                    <p className="mt-1.5 text-base font-extrabold tracking-wide text-slate-900">
+                      「{mn.chant}」
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-700">
+                      <MathText text={mn.decode} />
+                    </p>
+                    <p className="mt-1.5 text-[11px] font-semibold text-amber-900">
+                      🎯 考場秒殺：{mn.capTip}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {/* Visual Learning Diagram (全科視覺圖解：歷史時間軸／地理剖面圖／數理模型／英文時態) */}
             <StudyDiagram nodeId={node.id} subjectId={node.subjectId} />
