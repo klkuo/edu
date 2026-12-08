@@ -1,14 +1,12 @@
 "use client";
 
 import React from "react";
-import type { SubjectId } from "@/types/edu";
 
 export function renderStemOrLangDiagram(
-  nodeId: string,
-  subjectId: SubjectId
-): { title: string; caption: string; svg: React.ReactNode } {
-  // 數學幾何／函數／統計圖解
-  if (nodeId === "math-8a-1" || nodeId === "math-8a-2") {
+  nodeId: string
+): { title: string; caption: string; svg: React.ReactNode } | null {
+  // 數學幾何／函數／統計專屬圖解
+  if (nodeId === "math-8a-1") {
     return {
       title: "畢氏定理 a² + b² = c² 幾何面積圖解",
       caption: "直角三角形兩股正方形面積之和，剛好等於斜邊正方形面積（3² + 4² = 5²）。",
@@ -30,7 +28,7 @@ export function renderStemOrLangDiagram(
     };
   }
 
-  if (nodeId === "math-9a-1" || nodeId === "math-8b-1") {
+  if (nodeId === "math-9a-1") {
     return {
       title: "相似三角形「邊長比 r ➔ 面積比 r²」圖解",
       caption: "邊長放大 2 倍時，底和高都變 2 倍，因此面積放大 2 × 2 = 4 倍！",
@@ -56,7 +54,7 @@ export function renderStemOrLangDiagram(
     };
   }
 
-  if (nodeId === "math-9b-1" || nodeId === "math-7b-2") {
+  if (nodeId === "math-9b-1") {
     return {
       title: "盒狀圖「四分位數 25% 區塊」與拋物線頂點圖解",
       caption: "盒狀圖每一段的人數比例都是 25%，箱子越長代表分數越分散，不是人數越多！",
@@ -158,8 +156,8 @@ export function renderStemOrLangDiagram(
     };
   }
 
-  // 英語：時態時間軸圖解
-  if (subjectId === "english") {
+  // 英語時態單元專屬：時態時間軸圖解
+  if (nodeId === "eng-7b-1" || nodeId === "eng-9a-1") {
     return {
       title: "國中英語「核心時態時間軸」全景圖解",
       caption: "抓住時間副詞就能秒殺會考時態題：過去點用過去式、從過去持續至今（since/for）必用現在完成式！",
@@ -188,8 +186,8 @@ export function renderStemOrLangDiagram(
     };
   }
 
-  // 寫作測驗：四段黃金結構圖
-  if (subjectId === "writing") {
+  // 寫作結構單元專屬：四段黃金結構圖
+  if (nodeId === "wri-8a-1" || nodeId === "wri-9a-1") {
     return {
       title: "會考作文 5～6 級分「四段黃金結構」圖解",
       caption: "考場 50 分鐘配速：審題 7 分鐘 → 寫作 38 分鐘（約 550 字）→ 檢查錯別字標點 5 分鐘。",
@@ -216,8 +214,8 @@ export function renderStemOrLangDiagram(
     };
   }
 
-  // 國文：素養閱讀三步驟與對聯口訣圖
-  if (subjectId === "chinese") {
+  // 國文長文素養閱讀單元專屬：三步驟流程圖
+  if (nodeId === "chi-9a-1") {
     return {
       title: "108 課綱國文「素養閱讀＋文言拆解」流程圖",
       caption: "不憑感覺猜答案！先鎖題幹關鍵詞 → 回文圈轉折詞與證據句 → 剔除「無中生有、以偏概全」陷阱。",
@@ -244,55 +242,6 @@ export function renderStemOrLangDiagram(
     };
   }
 
-  // 數學通用：數線／坐標建模解題圖
-  if (subjectId === "math") {
-    return {
-      title: "數學解題「三步驟建模」思維圖解",
-      caption: "遇到應用題或幾何題別急著硬算：先畫簡圖標已知 → 翻譯成等式／比例式 → 解完代回檢查合理性。",
-      svg: (
-        <svg viewBox="0 0 560 160" className="w-full h-auto" role="img" aria-label="數學解題三步驟思維圖">
-          <rect width="560" height="160" rx="12" fill="#f5f3ff" />
-          {[
-            { x: 24, t: "1. 畫圖標已知", d: "數線、坐標、幾何圖\n標出角度與單位", c: "#7c3aed" },
-            { x: 202, t: "2. 翻譯列關係式", d: "設未知數 x 或找相似比例\n套用核心公式", c: "#2563eb" },
-            { x: 380, t: "3. 驗算檢查陷阱", d: "檢查負號、平方、單位\n與題目最後問的量", c: "#059669" },
-          ].map((s, i) => (
-            <g key={i}>
-              <rect x={s.x} y="26" width="156" height="106" rx="10" fill="#ffffff" stroke={s.c} strokeWidth="2" />
-              <text x={s.x + 78} y="58" textAnchor="middle" fontSize="13" fontWeight="bold" fill={s.c}>{s.t}</text>
-              {s.d.split("\n").map((line, li) => (
-                <text key={li} x={s.x + 78} y={84 + li * 16} textAnchor="middle" fontSize="10.5" fill="#475569">{line}</text>
-              ))}
-              {i < 2 && <text x={s.x + 167} y="84" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#94a3b8">➔</text>}
-            </g>
-          ))}
-        </svg>
-      ),
-    };
-  }
-
-  // 自然通用：科學探究實驗變因圖解
-  return {
-    title: "自然科必考「實驗三大變因」判讀圖解",
-    caption: "會考自然實驗題萬用口訣：只改變 1 個操縱變因，其餘全固定（控制變因），觀察結果就是應變變因！",
-    svg: (
-      <svg viewBox="0 0 560 160" className="w-full h-auto" role="img" aria-label="自然科實驗三大變因圖解">
-        <rect width="560" height="160" rx="12" fill="#ecfdf5" />
-        {[
-          { x: 24, t: "操縱變因（因）", d: "實驗中刻意改變的\n「唯一」條件", c: "#2563eb" },
-          { x: 202, t: "控制變因（固定）", d: "為了公平比較而\n保持完全相同的條件", c: "#d97706" },
-          { x: 380, t: "應變變因（果）", d: "隨著操縱變因改變而\n測量到的實驗結果", c: "#059669" },
-        ].map((s, i) => (
-          <g key={i}>
-            <rect x={s.x} y="26" width="156" height="106" rx="10" fill="#ffffff" stroke={s.c} strokeWidth="2" />
-            <text x={s.x + 78} y="58" textAnchor="middle" fontSize="13" fontWeight="bold" fill={s.c}>{s.t}</text>
-            {s.d.split("\n").map((line, li) => (
-              <text key={li} x={s.x + 78} y={84 + li * 16} textAnchor="middle" fontSize="10.5" fill="#475569">{line}</text>
-            ))}
-            {i < 2 && <text x={s.x + 167} y="84" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#94a3b8">➔</text>}
-          </g>
-        ))}
-      </svg>
-    ),
-  };
+  // 沒有該單元專屬圖解時回傳 null，不顯示通用基礎圖
+  return null;
 }

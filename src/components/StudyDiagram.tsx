@@ -13,7 +13,9 @@ interface StudyDiagramProps {
 
 export function StudyDiagram({ nodeId, subjectId }: StudyDiagramProps) {
   const socialDiagram = subjectId === "social" ? renderSocialDiagram(nodeId) : null;
-  const diagram = socialDiagram ?? renderStemOrLangDiagram(nodeId, subjectId);
+  const diagram = socialDiagram ?? renderStemOrLangDiagram(nodeId);
+
+  if (!diagram) return null;
 
   return (
     <figure className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
