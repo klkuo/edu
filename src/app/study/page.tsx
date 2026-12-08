@@ -85,12 +85,24 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
     };
   }, [node.subjectId]);
 
-  // Related practice questions (matching this node or same subject)
+  // Related practice questions (matching this node, chapter keywords, or linked sibling unit)
   const allRelatedQuestions = useMemo(() => {
     const exact = subjectBank.filter((q) => q.nodeIds.includes(node.id));
-    if (exact.length > 0) return exact;
-    return subjectBank.slice(0, 6);
-  }, [subjectBank, node.id]);
+    if (exact.length >= 3) return exact;
+    const kwMatched = subjectBank.filter((q) => {
+      if (exact.some((e) => e.id === q.id)) return false;
+      const hay = `${q.stem} ${q.options.join(" ")} ${q.explanation}`.toLowerCase();
+      return node.feynmanKeywords.some((kw) => kw.length >= 2 && hay.includes(kw.toLowerCase()));
+    });
+    const merged = [...exact, ...kwMatched];
+    if (merged.length >= 3) return merged;
+    const siblingIds = new Set(node.edges.map((e) => e.targetId));
+    const siblingMatched = subjectBank.filter(
+      (q) => !merged.some((m) => m.id === q.id) && q.nodeIds.some((nid) => siblingIds.has(nid))
+    );
+    const finalList = [...merged, ...siblingMatched];
+    return finalList.length > 0 ? finalList : subjectBank.slice(0, 6);
+  }, [subjectBank, node.id, node.feynmanKeywords, node.edges]);
 
   const relatedQuestions = useMemo(() => {
     if (quizFilter === "original") {
