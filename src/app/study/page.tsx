@@ -20,6 +20,7 @@ import {
 import { ALL_KNOWLEDGE_NODES, getNodeById } from "@/data/curriculum";
 import { PRACTICE_QUESTIONS } from "@/data/questions";
 import { SUBJECTS } from "@/data/subjects";
+import { UNIT_DEEP_DIVE } from "@/data/unit-deep-dive";
 import { askSocraticTutor, evaluateFeynmanExplanation } from "@/lib/ai";
 import { loadFullSubjectQuestions } from "@/lib/capBank";
 import { MathText } from "@/components/MathText";
@@ -34,6 +35,11 @@ function StudyRoomContent() {
   const nodeId = searchParams.get("node") || "math-9a-1";
   const node = getNodeById(nodeId) ?? ALL_KNOWLEDGE_NODES[0];
   const subject = SUBJECTS.find((s) => s.id === node.subjectId);
+  const deepDive = UNIT_DEEP_DIVE[node.id];
+  const combinedKeyPoints = useMemo(
+    () => [...node.keyPoints, ...(deepDive?.extraKeyPoints ?? [])],
+    [node.keyPoints, deepDive]
+  );
 
   const { profile, masteryMap, recordNodeProgress, addMistake } = useEdu();
   const mastery = masteryMap[node.id];
@@ -215,14 +221,14 @@ function StudyRoomContent() {
             {/* Visual Learning Diagram (全科視覺圖解：歷史時間軸／地理剖面圖／數理模型／英文時態) */}
             <StudyDiagram nodeId={node.id} subjectId={node.subjectId} />
 
-            {/* Key Points */}
+            {/* Key Points (核心觀念 + 112~115 真題反推細項) */}
             <div className="mt-5">
               <h2 className="flex items-center gap-1.5 text-sm font-bold text-slate-900">
                 <BookOpen className="h-4 w-4 text-blue-600" aria-hidden="true" />
-                核心觀念精要
+                核心觀念精要（共 {combinedKeyPoints.length} 項重點）
               </h2>
               <ul className="mt-2.5 space-y-2">
-                {node.keyPoints.map((kp, i) => (
+                {combinedKeyPoints.map((kp, i) => (
                   <li key={i} className="flex gap-2 text-sm leading-relaxed text-slate-700">
                     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-blue-700">
                       {i + 1}
@@ -234,6 +240,55 @@ function StudyRoomContent() {
                 ))}
               </ul>
             </div>
+
+            {/* 112~115 CAP Reverse-Engineered Exam Insights */}
+            {deepDive && deepDive.capInsights.length > 0 && (
+              <div className="mt-5 rounded-xl border border-sky-200 bg-sky-50/70 p-4">
+                <h2 className="text-xs font-bold text-sky-900">
+                  🎯 112～115 會考真題反推考點（近 4 屆實際這樣考！）
+                </h2>
+                <ul className="mt-2.5 space-y-2">
+                  {deepDive.capInsights.map((ins, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs leading-relaxed text-slate-800">
+                      <span className="shrink-0 rounded bg-sky-600 px-1.5 py-0.5 font-bold text-white">
+                        {ins.yearRef}
+                      </span>
+                      <span>
+                        <MathText text={ins.point} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Confusing Concepts Comparison Table */}
+            {deepDive?.comparisons && deepDive.comparisons.length > 0 && (
+              <div className="mt-5 rounded-xl border border-violet-200 bg-violet-50/60 p-4">
+                <h2 className="text-xs font-bold text-violet-900">⚡ 會考易混淆概念對照速記</h2>
+                <div className="mt-2.5 space-y-2">
+                  {deepDive.comparisons.map((cmp, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-lg border border-violet-200/80 bg-white p-2.5 text-xs leading-relaxed"
+                    >
+                      <div className="flex flex-wrap items-center gap-1.5 font-bold text-slate-900">
+                        <span className="rounded bg-blue-50 px-2 py-0.5 text-blue-800">
+                          <MathText text={cmp.left} />
+                        </span>
+                        <span className="text-slate-400">vs</span>
+                        <span className="rounded bg-rose-50 px-2 py-0.5 text-rose-800">
+                          <MathText text={cmp.right} />
+                        </span>
+                      </div>
+                      <p className="mt-1 text-slate-600">
+                        <MathText text={cmp.diff} />
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Formulas / Rules */}
             {node.formulasOrRules && node.formulasOrRules.length > 0 && (
