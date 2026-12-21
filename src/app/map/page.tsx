@@ -27,6 +27,7 @@ function KnowledgeMapContent() {
   const rawSubjectParam = searchParams.get("subject");
   const rawSemesterParam = searchParams.get("semester");
   const rawViewParam = searchParams.get("view");
+  const rawDiscParam = searchParams.get("disc");
 
   const selectedSubject: SubjectId | "all" =
     rawSubjectParam && SUBJECTS.some((s) => s.id === rawSubjectParam)
@@ -37,19 +38,35 @@ function KnowledgeMapContent() {
       ? (rawSemesterParam as Semester)
       : "all";
   const viewMode: MapViewMode = rawViewParam === "graph" ? "graph" : "syllabus";
+  const availableDiscs =
+    selectedSubject === "social"
+      ? ["歷史", "地理", "公民"]
+      : selectedSubject === "science"
+      ? ["生物", "理化", "地球科學"]
+      : [];
+  const selectedDisc =
+    rawDiscParam && availableDiscs.includes(rawDiscParam) ? rawDiscParam : "all";
 
   const updateMapParams = (updates: {
     subject?: SubjectId | "all";
     semester?: Semester | "all";
     view?: MapViewMode;
+    disc?: string;
   }) => {
     const nextSubject = updates.subject ?? selectedSubject;
     const nextSemester = updates.semester ?? selectedSemester;
     const nextView = updates.view ?? viewMode;
+    const nextDisc =
+      updates.disc !== undefined
+        ? updates.disc
+        : updates.subject !== undefined && updates.subject !== selectedSubject
+        ? "all"
+        : selectedDisc;
     const params = new URLSearchParams();
     if (nextSubject !== "all") params.set("subject", nextSubject);
     if (nextSemester !== "all") params.set("semester", nextSemester);
     if (nextView !== "syllabus") params.set("view", nextView);
+    if (nextDisc !== "all") params.set("disc", nextDisc);
     const qs = params.toString();
     router.replace(qs ? `/map?${qs}` : "/map", { scroll: false });
   };
@@ -57,6 +74,7 @@ function KnowledgeMapContent() {
   const setSelectedSubject = (value: SubjectId | "all") => updateMapParams({ subject: value });
   const setSelectedSemester = (value: Semester | "all") => updateMapParams({ semester: value });
   const setViewMode = (value: MapViewMode) => updateMapParams({ view: value });
+  const setSelectedDisc = (value: string) => updateMapParams({ disc: value });
 
   const { masteryMap } = useEdu();
   const [searchQuery, setSearchQuery] = useState("");
@@ -75,8 +93,12 @@ function KnowledgeMapContent() {
               (item) => item.semester === sem.id && item.subjectId === sub.id
             );
             if (!entry) return null;
+            const discFiltered =
+              selectedDisc === "all"
+                ? entry.chapters
+                : entry.chapters.filter((ch) => ch.subDiscipline === selectedDisc);
             const chapters = q
-              ? entry.chapters.filter(
+              ? discFiltered.filter(
                   (ch) =>
                     ch.title.toLowerCase().includes(q) ||
                     ch.code.toLowerCase().includes(q) ||
@@ -84,7 +106,7 @@ function KnowledgeMapContent() {
                     ch.topics.some((t) => t.toLowerCase().includes(q)) ||
                     entry.theme.toLowerCase().includes(q)
                 )
-              : entry.chapters;
+              : discFiltered;
             if (chapters.length === 0) return null;
             return { sub, entry, chapters };
           })
@@ -93,13 +115,14 @@ function KnowledgeMapContent() {
         return { ...sem, subjectBlocks };
       })
       .filter((g) => g.subjectBlocks.length > 0);
-  }, [selectedSubject, selectedSemester, q]);
+  }, [selectedSubject, selectedSemester, selectedDisc, q]);
 
   // Filtered knowledge graph nodes
   const filteredNodes = useMemo(() => {
     return ALL_KNOWLEDGE_NODES.filter((node) => {
       if (selectedSubject !== "all" && node.subjectId !== selectedSubject) return false;
       if (selectedSemester !== "all" && node.semester !== selectedSemester) return false;
+      if (selectedDisc !== "all" && node.subDiscipline !== selectedDisc) return false;
       if (q) {
         return (
           node.title.toLowerCase().includes(q) ||
@@ -110,7 +133,7 @@ function KnowledgeMapContent() {
       }
       return true;
     });
-  }, [selectedSubject, selectedSemester, q]);
+  }, [selectedSubject, selectedSemester, selectedDisc, q]);
 
   const groupedBySemester = useMemo(() => {
     return SEMESTERS.map((sem) => ({
@@ -231,6 +254,37 @@ function KnowledgeMapContent() {
               </button>
             ))}
           </div>
+
+          {availableDiscs.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+              <span className="text-xs font-semibold text-slate-500">分科：</span>
+              <button
+                type="button"
+                onClick={() => setSelectedDisc("all")}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                  selectedDisc === "all"
+                    ? "bg-amber-600 text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
+              >
+                全部{selectedSubject === "social" ? "社會" : "自然"}
+              </button>
+              {availableDiscs.map((disc) => (
+                <button
+                  key={disc}
+                  type="button"
+                  onClick={() => setSelectedDisc(disc)}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                    selectedDisc === disc
+                      ? "bg-amber-600 text-white"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  {disc}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
