@@ -42,6 +42,8 @@ export function MathText({ text, className }: MathTextProps) {
         const html = katex.renderToString(part.value, {
           throwOnError: false,
           strict: false,
+          trust: false,
+          maxExpand: 100,
           displayMode: false,
         });
         return (

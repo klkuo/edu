@@ -5,7 +5,7 @@ create extension if not exists "pgcrypto";
 
 -- 1. 使用者與目標設定（封閉期 plan_tier 預設 beta_full，未來轉商用免改架構）
 create table if not exists public.users (
-  id uuid primary key default gen_random_uuid(),
+  id uuid primary key references auth.users(id) on delete cascade,
   email text unique,
   display_name text not null,
   role text not null default 'student' check (role in ('student', 'parent', 'teacher', 'admin')),
@@ -127,3 +127,51 @@ create table if not exists public.exam_attempts (
   weak_node_ids text[] default '{}',
   created_at timestamptz not null default now()
 );
+
+-- 11. Row Level Security (RLS) 安全性政策
+alter table public.users enable row level security;
+alter table public.subjects enable row level security;
+alter table public.curriculum_units enable row level security;
+alter table public.knowledge_nodes enable row level security;
+alter table public.knowledge_edges enable row level security;
+alter table public.questions enable row level security;
+alter table public.question_knowledge_links enable row level security;
+alter table public.user_node_mastery enable row level security;
+alter table public.mistake_records enable row level security;
+alter table public.exam_attempts enable row level security;
+
+-- 公開唯讀教材／題庫表
+drop policy if exists "Public read subjects" on public.subjects;
+create policy "Public read subjects" on public.subjects for select using (true);
+
+drop policy if exists "Public read curriculum_units" on public.curriculum_units;
+create policy "Public read curriculum_units" on public.curriculum_units for select using (true);
+
+drop policy if exists "Public read knowledge_nodes" on public.knowledge_nodes;
+create policy "Public read knowledge_nodes" on public.knowledge_nodes for select using (true);
+
+drop policy if exists "Public read knowledge_edges" on public.knowledge_edges;
+create policy "Public read knowledge_edges" on public.knowledge_edges for select using (true);
+
+drop policy if exists "Public read questions" on public.questions;
+create policy "Public read questions" on public.questions for select using (true);
+
+drop policy if exists "Public read question_knowledge_links" on public.question_knowledge_links;
+create policy "Public read question_knowledge_links" on public.question_knowledge_links for select using (true);
+
+-- 使用者私人資料表（僅本人可讀寫）
+drop policy if exists "Users manage own profile" on public.users;
+create policy "Users manage own profile" on public.users
+  for all using (auth.uid() = id) with check (auth.uid() = id);
+
+drop policy if exists "Users manage own node mastery" on public.user_node_mastery;
+create policy "Users manage own node mastery" on public.user_node_mastery
+  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+drop policy if exists "Users manage own mistakes" on public.mistake_records;
+create policy "Users manage own mistakes" on public.mistake_records
+  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+drop policy if exists "Users manage own exam attempts" on public.exam_attempts;
+create policy "Users manage own exam attempts" on public.exam_attempts
+  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);

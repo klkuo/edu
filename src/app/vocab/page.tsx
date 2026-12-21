@@ -15,7 +15,8 @@ import {
   Zap,
 } from "lucide-react";
 import { VOCAB_LEVEL_META } from "@/data/vocab";
-import { CAP_CONFUSABLE_GROUPS, CAP_MUST_KNOW_PHRASES } from "@/data/vocab-phrases";
+import { PhrasesTab } from "@/components/vocab/PhrasesTab";
+import { WordListTab } from "@/components/vocab/WordListTab";
 import { useEdu } from "@/lib/storage";
 import type { VocabLevel } from "@/types/edu";
 
@@ -642,169 +643,23 @@ export default function VocabPage() {
 
               {/* TAB 3: PAGINATED FULL WORD LIST */}
               <div role="tabpanel" aria-labelledby="vocab-tab-list" hidden={activeTab !== "list"}>
-                {filteredVocab.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
-                    找不到符合篩選條件的單字，請切換字母或清除篩選條件。
-                  </div>
-                ) : (
-                  <>
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                      <span>
-                        顯示第 {(safePage - 1) * PAGE_SIZE + 1}～
-                        {Math.min(safePage * PAGE_SIZE, filteredVocab.length)} 字（共{" "}
-                        {filteredVocab.length.toLocaleString()} 字）
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          disabled={safePage <= 1}
-                          onClick={() => setPage((p) => Math.max(1, p - 1))}
-                          className="rounded-lg border border-slate-200 px-2.5 py-1 font-medium text-slate-700 disabled:opacity-40"
-                        >
-                          上一頁
-                        </button>
-                        <span className="font-semibold text-slate-700">
-                          {safePage} / {totalPages}
-                        </span>
-                        <button
-                          type="button"
-                          disabled={safePage >= totalPages}
-                          onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                          className="rounded-lg border border-slate-200 px-2.5 py-1 font-medium text-slate-700 disabled:opacity-40"
-                        >
-                          下一頁
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="divide-y divide-slate-100">
-                      {pagedVocab.map((v) => {
-                        const mastered = masteredVocabIds.includes(v.id);
-                        return (
-                          <div key={v.id} className="flex flex-col justify-between gap-2 py-3 sm:flex-row sm:items-center">
-                            <div className="space-y-0.5">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-base font-extrabold text-slate-900">{v.w}</span>
-                                {v.pos && (
-                                  <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-bold text-slate-700">
-                                    {v.pos}
-                                  </span>
-                                )}
-                                {v.p && <span className="font-mono text-xs text-slate-500">{v.p}</span>}
-                                <span className="text-sm font-medium text-blue-800">{v.zh}</span>
-                              </div>
-                              {v.exEn && (
-                                <div className="text-xs text-slate-500">
-                                  🌟 {v.exEn} — {v.exZh}
-                                </div>
-                              )}
-                            </div>
-
-                            <div className="flex shrink-0 items-center gap-2">
-                              <button
-                                type="button"
-                                onClick={() => speak(v.w.split("/")[0], 0.85)}
-                                aria-label={`朗讀 ${v.w}`}
-                                className="rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100"
-                              >
-                                <Volume2 className="h-4 w-4" aria-hidden="true" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => toggleVocabMastered(v.id)}
-                                className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                                  mastered
-                                    ? "bg-emerald-100 text-emerald-800"
-                                    : "border border-slate-300 bg-white text-slate-600 hover:bg-slate-50"
-                                }`}
-                              >
-                                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                                {mastered ? "已精熟" : "標記精熟"}
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </>
-                )}
+                <WordListTab
+                  filteredVocab={filteredVocab}
+                  pagedVocab={pagedVocab}
+                  safePage={safePage}
+                  totalPages={totalPages}
+                  pageSize={PAGE_SIZE}
+                  masteredVocabIds={masteredVocabIds}
+                  onPrevPage={() => setPage((p) => Math.max(1, p - 1))}
+                  onNextPage={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  onSpeak={speak}
+                  onToggleMastered={toggleVocabMastered}
+                />
               </div>
 
               {/* TAB 4: MUST-KNOW PHRASES & CONFUSABLE WORDS */}
               <div role="tabpanel" aria-labelledby="vocab-tab-phrases" hidden={activeTab !== "phrases"}>
-                <div className="space-y-8">
-                  <section>
-                    <h2 className="text-base font-bold text-slate-900">
-                      🔥 會考 16 大必考片語（附真人語音例句與陷阱提醒）
-                    </h2>
-                    <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
-                      {CAP_MUST_KNOW_PHRASES.map((item) => (
-                        <div
-                          key={item.phrase}
-                          className="rounded-xl border border-slate-200 bg-slate-50/50 p-4"
-                        >
-                          <div className="flex items-start justify-between gap-2">
-                            <div>
-                              <div className="text-sm font-extrabold text-blue-700">{item.phrase}</div>
-                              <div className="text-xs font-semibold text-slate-700">{item.zh}</div>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => speak(item.exampleEn, 0.88)}
-                              aria-label={`朗讀 ${item.phrase} 例句`}
-                              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100"
-                            >
-                              <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-                              朗讀
-                            </button>
-                          </div>
-                          <p className="mt-2 text-xs font-medium text-slate-900">{item.exampleEn}</p>
-                          <p className="mt-0.5 text-xs text-slate-500">{item.exampleZh}</p>
-                          <div className="mt-2 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] font-medium text-amber-900">
-                            ⚠️ {item.examTip}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </section>
-
-                  <section>
-                    <h2 className="text-base font-bold text-slate-900">
-                      ⚖️ 會考 10 大易混淆字組對照表
-                    </h2>
-                    <div className="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2">
-                      {CAP_CONFUSABLE_GROUPS.map((grp) => (
-                        <div
-                          key={grp.title}
-                          className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs"
-                        >
-                          <h3 className="text-sm font-bold text-slate-900">{grp.title}</h3>
-                          <ul className="mt-2.5 space-y-2 text-xs">
-                            {grp.items.map((it) => (
-                              <li key={it.word} className="rounded-lg bg-slate-50 p-2.5">
-                                <div className="flex items-center justify-between gap-2">
-                                  <span className="font-bold text-indigo-700">{it.word}</span>
-                                  <button
-                                    type="button"
-                                    onClick={() => speak(it.example, 0.88)}
-                                    className="text-[11px] font-semibold text-blue-600 hover:underline"
-                                  >
-                                    🔊 聽例句
-                                  </button>
-                                </div>
-                                <div className="mt-0.5 text-slate-700">{it.usage}</div>
-                                <div className="mt-0.5 italic text-slate-500">{it.example}</div>
-                              </li>
-                            ))}
-                          </ul>
-                          <div className="mt-2.5 rounded-lg bg-rose-50 px-3 py-2 text-[11px] font-semibold text-rose-800">
-                            🎯 秒殺口訣：{grp.trap}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </section>
-                </div>
+                <PhrasesTab speak={speak} />
               </div>
             </>
           )}

@@ -13,8 +13,6 @@ import {
   GitBranch,
   HelpCircle,
   Lightbulb,
-  MessageSquare,
-  Send,
   Volume2,
 } from "lucide-react";
 import { ALL_KNOWLEDGE_NODES, getNodeById } from "@/data/curriculum";
@@ -22,11 +20,11 @@ import { getMnemonicsByNodeId } from "@/data/mnemonics";
 import { PRACTICE_QUESTIONS } from "@/data/questions";
 import { SUBJECTS } from "@/data/subjects";
 import { UNIT_DEEP_DIVE } from "@/data/unit-deep-dive";
-import { askSocraticTutor, evaluateFeynmanExplanation } from "@/lib/ai";
 import { loadFullSubjectQuestions } from "@/lib/capBank";
 import { speakDialogue } from "@/lib/tts";
 import { MathText } from "@/components/MathText";
 import { StudyDiagram } from "@/components/StudyDiagram";
+import { StudyTutorPanel } from "@/components/study/StudyTutorPanel";
 import { useEdu } from "@/lib/storage";
 import type { KnowledgeNode, PracticeQuestion } from "@/types/edu";
 
@@ -130,24 +128,6 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
   const [checkedQuestions, setCheckedQuestions] = useState<Record<string, boolean>>({});
   const [showHint, setShowHint] = useState<Record<string, boolean>>({});
 
-  // Socratic AI Tutor state
-  const [chatInput, setChatInput] = useState("");
-  const [chatLoading, setChatLoading] = useState(false);
-  const [chatHistory, setChatHistory] = useState<{ role: "user" | "ai"; text: string }[]>([
-    {
-      role: "ai",
-      text: `歡迎來到「${node.title}」段落學習室！這裡哪一個觀念或公式讓你覺得卡卡的？直接問我，我會一步步引導你搞懂！`,
-    },
-  ]);
-
-  // Feynman check state
-  const [feynmanText, setFeynmanText] = useState("");
-  const [feynmanLoading, setFeynmanLoading] = useState(false);
-  const [feynmanResult, setFeynmanResult] = useState<{
-    passed: boolean;
-    feedback: string;
-  } | null>(null);
-
   const handleCheckAnswer = (qId: string) => {
     const q = relatedQuestions.find((item) => item.id === qId);
     const chosen = selectedAnswers[qId];
@@ -170,30 +150,6 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
         reflectionNote: `在「${node.semester} ${node.title}」隨堂檢核答錯，需複習核心觀念。`,
       });
     }
-  };
-
-  const handleAskTutor = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!chatInput.trim() || chatLoading) return;
-    const question = chatInput.trim();
-    setChatInput("");
-    setChatHistory((prev) => [...prev, { role: "user", text: question }]);
-    setChatLoading(true);
-    const reply = await askSocraticTutor(node, question, profile.geminiApiKey);
-    setChatHistory((prev) => [...prev, { role: "ai", text: reply }]);
-    setChatLoading(false);
-  };
-
-  const handleFeynmanSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!feynmanText.trim() || feynmanLoading) return;
-    setFeynmanLoading(true);
-    const res = await evaluateFeynmanExplanation(node, feynmanText.trim(), profile.geminiApiKey);
-    setFeynmanResult({ passed: res.passed, feedback: res.feedback });
-    if (res.passed) {
-      recordNodeProgress(node.id, 20, true);
-    }
-    setFeynmanLoading(false);
   };
 
   const speakEnglish = (text: string) => {
@@ -813,101 +769,12 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
               </div>
             </div>
 
-            {/* Tab 2: Socratic Tutor */}
-            <div role="tabpanel" aria-labelledby="tab-tutor" hidden={activeTab !== "tutor"}>
-              <div className="flex h-[28rem] flex-col">
-                <div className="flex-1 space-y-3 overflow-y-auto rounded-xl bg-slate-50 p-4">
-                  {chatHistory.map((msg, i) => (
-                    <div
-                      key={i}
-                      className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
-                    >
-                      <div
-                        className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
-                          msg.role === "user"
-                            ? "bg-blue-600 text-white"
-                            : "border border-slate-200 bg-white text-slate-800"
-                        }`}
-                      >
-                        <MathText text={msg.text} />
-                      </div>
-                    </div>
-                  ))}
-                  {chatLoading && (
-                    <div className="text-xs text-slate-500">AI 家教正在思考引導問題…</div>
-                  )}
-                </div>
-
-                <form onSubmit={handleAskTutor} className="mt-3 flex gap-2">
-                  <input
-                    type="text"
-                    value={chatInput}
-                    onChange={(e) => setChatInput(e.target.value)}
-                    placeholder="輸入不懂的觀念，例如：為什麼不能直接兩邊同除以 x？"
-                    aria-label="向 AI 家教提問"
-                    className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
-                  />
-                  <button
-                    type="submit"
-                    disabled={chatLoading || !chatInput.trim()}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
-                  >
-                    <Send className="h-4 w-4" aria-hidden="true" />
-                    提問
-                  </button>
-                </form>
-              </div>
-            </div>
-
-            {/* Tab 3: Feynman Check */}
-            <div role="tabpanel" aria-labelledby="tab-feynman" hidden={activeTab !== "feynman"}>
-              <div className="space-y-4">
-                <div className="rounded-xl bg-violet-50 p-4">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-violet-800">
-                    <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                    費曼檢核任務（真正懂了才講得出來！）
-                  </div>
-                  <p className="mt-2 text-sm font-semibold leading-relaxed text-violet-950">
-                    <MathText text={node.feynmanPrompt} />
-                  </p>
-                </div>
-
-                <form onSubmit={handleFeynmanSubmit} className="space-y-3">
-                  <textarea
-                    rows={5}
-                    value={feynmanText}
-                    onChange={(e) => setFeynmanText(e.target.value)}
-                    placeholder="想像你在教一位剛升國七的學弟妹，用自己的白話寫下解釋…"
-                    aria-label="輸入費曼白話解釋"
-                    className="w-full rounded-xl border border-slate-300 p-3.5 text-sm leading-relaxed"
-                  />
-                  <button
-                    type="submit"
-                    disabled={feynmanLoading || feynmanText.trim().length < 5}
-                    className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50"
-                  >
-                    {feynmanLoading ? "AI 檢核中…" : "送出給 AI 檢核"}
-                  </button>
-                </form>
-
-                {feynmanResult && (
-                  <div
-                    className={`rounded-xl border p-4 text-sm leading-relaxed ${
-                      feynmanResult.passed
-                        ? "border-emerald-300 bg-emerald-50 text-emerald-900"
-                        : "border-amber-300 bg-amber-50 text-amber-900"
-                    }`}
-                  >
-                    <div className="font-bold">
-                      {feynmanResult.passed ? "🎉 費曼檢核通過！" : "💪 差一點點，再補強看看！"}
-                    </div>
-                    <p className="mt-1">
-                      <MathText text={feynmanResult.feedback} />
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
+            <StudyTutorPanel
+              node={node}
+              activeTab={activeTab}
+              geminiApiKey={profile.geminiApiKey}
+              onFeynmanPassed={() => recordNodeProgress(node.id, 20, true)}
+            />
           </div>
         </section>
       </div>

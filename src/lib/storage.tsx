@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { isSafeImageDataUrl } from "./imageUpload";
 import type {
   ExamAttempt,
   MistakeRecord,
@@ -276,7 +277,16 @@ export function EduProvider({ children }: { children: React.ReactNode }) {
           parsed.masteryMap && typeof parsed.masteryMap === "object" && !Array.isArray(parsed.masteryMap)
             ? parsed.masteryMap
             : prev.masteryMap,
-        mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : prev.mistakes,
+        mistakes: Array.isArray(parsed.mistakes)
+          ? parsed.mistakes.map((m) =>
+              m && typeof m === "object"
+                ? {
+                    ...m,
+                    imageDataUrl: isSafeImageDataUrl(m.imageDataUrl) ? m.imageDataUrl : undefined,
+                  }
+                : m
+            )
+          : prev.mistakes,
         examAttempts: Array.isArray(parsed.examAttempts) ? parsed.examAttempts : prev.examAttempts,
         writingSubmissions: Array.isArray(parsed.writingSubmissions)
           ? parsed.writingSubmissions

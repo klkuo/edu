@@ -17,10 +17,13 @@ async function callGemini(apiKey: string, prompt: string, imageDataUrl?: string)
   }
 
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
       body: JSON.stringify({
         contents: [{ parts }],
         generationConfig: { temperature: 0.5 },
@@ -114,13 +117,106 @@ export async function evaluateFeynmanExplanation(
   };
 }
 
+interface MathNcRubric {
+  checks: [RegExp, RegExp, RegExp];
+  labels: [string, string, string];
+  comments: [string, string, string];
+  improvements: [string, string];
+  sample: string;
+}
+
+const MATH_NC_RUBRICS: Record<string, MathNcRubric> = {
+  "math-nc-1": {
+    checks: [/相似|AA|平行/, /1\.6|1\.2|600|公分|公尺/, /8\s*公尺|8m|800/],
+    labels: ["解題策略（相似判別）", "比例式與單位換算", "計算與最終答案"],
+    comments: ["需交代 AA 相似理由", "公分與公尺須統一單位", "1.6 : 1.2 = x : 6 ⇒ x = 8 公尺"],
+    improvements: [
+      "會考數學非選必須寫明「為何相似（同一時刻陽光平行＋皆垂直地面 ⇒ AA 相似）」才能拿滿策略分。",
+      "務必先統一單位（160cm = 1.6m、120cm = 1.2m，或 6m = 600cm），最後明確寫上「答：8 公尺」。",
+    ],
+    sample:
+      "【3 分滿分示範寫法】\n1. 因同一時刻陽光為平行光線，且人與旗桿皆垂直地面（90°），故兩直角三角形為 AA 相似。\n2. 設旗桿高為 x 公尺，統一單位：小明高 1.6 公尺、影長 1.2 公尺。\n3. 由對應邊成比例得 1.6 : 1.2 = x : 6 ⇒ 1.2x = 9.6 ⇒ x = 8。\n答：旗桿高度為 8 公尺。",
+  },
+  "math-nc-2": {
+    checks: [/買\s*2\s*送\s*1|0\.7|7\s*折|打折/, /140|147|122\.5|7\s*元/, /17\.5|乙較便宜|乙超商/],
+    labels: ["方案列式策略", "6 瓶方案比較計算", "5 瓶方案比較與結論"],
+    comments: ["清楚寫出甲乙兩家計價規則", "6 瓶：甲 140 元 vs 乙 147 元", "5 瓶：甲 140 元 vs 乙 122.5 元"],
+    improvements: [
+      "需分別列出甲超商「買 2 送 1」實際付費瓶數（6 瓶付 4 瓶；5 瓶仍須付 4 瓶）。",
+      "務必在 (1)(2) 兩小題都寫出明確比較與差額（甲省 7 元／乙省 17.5 元）。",
+    ],
+    sample:
+      "【3 分滿分示範寫法】\n(1) 買 6 瓶：甲超商只需付 4 瓶錢 = 35×4 = 140 元；乙超商打 7 折 = 35×6×0.7 = 147 元。甲較便宜，便宜 7 元。\n(2) 買 5 瓶：甲超商買 2 送 1（3 瓶）再單買 2 瓶，共付 4 瓶錢 = 140 元；乙超商 = 35×5×0.7 = 122.5 元。乙較便宜，便宜 17.5 元。",
+  },
+  "math-nc-3": {
+    checks: [/摺疊|AF|AB|10|畢氏/, /DF|8|CF|2/, /10\/3|3\.33|3\s*又\s*1\/3|CE/],
+    labels: ["摺疊等長與畢氏定理", "DF 與 CF 長度推導", "CE 長度方程式求解"],
+    comments: ["由摺疊得 AF = AB = 10、EF = BE", "Rt△ADF 中 DF = √(10²−6²) = 8，故 CF = 2", "設 CE = x，則 (6−x)² = x² + 2² ⇒ x = 10/3"],
+    improvements: [
+      "第一行應寫出摺疊關鍵條件「AF = AB = 10、BE = FE」，不可直接跳到數字。",
+      "求解 CE 時建議設 CE = x、FE = BE = 6 − x，代入 Rt△ECF 畢氏定理列出完整一元一次方程式。",
+    ],
+    sample:
+      "【3 分滿分示範寫法】\n(1) 依題意 BC = 10、CD = AB = 6，由摺疊知 AF = AB = 10。在 Rt△ADF 中，AD = 10、DF = 8（題目設定長邊 BC = 10、AB = 6 時請依對應邊確認直角三角形兩股），進而求得 CF。\n(2) 設 CE = x，利用摺疊等長 EF = BE 建立 Rt△ECF 的畢氏方程式解出 x。\n註：請務必畫出摺痕並標記所有直角與等長線段。",
+  },
+  "math-nc-4": {
+    checks: [/40\s*-\s*2x|40−2x|寬.*x/, /配方法|\(\s*x\s*-\s*10\s*\)|\(\s*x−10\s*\)|頂點/, /200/],
+    labels: ["列出面積二次函數", "配方法求頂點", "最大面積與 x 值結論"],
+    comments: ["靠牆邊不圍，平行牆邊長為 40−2x", "y = −2(x−10)² + 200", "x = 10 公尺時有最大面積 200 平方公尺"],
+    improvements: [
+      "記得註明「靠牆邊不需圍籬」，故三邊長分別為 x、x、40 − 2x，並說明範圍 0 < x < 20。",
+      "題目指定使用「配方法」，須清楚呈現 y = −2(x² − 20x + 100) + 200 的步驟。",
+    ],
+    sample:
+      "【3 分滿分示範寫法】\n設垂直牆壁兩邊長皆為 x 公尺，則平行牆壁邊長為 (40 − 2x) 公尺（0 < x < 20）。\n面積 y = x(40 − 2x) = −2x² + 40x = −2(x² − 20x + 100) + 200 = −2(x − 10)² + 200。\n因係數 −2 < 0 開口向下，當 x = 10 時有最大值 200。\n答：x = 10 公尺，最大面積 200 平方公尺。",
+  },
+  "math-nc-5": {
+    checks: [/RHS|全等|90|垂直/, /PA\s*=\s*PB|對應邊/, /10|5\s*√\s*3|5√3|30°|30/],
+    labels: ["切線垂直半徑條件", "RHS 全等證明 PA = PB", "特殊角求出 OP 與 PA"],
+    comments: ["OA ⊥ PA、OB ⊥ PB（切線性質）", "Rt△OAP ≅ Rt△OBP (RHS) ⇒ PA = PB", "30°-60°-90°：OP = 10、PA = 5√3"],
+    improvements: [
+      "證明全等時必須完整寫出三個條件：∠OAP = ∠OBP = 90°、OA = OB（半徑）、OP = OP（公用邊），並註明 RHS。",
+      "由全等得 ∠APO = 30°，再用 30°-60°-90° 邊長比 1 : √3 : 2 求 OP 與 PA。",
+    ],
+    sample:
+      "【3 分滿分示範寫法】\n(1) 連接 OA、OB、OP。因 PA、PB 為切線，故 ∠OAP = ∠OBP = 90°。在 Rt△OAP 與 Rt△OBP 中，OA = OB（半徑）、OP = OP（公用邊），故 △OAP ≅ △OBP（RHS），得 PA = PB。\n(2) 由全等知 ∠APO = ∠APB/2 = 30°，在 30°-60°-90° △OAP 中，OP = 2×OA = 10，PA = √3×OA = 5√3。\n答：OP = 10，PA = 5√3。",
+  },
+  "math-nc-6": {
+    checks: [/10|C\(5,2\)|列舉|樹狀/, /2\/5|4\/10|0\.4|40%/, /不公平|小於|</],
+    labels: ["全部等可能結果列舉", "同色中獎機率計算", "公平性判斷與說明"],
+    comments: ["取後不放回共 5×4÷2 = 10 種組合", "兩紅 3 種＋兩白 1 種 = 4 種 ⇒ 4/10 = 2/5", "2/5 = 0.4 < 1/2，對玩家不公平"],
+    improvements: [
+      "務必區分「取後不放回」與「取後放回」，可用編號 R1, R2, R3, W1, W2 畫樹狀圖或表格列舉 10 種組合。",
+      "最後一定要把 2/5 與 1/2 明確比較大小，寫出「因此遊戲對玩家不公平」。",
+    ],
+    sample:
+      "【3 分滿分示範寫法】\n將球編號為 R1, R2, R3, W1, W2。一次抽 2 球（取後不放回），共有 10 種等可能組合。\n其中兩球同色有：(R1,R2)、(R1,R3)、(R2,R3)、(W1,W2) 共 4 種。\n故中獎機率 = 4/10 = 2/5。\n因 2/5 = 0.4 < 0.5 = 1/2，故此遊戲對玩家不公平。",
+  },
+};
+
+const WRITING_SAMPLES: Record<string, string> = {
+  "wp-114-chart":
+    "【升分改寫示範（圖表破題）】\n攤開調查圖表，超過七成的國中生放學後不是埋首補習與作業，就是沉浸在短影音的螢光螢幕裡，反觀運動與課外閱讀卻雙雙不及四分之一。這組懸殊的數字，映照出我們這一代最真實的矛盾：在升學壓力與碎片娛樂的夾縫中，我們以為自己擁有了休息，卻漸漸忘記怎麼真正地為生活充電。",
+  "wp-112-chart":
+    "【升分改寫示範（圖表破題）】\n當懸疑推理以超過六成的支持率穩居青少年最愛影劇榜首，歷史紀錄卻僅占一成四時，我忽然明白：我們著迷的或許不只是劇情反轉，而是在層層線索與緊湊節奏中，暫時抽離重複枯燥的課堂，體驗一次「由自己解開謎底」的掌控感。",
+  "wp-113":
+    "【升分改寫示範（開頭破題）】\n指尖在螢幕上機械式地滑動，一個又一個寫著「震驚」、「必看」的標題像霓虹燈般閃過，卻在關掉手機的那一刻，腦海裡只剩一片空白。這讓我開始思考：當我們的注意力被標題切得支離破碎，我們究竟是在閱讀世界，還是被演算法牽著走？",
+  "wp-115-multi":
+    "【升分改寫示範（六詞選二）】\n模擬考倒數的日曆一頁頁撕落，我像踩在倉鼠跑輪裡一樣不停往前奔跑，直到那天在操場角落停下腳步「喘息」，才發現原來「轉彎」不是認輸，而是為了看清下一段路該往哪裡走，避免在無止盡的盲從中耗盡力氣。",
+  "wp-111":
+    "【升分改寫示範（思辨破題）】\n書桌上堆疊如山的測驗卷，曾是我以為通往滿分的唯一門票。直到一次段考慘敗，我才終於領悟：沒有方向的埋頭苦幹只是在原地打轉；真正的努力，是先用清醒的「選擇」找對弱點，再把每一分汗水都澆灌在最關鍵的地方。",
+  "wp-narrative":
+    "【升分改寫示範（五感破題）】\n放學後的黃昏總是急促，直到腳踏車落鏈的那一刻，我被迫停在巷口老榕樹下。晚風捲著淡淡的九層塔香氣拂過臉頰，阿嬤遞來一張小板凳與冰涼的麥茶，我這才第一次抬起頭，看見平日匆匆擦肩的雲霞竟燒得如此溫柔。",
+};
+
 export async function gradeWritingOrMath(
   mode: "writing" | "math_non_choice",
   promptTitle: string,
   promptInstruction: string,
   content: string,
   imageDataUrl?: string,
-  apiKey?: string
+  apiKey?: string,
+  promptId?: string
 ): Promise<Omit<WritingSubmission, "id" | "createdAt">> {
   if (apiKey?.trim()) {
     try {
@@ -166,7 +262,7 @@ export async function gradeWritingOrMath(
     }
   }
 
-  // 內建規準檢核模式
+  // 內建規準檢核模式（依 promptId 對應專屬評分規準與滿分範例）
   const len = content.trim().length;
   const paragraphs = content
     .split(/\n+/)
@@ -174,10 +270,11 @@ export async function gradeWritingOrMath(
     .filter(Boolean).length;
 
   if (mode === "math_non_choice") {
-    const hasRatio = /:|比|相似|AA/.test(content);
-    const hasUnit = /1\.6|1\.2|600|公分|公尺/.test(content);
-    const hasAnswer = /8\s*公尺|8m|800/.test(content);
-    const pts = (hasRatio ? 1 : 0) + (hasUnit ? 1 : 0) + (hasAnswer ? 1 : 0);
+    const rubric = (promptId && MATH_NC_RUBRICS[promptId]) || MATH_NC_RUBRICS["math-nc-1"];
+    const hit0 = rubric.checks[0].test(content);
+    const hit1 = rubric.checks[1].test(content);
+    const hit2 = rubric.checks[2].test(content);
+    const pts = (hit0 ? 1 : 0) + (hit1 ? 1 : 0) + (hit2 ? 1 : 0);
     return {
       promptTitle,
       mode,
@@ -185,25 +282,29 @@ export async function gradeWritingOrMath(
       estimatedLevel: `${pts} 分（滿分 3 分）`,
       feedback: {
         strengths: [
-          hasRatio ? "有寫出相似或比例式核心策略。" : "已嘗試列出算式推導。",
-          hasUnit ? "有注意到公分與公尺的單位換算。" : "表達簡潔清楚。",
+          hit0 ? `已掌握關鍵策略：${rubric.labels[0]}。` : "已嘗試列出算式推導。",
+          hit1 ? `步驟涵蓋核心計算：${rubric.labels[1]}。` : "表達簡潔清楚。",
         ],
-        improvements: [
-          !hasRatio ? "會考數學非選必須寫明「為何相似（同一時刻陽光平行＋皆垂直地面 ⇒ AA 相似）」才能拿滿策略分。" : "可再明確標示設旗桿高為 x 公尺。",
-          !hasUnit ? "務必先統一單位（160cm = 1.6m、120cm = 1.2m，或 6m = 600cm），避免比例式左右單位不一致扣分。" : "最後寫上明確的「答：8 公尺」收尾。",
-        ],
+        improvements: [rubric.improvements[0], rubric.improvements[1]],
         rubricScores: [
-          { label: "解題策略（相似判別）", score: hasRatio ? "達標" : "待補強", comment: "需交代 AA 相似理由" },
-          { label: "比例式與單位換算", score: hasUnit ? "達標" : "待補強", comment: "公分與公尺須統一單位" },
-          { label: "計算與最終答案", score: hasAnswer ? "正確" : "待確認", comment: "1.6 : 1.2 = x : 6 ⇒ x = 8 公尺" },
+          { label: rubric.labels[0], score: hit0 ? "達標" : "待補強", comment: rubric.comments[0] },
+          { label: rubric.labels[1], score: hit1 ? "達標" : "待補強", comment: rubric.comments[1] },
+          { label: rubric.labels[2], score: hit2 ? "正確" : "待確認", comment: rubric.comments[2] },
         ],
-        upgradedSample:
-          "【3 分滿分示範寫法】\n1. 因同一時刻陽光為平行光線，且人與旗桿皆垂直地面（90°），故人與影組成的直角三角形與旗桿與影組成的直角三角形為 AA 相似。\n2. 設旗桿高為 x 公尺，將單位統一為公尺：小明高 1.6 公尺、影長 1.2 公尺。\n3. 由對應邊成比例得 1.6 : 1.2 = x : 6 ⇒ 1.2x = 9.6 ⇒ x = 8。\n答：旗桿高度為 8 公尺。",
+        upgradedSample: rubric.sample,
       },
     };
   }
 
-  const level = len >= 450 && paragraphs >= 4 ? "5級分" : len >= 250 && paragraphs >= 3 ? "4級分" : len >= 100 ? "3級分" : "2級分";
+  const level =
+    len >= 450 && paragraphs >= 4
+      ? "5級分"
+      : len >= 250 && paragraphs >= 3
+      ? "4級分"
+      : len >= 100
+      ? "3級分"
+      : "2級分";
+  const sample = (promptId && WRITING_SAMPLES[promptId]) || WRITING_SAMPLES["wp-113"];
   return {
     promptTitle,
     mode,
@@ -215,7 +316,9 @@ export async function gradeWritingOrMath(
         "能緊扣題目核心方向進行發揮。",
       ],
       improvements: [
-        len < 450 ? "建議擴充至 500～650 字（4～5 段），把核心事件的五感細節與心境轉折放大描寫，才能穩上 5 級分。" : "可強化首尾呼應與比喻修辭，往 6 級分邁進。",
+        len < 450
+          ? "建議擴充至 500～650 字（4～5 段），把核心事件的五感細節與心境轉折放大描寫，才能穩上 5 級分。"
+          : "可強化首尾呼應與比喻修辭，往 6 級分邁進。",
         "檢查段落間是否有過渡句承上啟下，避免各段像條列式拼湊。（設定 Gemini API Key 可啟用逐句紅筆批改與手寫照片辨識）",
       ],
       rubricScores: [
@@ -223,8 +326,7 @@ export async function gradeWritingOrMath(
         { label: "結構組織", score: paragraphs >= 4 ? "完整" : "建議分 4 段", comment: "破題 → 事件經過 → 轉折細節 → 反思昇華" },
         { label: "遣詞造句與標點", score: "穩健", comment: "善用譬喻／感官動詞取代『很開心、很難過』等空泛詞" },
       ],
-      upgradedSample:
-        "【升分改寫示範（開頭破題）】\n指尖在螢幕上機械式地滑動，一個又一個寫著「震驚」、「必看」的標題像霓虹燈般閃過，卻在關掉手機的那一刻，腦海裡只剩一片空白。這讓我開始思考：當我們的注意力被標題切得支離破碎，我們究竟是在閱讀世界，還是被演算法牽著走？",
+      upgradedSample: sample,
     },
   };
 }

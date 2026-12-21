@@ -13,6 +13,7 @@ import {
 import { getNodeById } from "@/data/curriculum";
 import { SUBJECTS } from "@/data/subjects";
 import { MathText } from "@/components/MathText";
+import { compressImageFile } from "@/lib/imageUpload";
 import { useEdu } from "@/lib/storage";
 import type { SubjectId } from "@/types/edu";
 
@@ -32,6 +33,7 @@ export default function MistakesPage() {
   const [newCorrect, setNewCorrect] = useState("");
   const [newNote, setNewNote] = useState("");
   const [newImage, setNewImage] = useState("");
+  const [imageError, setImageError] = useState("");
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -59,13 +61,18 @@ export default function MistakesPage() {
     return true;
   });
 
-  const handleImagePick = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImagePick = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => setNewImage(String(reader.result ?? ""));
-    reader.readAsDataURL(file);
     e.target.value = "";
+    if (!file) return;
+    setImageError("");
+    try {
+      const compressed = await compressImageFile(file);
+      setNewImage(compressed);
+    } catch (err) {
+      setNewImage("");
+      setImageError(err instanceof Error ? err.message : "圖片處理失敗，請重試。");
+    }
   };
 
   const handleCreateMistake = (e: React.FormEvent) => {
@@ -351,8 +358,18 @@ export default function MistakesPage() {
             <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">
               <ImagePlus className="h-4 w-4 text-blue-600" aria-hidden="true" />
               拍照／上傳紙本題目圖片（選填）
-              <input type="file" accept="image/*" onChange={handleImagePick} className="sr-only" />
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handleImagePick}
+                className="sr-only"
+              />
             </label>
+            {imageError && (
+              <p className="mt-1.5 text-xs font-medium text-rose-700" role="alert">
+                {imageError}
+              </p>
+            )}
             {newImage && (
               <div className="mt-2 space-y-1">
                 <button
