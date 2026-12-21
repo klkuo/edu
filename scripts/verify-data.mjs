@@ -96,7 +96,23 @@ for (const lv of ["1200", "3000", "5000"]) {
 }
 assert(totalVocab === 5000, `Expected 5000 vocab entries, got ${totalVocab}`);
 
-// 5. Security invariants
+// 5. Study Enrichment coverage check (STEM + Humanities)
+const enrichKeys = new Set();
+for (const file of [
+  "src/data/study-enrichment-stem.ts",
+  "src/data/study-enrichment-humanities.ts",
+]) {
+  const txt = fs.readFileSync(path.join(root, file), "utf8");
+  const re = /^\s*"((?:math|sci|chi|eng|soc|wri)-[a-z0-9-]+)":\s*\{/gm;
+  let m;
+  while ((m = re.exec(txt)) !== null) {
+    assert(nodes.has(m[1]), `StudyEnrichment references unknown nodeId: ${m[1]} in ${file}`);
+    enrichKeys.add(m[1]);
+  }
+}
+assert(enrichKeys.size >= 60, `Expected >= 60 StudyEnrichment entries, got ${enrichKeys.size}`);
+
+// 6. Security invariants
 const aiSrc = fs.readFileSync(path.join(root, "src/lib/ai.ts"), "utf8");
 assert(!aiSrc.includes("?key="), "Security: src/lib/ai.ts must not send Gemini API key in URL query string");
 assert(aiSrc.includes("x-goog-api-key"), "Security: src/lib/ai.ts should use x-goog-api-key header");

@@ -24,6 +24,7 @@ import { loadFullSubjectQuestions } from "@/lib/capBank";
 import { speakDialogue } from "@/lib/tts";
 import { MathText } from "@/components/MathText";
 import { StudyDiagram } from "@/components/StudyDiagram";
+import { StudyEnrichmentCards } from "@/components/study/StudyEnrichmentCards";
 import { StudyTutorPanel } from "@/components/study/StudyTutorPanel";
 import { useEdu } from "@/lib/storage";
 import type { KnowledgeNode, PracticeQuestion } from "@/types/edu";
@@ -278,6 +279,9 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
 
             {/* Visual Learning Diagram (全科視覺圖解：歷史時間軸／地理剖面圖／數理模型／英文時態) */}
             <StudyDiagram nodeId={node.id} subjectId={node.subjectId} />
+
+            {/* 趣味開場故事、互動直覺真偽挑戰、多維度深度延伸 */}
+            <StudyEnrichmentCards node={node} />
 
             {/* Key Points (核心觀念 + 112~115 真題反推細項) */}
             <div className="mt-5">
