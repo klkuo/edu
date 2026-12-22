@@ -95,13 +95,17 @@ for (const file of ["src/data/syllabus-lang-math.ts", "src/data/syllabus-soc-sci
 }
 assert(chapterCount === 99, `Expected 99 syllabus chapters, got ${chapterCount}`);
 
-// 3. Verify all 856 CAP questions + images on disk + clean Unicode
+// 3. Verify all 856 CAP questions + images on disk + nid coverage + zero orphans
 const badUnicodeRe = /[\u1000-\u109f\ue000-\uf8ff\ufffd]/;
+const letters = ["A", "B", "C", "D"];
+const allCapNids = new Set();
+const usedCapImgs = new Set();
 let totalCap = 0;
 for (const subj of ["chinese", "english", "math", "social", "science"]) {
   const p = path.join(root, "public", "data", `cap-${subj}.json`);
   const qs = JSON.parse(fs.readFileSync(p, "utf8"));
   totalCap += qs.length;
+  const subjDist = new Map();
   for (const q of qs) {
     assert(Array.isArray(q.opts) && q.opts.length === 4, `${q.id} must have 4 options`);
     assert(q.opts.every((o) => typeof o === "string" && o.trim().length > 0), `${q.id} has empty option`);
@@ -111,12 +115,17 @@ for (const subj of ["chinese", "english", "math", "social", "science"]) {
     }
     assert(Number.isInteger(q.ans) && q.ans >= 0 && q.ans <= 3, `${q.id} invalid ans=${q.ans}`);
     assert(typeof q.exp === "string" && q.exp.trim().length > 0, `${q.id} missing exp`);
+    if (typeof q.exp === "string" && Number.isInteger(q.ans) && q.ans >= 0 && q.ans <= 3) {
+      assert(q.exp.includes(`(${letters[q.ans]})`), `${q.id} exp missing answer letter (${letters[q.ans]})`);
+    }
     assert(nodes.has(q.nid), `${q.id} references unknown nid=${q.nid}`);
     if (typeof q.nid === "string") {
       assert(
         q.nid.startsWith(SUBJECT_PREFIX[subj]),
         `${q.id} nid=${q.nid} does not match subject ${subj}`
       );
+      allCapNids.add(q.nid);
+      subjDist.set(q.nid, (subjDist.get(q.nid) || 0) + 1);
     }
     for (const [field, val] of [
       ["stem", q.stem],
@@ -130,15 +139,28 @@ for (const subj of ["chinese", "english", "math", "social", "science"]) {
     }
     if (q.img) {
       assert(fs.existsSync(path.join(root, "public", q.img)), `${q.id} missing img file: ${q.img}`);
+      usedCapImgs.add(path.basename(q.img));
     }
     if (q.pimg) {
       assert(fs.existsSync(path.join(root, "public", q.pimg)), `${q.id} missing pimg file: ${q.pimg}`);
+      usedCapImgs.add(path.basename(q.pimg));
     }
+  }
+  for (const [nid, count] of subjDist) {
+    assert(
+      count <= qs.length * 0.5,
+      `${subj}: nid ${nid} holds ${count}/${qs.length} (>50%) of questions`
+    );
   }
 }
 assert(totalCap === 856, `Expected 856 CAP questions, got ${totalCap}`);
+assert(allCapNids.size >= 70, `Expected >= 70 unique CAP nids, got ${allCapNids.size}`);
 
-// 4. Verify all 5,000 vocab entries
+const capImgFiles = fs.readdirSync(path.join(root, "public", "cap-imgs"));
+const orphanImgs = capImgFiles.filter((f) => !usedCapImgs.has(f));
+assert(orphanImgs.length === 0, `Orphaned files in public/cap-imgs/: ${orphanImgs.join(", ")}`);
+
+// 4. Verify all 5,000 vocab entries + 1,199/1,199 vocab-1200 col/exEn/exZh
 let totalVocab = 0;
 for (const lv of ["1200", "3000", "5000"]) {
   const p = path.join(root, "public", "data", `vocab-${lv}.json`);
@@ -152,6 +174,11 @@ for (const lv of ["1200", "3000", "5000"]) {
     assert(typeof v.zh === "string" && v.zh.trim().length > 0, `vocab-${lv} ${v.w} empty zh`);
     assert(v.zh.length <= 60, `vocab-${lv} ${v.w} zh too long (${v.zh.length})`);
     assert(typeof v.p === "string" && v.p.trim().length > 0, `vocab-${lv} ${v.w} empty phonetic`);
+    if (lv === "1200") {
+      assert(typeof v.col === "string" && v.col.trim().length > 0, `vocab-1200 ${v.w} missing col`);
+      assert(typeof v.exEn === "string" && v.exEn.trim().length > 0, `vocab-1200 ${v.w} missing exEn`);
+      assert(typeof v.exZh === "string" && v.exZh.trim().length > 0, `vocab-1200 ${v.w} missing exZh`);
+    }
   }
 }
 assert(totalVocab === 5000, `Expected 5000 vocab entries, got ${totalVocab}`);
@@ -201,7 +228,23 @@ for (const subj of subjectModules) {
 }
 assert(diagramKeys.size >= 50, `Expected >= 50 Diagram entries, got ${diagramKeys.size}`);
 
-// 6. Security invariants & P0 math-nc-3 sanity check
+// 6. PWA assets
+const manifestPath = path.join(root, "public", "manifest.webmanifest");
+assert(fs.existsSync(manifestPath), "Missing public/manifest.webmanifest");
+if (fs.existsSync(manifestPath)) {
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  assert(Array.isArray(manifest.icons) && manifest.icons.length >= 2, "manifest.webmanifest must list icons");
+}
+for (const iconFile of ["icon-192.png", "icon-512.png", "apple-touch-icon.png"]) {
+  const p = path.join(root, "public", iconFile);
+  assert(fs.existsSync(p), `Missing public/${iconFile}`);
+  if (fs.existsSync(p)) {
+    const sig = fs.readFileSync(p).subarray(0, 8).toString("hex");
+    assert(sig === "89504e470d0a1a0a", `Invalid PNG signature in public/${iconFile}`);
+  }
+}
+
+// 7. Security invariants & P0 math-nc-3 sanity check
 const aiSrc = fs.readFileSync(path.join(root, "src/lib/ai.ts"), "utf8");
 assert(!aiSrc.includes("?key="), "Security: src/lib/ai.ts must not send Gemini API key in URL query string");
 assert(aiSrc.includes("x-goog-api-key"), "Security: src/lib/ai.ts should use x-goog-api-key header");
@@ -226,5 +269,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `PASS: ${nodes.size} nodes, ${chapterCount} 1-to-1 syllabus links, ${enrichKeys.size} enrichment, ${deepDiveKeys.size} deep-dive, ${diagramKeys.size} diagrams, ${totalCap} CAP Qs, ${totalVocab} vocab words, P0 & security invariants OK.`
+  `PASS: ${nodes.size} nodes, ${chapterCount} 1-to-1 syllabus links, ${enrichKeys.size} enrichment, ${deepDiveKeys.size} deep-dive, ${diagramKeys.size} diagrams, ${totalCap} CAP Qs (${allCapNids.size} unique nids, ${capImgFiles.length} imgs / 0 orphans), ${totalVocab} vocab words (1199/1199 v1200 examples), PWA & security invariants OK.`
 );

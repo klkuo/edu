@@ -1,0 +1,25 @@
+{
+  "name": "會考通 CAP Mastery",
+  "short_name": "會考通",
+  "description": "專為台灣國中教育會考設計的全科分冊知識圖譜、AI 蘇格拉底家教、歷屆真題實戰與錯題複習平台。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
