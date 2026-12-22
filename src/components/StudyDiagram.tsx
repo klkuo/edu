@@ -1,11 +1,43 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Eye } from "lucide-react";
-import { renderSocialDiagram } from "./StudyDiagramGeoHist";
-import { renderStemOrLangDiagram } from "./StudyDiagramStemLang";
-import { renderExtraDiagram } from "./StudyDiagramExtra";
 import type { SubjectId } from "@/types/edu";
+import type { DiagramSpec } from "./diagrams/types";
+
+type DiagramRenderer = (nodeId: string) => DiagramSpec | null;
+
+const diagramCache: Partial<Record<SubjectId, DiagramRenderer>> = {};
+
+async function loadDiagramRenderer(subjectId: SubjectId): Promise<DiagramRenderer> {
+  const cached = diagramCache[subjectId];
+  if (cached) return cached;
+
+  let mod: { renderDiagram: DiagramRenderer };
+  switch (subjectId) {
+    case "social":
+      mod = await import("./diagrams/social");
+      break;
+    case "math":
+      mod = await import("./diagrams/math");
+      break;
+    case "science":
+      mod = await import("./diagrams/science");
+      break;
+    case "chinese":
+      mod = await import("./diagrams/chinese");
+      break;
+    case "english":
+      mod = await import("./diagrams/english");
+      break;
+    case "writing":
+      mod = await import("./diagrams/writing");
+      break;
+  }
+
+  diagramCache[subjectId] = mod.renderDiagram;
+  return mod.renderDiagram;
+}
 
 interface StudyDiagramProps {
   nodeId: string;
@@ -13,9 +45,25 @@ interface StudyDiagramProps {
 }
 
 export function StudyDiagram({ nodeId, subjectId }: StudyDiagramProps) {
-  const socialDiagram = subjectId === "social" ? renderSocialDiagram(nodeId) : null;
-  const diagram = socialDiagram ?? renderStemOrLangDiagram(nodeId) ?? renderExtraDiagram(nodeId);
+  const [, setLoadedTick] = useState(0);
+  const renderer = diagramCache[subjectId];
 
+  useEffect(() => {
+    if (diagramCache[subjectId]) return;
+    let cancelled = false;
+    loadDiagramRenderer(subjectId)
+      .then(() => {
+        if (!cancelled) setLoadedTick((tick) => tick + 1);
+      })
+      .catch(() => {
+        // Ignore chunk load errors so the study page remains usable
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [subjectId]);
+
+  const diagram = renderer ? renderer(nodeId) : null;
   if (!diagram) return null;
 
   return (

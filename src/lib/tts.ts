@@ -1,6 +1,6 @@
 /**
  * 多角色男女分聲英文聽力語音引擎（Web Speech API）
- * 自動解析 Man / Woman / Boy / Girl / Question / Announcement 角色並切換不同聲線與音高
+ * 支援 voiceschanged 快取、停止播放、與單句/對話回呼通知
  */
 
 type SpeakerRole = "male" | "female" | "narrator";
@@ -11,6 +11,28 @@ interface DialogueTurn {
 }
 
 const ROLE_PATTERN = /\b(Man|Woman|Boy|Girl|Question|Announcement)\s*:\s*/gi;
+
+let cachedVoices: SpeechSynthesisVoice[] = [];
+let listenerAttached = false;
+
+function getAvailableVoices(): SpeechSynthesisVoice[] {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return [];
+  const synth = window.speechSynthesis;
+  if (!listenerAttached) {
+    listenerAttached = true;
+    const refresh = () => {
+      cachedVoices = synth.getVoices();
+    };
+    if (typeof synth.addEventListener === "function") {
+      synth.addEventListener("voiceschanged", refresh);
+    } else {
+      synth.onvoiceschanged = refresh;
+    }
+  }
+  const latest = synth.getVoices();
+  if (latest.length > 0) cachedVoices = latest;
+  return cachedVoices;
+}
 
 function parseDialogueTurns(transcript: string): DialogueTurn[] {
   const matches = Array.from(transcript.matchAll(ROLE_PATTERN));
@@ -52,21 +74,53 @@ function pickVoice(voices: SpeechSynthesisVoice[], role: SpeakerRole): SpeechSyn
   return enVoices[0];
 }
 
-export function speakDialogue(transcript: string, rate = 0.92): void {
+export function stopSpeaking(): void {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+}
+
+export function speakText(text: string, rate = 0.9, onEnd?: () => void): void {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  const voices = getAvailableVoices();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = rate;
+  const voice = pickVoice(voices, "female");
+  if (voice) u.voice = voice;
+  if (onEnd) {
+    u.onend = onEnd;
+    u.onerror = onEnd;
+  }
+  synth.speak(u);
+}
+
+export function speakDialogue(
+  transcript: string,
+  rate = 0.92,
+  callbacks?: { onStart?: () => void; onEnd?: () => void }
+): void {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   const synth = window.speechSynthesis;
   synth.cancel();
 
-  const voices = synth.getVoices();
+  const voices = getAvailableVoices();
   const turns = parseDialogueTurns(transcript);
+  if (turns.length === 0) return;
 
-  turns.forEach((turn) => {
+  callbacks?.onStart?.();
+  turns.forEach((turn, idx) => {
     const u = new SpeechSynthesisUtterance(turn.text);
     u.lang = "en-US";
     u.rate = rate;
     const voice = pickVoice(voices, turn.role);
     if (voice) u.voice = voice;
     u.pitch = turn.role === "female" ? 1.12 : turn.role === "male" ? 0.86 : 1.0;
+    if (idx === turns.length - 1 && callbacks?.onEnd) {
+      u.onend = callbacks.onEnd;
+      u.onerror = callbacks.onEnd;
+    }
     synth.speak(u);
   });
 }

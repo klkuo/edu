@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Download, KeyRound, Settings, Upload, X } from "lucide-react";
 import { EXAM_DISTRICTS } from "@/data/subjects";
+import { getLocalDateKey } from "@/lib/date";
 import { useEdu } from "@/lib/storage";
 import type { ExamDistrictId } from "@/types/edu";
 
@@ -56,9 +57,9 @@ export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
       <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
         <div className="flex items-center gap-2">
           <Settings className="h-5 w-5 text-blue-600" aria-hidden="true" />
-          <h1 id="settings-dialog-title" className="text-lg font-bold">
+          <h2 id="settings-dialog-title" className="text-lg font-bold">
             個人學習設定與封閉測試備份
-          </h1>
+          </h2>
         </div>
         <button
           type="button"
@@ -76,7 +77,14 @@ export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
 }
 
 function SettingsForm({ onClose }: { onClose: () => void }) {
-  const { profile, updateProfile, exportBackupJson, importBackupJson } = useEdu();
+  const {
+    profile,
+    updateProfile,
+    exportBackupJson,
+    importBackupJson,
+    storageBytes,
+    storageWarning,
+  } = useEdu();
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [displayName, setDisplayName] = useState(profile.displayName);
@@ -116,7 +124,7 @@ function SettingsForm({ onClose }: { onClose: () => void }) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `cap-mastery-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `cap-mastery-backup-${getLocalDateKey()}.json`;
     a.click();
     URL.revokeObjectURL(url);
     setStatusMsg({ text: "已下載學習紀錄備份檔（不含 API Key）", ok: true });
@@ -133,6 +141,10 @@ function SettingsForm({ onClose }: { onClose: () => void }) {
     reader.readAsText(file);
     e.target.value = "";
   };
+
+  const storageKb = Math.round(storageBytes / 1024);
+  const maxKb = 5120;
+  const usagePct = Math.min(100, Math.round((storageKb / maxKb) * 100));
 
   return (
     <form onSubmit={handleSave} className="space-y-4 px-6 py-5">
@@ -215,8 +227,30 @@ function SettingsForm({ onClose }: { onClose: () => void }) {
           />
         </label>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-          <div className="mb-2 text-xs font-semibold text-slate-700">跨裝置學習紀錄備份（JSON）</div>
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
+          <div>
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-slate-700">本機儲存空間用量</span>
+              <span className={`font-bold ${usagePct >= 80 ? "text-rose-700" : "text-slate-600"}`}>
+                {storageKb.toLocaleString()} / {maxKb.toLocaleString()} KB（{usagePct}%）
+              </span>
+            </div>
+            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+              <div
+                className={`h-full rounded-full transition-all ${
+                  usagePct >= 80 ? "bg-rose-600" : usagePct >= 55 ? "bg-amber-500" : "bg-blue-600"
+                }`}
+                style={{ width: `${Math.max(2, usagePct)}%` }}
+              />
+            </div>
+            {storageWarning && (
+              <p className="mt-1.5 text-[11px] font-semibold text-rose-700" role="alert">
+                {storageWarning}
+              </p>
+            )}
+          </div>
+
+          <div className="text-xs font-semibold text-slate-700">跨裝置學習紀錄備份（JSON）</div>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"

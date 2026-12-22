@@ -13,15 +13,17 @@ import {
   GitBranch,
   HelpCircle,
   Lightbulb,
+  Square,
   Volume2,
 } from "lucide-react";
 import { ALL_KNOWLEDGE_NODES, getNodeById } from "@/data/curriculum";
 import { getMnemonicsByNodeId } from "@/data/mnemonics";
 import { PRACTICE_QUESTIONS } from "@/data/questions";
 import { SUBJECTS } from "@/data/subjects";
-import { UNIT_DEEP_DIVE } from "@/data/unit-deep-dive";
+import { loadUnitDeepDive, type UnitDeepDive } from "@/data/unit-deep-dive";
 import { loadFullSubjectQuestions } from "@/lib/capBank";
-import { speakDialogue } from "@/lib/tts";
+import { speakDialogue, stopSpeaking } from "@/lib/tts";
+import { ZoomableImage } from "@/components/ImageLightbox";
 import { MathText } from "@/components/MathText";
 import { StudyDiagram } from "@/components/StudyDiagram";
 import { StudyEnrichmentCards } from "@/components/study/StudyEnrichmentCards";
@@ -57,7 +59,8 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
     }
     router.push(`/map?subject=${node.subjectId}`);
   };
-  const deepDive = UNIT_DEEP_DIVE[node.id];
+  const [deepDive, setDeepDive] = useState<UnitDeepDive | null>(null);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
   const nodeMnemonics = useMemo(() => getMnemonicsByNodeId(node.id), [node.id]);
   const combinedKeyPoints = useMemo(
     () => [...node.keyPoints, ...(deepDive?.extraKeyPoints ?? [])],
@@ -76,14 +79,22 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
 
   useEffect(() => {
     let cancelled = false;
+    loadUnitDeepDive(node.subjectId, node.id).then((data) => {
+      if (!cancelled) setDeepDive(data);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [node.subjectId, node.id]);
+
+  useEffect(() => {
+    let cancelled = false;
     loadFullSubjectQuestions(node.subjectId).then((list) => {
       if (!cancelled) setSubjectBank(list);
     });
     return () => {
       cancelled = true;
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      stopSpeaking();
     };
   }, [node.subjectId]);
 
@@ -145,16 +156,24 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
         questionId: q.id,
         stem: q.stem,
         options: q.options,
+        correctIndex: q.correctIndex,
         userWrongAnswer: q.options[chosen],
         correctAnswer: q.options[q.correctIndex],
         explanation: q.explanation,
+        imageUrl: q.imageUrl,
+        passage: q.passage,
+        passageImageUrl: q.passageImageUrl,
         reflectionNote: `在「${node.semester} ${node.title}」隨堂檢核答錯，需複習核心觀念。`,
       });
     }
   };
 
-  const speakEnglish = (text: string) => {
-    speakDialogue(text, 0.92);
+  const speakEnglish = (text: string, id?: string) => {
+    const key = id ?? text;
+    setSpeakingId(key);
+    speakDialogue(text, 0.92, {
+      onEnd: () => setSpeakingId((cur) => (cur === key ? null : cur)),
+    });
   };
 
   return (
@@ -627,14 +646,29 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
                         )}
 
                         {q.audioTranscript && (
-                          <button
-                            type="button"
-                            onClick={() => speakEnglish(q.audioTranscript!)}
-                            className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100"
-                          >
-                            <Volume2 className="h-4 w-4" aria-hidden="true" />
-                            播放英聽模擬音檔
-                          </button>
+                          <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => speakEnglish(q.audioTranscript!, q.id)}
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+                            >
+                              <Volume2 className="h-4 w-4" aria-hidden="true" />
+                              {speakingId === q.id ? "重播英聽音檔" : "播放英聽模擬音檔"}
+                            </button>
+                            {speakingId === q.id && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  stopSpeaking();
+                                  setSpeakingId(null);
+                                }}
+                                className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                              >
+                                <Square className="h-3 w-3 fill-current" aria-hidden="true" />
+                                停止
+                              </button>
+                            )}
+                          </div>
                         )}
 
                         {(q.passageImageUrl || q.passage) && (
@@ -644,11 +678,9 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
                             </div>
                             {q.passageImageUrl && (
                               <div className="overflow-hidden rounded-lg border border-amber-200/80 bg-white p-1.5">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <ZoomableImage
                                   src={q.passageImageUrl}
                                   alt={`${q.capYear ?? ""} 年會考題組原卷閱讀資料`}
-                                  loading="lazy"
                                   className="max-h-80 w-auto rounded object-contain"
                                 />
                               </div>
@@ -677,11 +709,9 @@ function StudyRoomInner({ node }: { node: KnowledgeNode }) {
 
                         {q.imageUrl && (
                           <div className="mt-2.5 overflow-hidden rounded-lg border border-slate-200 bg-white p-1.5">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
+                            <ZoomableImage
                               src={q.imageUrl}
                               alt={`${q.capYear ?? ""} 年會考原卷題圖`}
-                              loading="lazy"
                               className="max-h-72 w-auto rounded object-contain"
                             />
                           </div>

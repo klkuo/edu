@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CheckCircle2, Flame, Rocket, Sparkles, Volume2, XCircle } from "lucide-react";
 import { MathText } from "@/components/MathText";
-import { getStudyEnrichment } from "@/data/study-enrichment";
+import { loadStudyEnrichment, type StudyEnrichment } from "@/data/study-enrichment";
 import { speakDialogue } from "@/lib/tts";
 import type { KnowledgeNode } from "@/types/edu";
 
@@ -18,8 +18,18 @@ interface StudyEnrichmentCardsProps {
  * 3) Diverse multi-angle deep-dive extensions (進階深度延伸 & 母語小劇場朗讀)
  */
 export function StudyEnrichmentCards({ node }: StudyEnrichmentCardsProps) {
-  const enrichment = getStudyEnrichment(node);
+  const [enrichment, setEnrichment] = useState<StudyEnrichment | null>(null);
   const [guess, setGuess] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadStudyEnrichment(node.subjectId, node.id).then((data) => {
+      if (!cancelled) setEnrichment(data);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [node.subjectId, node.id]);
 
   if (!enrichment) return null;
 

@@ -1,19 +1,52 @@
 import type { KnowledgeNode, WritingSubmission } from "@/types/edu";
 
-async function callGemini(apiKey: string, prompt: string, imageDataUrl?: string): Promise<string> {
-  const parts: Array<{ text?: string; inline_data?: { mime_type: string; data: string } }> = [
-    { text: prompt },
-  ];
+interface GeminiContent {
+  role: "user" | "model";
+  parts: Array<{ text?: string; inline_data?: { mime_type: string; data: string } }>;
+}
 
-  if (imageDataUrl && imageDataUrl.includes(",")) {
-    const [meta, base64] = imageDataUrl.split(",");
-    const mimeMatch = meta.match(/data:(.*?);base64/);
-    parts.push({
-      inline_data: {
-        mime_type: mimeMatch?.[1] || "image/jpeg",
-        data: base64,
-      },
-    });
+function describeGeminiError(err: unknown): string {
+  if (err instanceof Error) {
+    if (err.message.includes("400") || err.message.includes("401") || err.message.includes("403")) {
+      return "Gemini API Key 無效或權限不足，已自動切換為內建引導模式。請至右上角「設定」檢查金鑰。";
+    }
+    if (err.message.includes("429")) {
+      return "Gemini API 呼叫頻率或免費額度已達上限，已暫時切換為內建引導模式，請稍後再試。";
+    }
+    return `Gemini 連線異常（${err.message}），已暫時切換為內建引導模式。`;
+  }
+  return "Gemini API 暫時無法連線，已自動切換為內建引導模式。";
+}
+
+async function callGemini(
+  apiKey: string,
+  contentsOrPrompt: string | GeminiContent[],
+  options?: { imageDataUrl?: string; systemInstruction?: string; temperature?: number }
+): Promise<string> {
+  let contents: GeminiContent[];
+  if (typeof contentsOrPrompt === "string") {
+    const parts: GeminiContent["parts"] = [{ text: contentsOrPrompt }];
+    if (options?.imageDataUrl && options.imageDataUrl.includes(",")) {
+      const [meta, base64] = options.imageDataUrl.split(",");
+      const mimeMatch = meta.match(/data:(.*?);base64/);
+      parts.push({
+        inline_data: {
+          mime_type: mimeMatch?.[1] || "image/jpeg",
+          data: base64,
+        },
+      });
+    }
+    contents = [{ role: "user", parts }];
+  } else {
+    contents = contentsOrPrompt;
+  }
+
+  const payload: Record<string, unknown> = {
+    contents,
+    generationConfig: { temperature: options?.temperature ?? 0.5 },
+  };
+  if (options?.systemInstruction) {
+    payload.systemInstruction = { parts: [{ text: options.systemInstruction }] };
   }
 
   const res = await fetch(
@@ -24,15 +57,12 @@ async function callGemini(apiKey: string, prompt: string, imageDataUrl?: string)
         "Content-Type": "application/json",
         "x-goog-api-key": apiKey,
       },
-      body: JSON.stringify({
-        contents: [{ parts }],
-        generationConfig: { temperature: 0.5 },
-      }),
+      body: JSON.stringify(payload),
     }
   );
 
   if (!res.ok) {
-    throw new Error(`Gemini API 錯誤 (${res.status})`);
+    throw new Error(`HTTP ${res.status}`);
   }
   const data = await res.json();
   return data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "（AI 未回傳內容，請再試一次）";
@@ -41,24 +71,41 @@ async function callGemini(apiKey: string, prompt: string, imageDataUrl?: string)
 export async function askSocraticTutor(
   node: KnowledgeNode,
   userQuestion: string,
-  apiKey?: string
-): Promise<string> {
+  apiKey?: string,
+  history: Array<{ role: "user" | "ai"; text: string }> = []
+): Promise<{ text: string; fallbackWarning?: string }> {
+  let fallbackWarning: string | undefined;
+
   if (apiKey?.trim()) {
     try {
-      const prompt = `你是台灣國中教育會考（108課綱）的蘇格拉底式AI家教。
+      const systemInstruction = `你是台灣國中教育會考（108課綱）的蘇格拉底式 AI 家教。
 目前學生正在學習【${node.semester}｜${node.unitTitle}｜${node.title}】。
 核心重點：${node.keyPoints.join("；")}
 常見迷思：${node.misconceptions.join("；")}
 
-學生的問題：「${userQuestion}」
-
 請遵守：
-1. 用繁體中文（台灣國中教材用語）回答。
-2. 不要直接長篇灌輸答案，先肯定學生的提問，點出關鍵觀念，再用 1 個引導式反問讓學生自己想出下一步。
+1. 用繁體中文（台灣國中教材用語）回答，可適度使用 $...$ inline LaTeX 寫數學公式。
+2. 延續先前對話脈絡回應，不要直接長篇灌輸答案；先肯定學生的想法，點出關鍵觀念或盲點，再用 1 個引導式反問讓學生自己想出下一步。
 3. 字數控制在 180 字以內，清晰易讀。`;
-      return await callGemini(apiKey.trim(), prompt);
-    } catch {
-      // fallback below
+
+      const recentTurns: GeminiContent[] = history
+        .slice(-10)
+        .filter((m) => m.text.trim().length > 0)
+        .map((m) => ({
+          role: m.role === "user" ? "user" : "model",
+          parts: [{ text: m.text }],
+        }));
+      recentTurns.push({ role: "user", parts: [{ text: userQuestion }] });
+
+      // Ensure conversation starts with a user turn (Gemini API requirement)
+      while (recentTurns.length > 1 && recentTurns[0].role !== "user") {
+        recentTurns.shift();
+      }
+
+      const text = await callGemini(apiKey.trim(), recentTurns, { systemInstruction });
+      return { text };
+    } catch (err) {
+      fallbackWarning = describeGeminiError(err);
     }
   }
 
@@ -69,18 +116,22 @@ export async function askSocraticTutor(
     node.keyPoints[0];
   const tip = node.misconceptions[0] ?? "先確認題目給的已知條件與單位是否一致。";
 
-  return `很好的提問！關於「${node.title}」，我們先抓住最核心的關鍵：\n\n💡 核心提示：${matchedPoint}\n⚠️ 常見陷阱提醒：${tip}\n\n🤔 換你想想看：如果把這個觀念套回你剛才問的情境，你覺得第一步應該先確定哪一個條件？把你的想法寫下來，我再陪你往下推！\n\n（目前為內建引導模式；若在右上角「設定」填入 Gemini API Key，即可啟用即時對話 AI 家教）`;
+  return {
+    text: `很好的提問！關於「${node.title}」，我們先抓住最核心的關鍵：\n\n💡 核心提示：${matchedPoint}\n⚠️ 常見陷阱提醒：${tip}\n\n🤔 換你想想看：如果把這個觀念套回你剛才問的情境，你覺得第一步應該先確定哪一個條件？把你的想法寫下來，我再陪你往下推！\n\n（目前為內建引導模式；若在右上角「設定」填入 Gemini API Key，即可啟用即時多輪對話 AI 家教）`,
+    fallbackWarning,
+  };
 }
 
 export async function evaluateFeynmanExplanation(
   node: KnowledgeNode,
   studentText: string,
   apiKey?: string
-): Promise<{ passed: boolean; feedback: string; matchedKeywords: string[] }> {
+): Promise<{ passed: boolean; feedback: string; matchedKeywords: string[]; fallbackWarning?: string }> {
   const matched = node.feynmanKeywords.filter((kw) =>
     studentText.toLowerCase().includes(kw.toLowerCase())
   );
   const ratio = node.feynmanKeywords.length ? matched.length / node.feynmanKeywords.length : 1;
+  let fallbackWarning: string | undefined;
 
   if (apiKey?.trim()) {
     try {
@@ -96,8 +147,8 @@ export async function evaluateFeynmanExplanation(
       const cleaned = raw.replace(/```json|```/g, "").trim();
       const parsed = JSON.parse(cleaned) as { passed: boolean; feedback: string };
       return { passed: Boolean(parsed.passed), feedback: parsed.feedback, matchedKeywords: matched };
-    } catch {
-      // fallback below
+    } catch (err) {
+      fallbackWarning = describeGeminiError(err);
     }
   }
 
@@ -107,6 +158,7 @@ export async function evaluateFeynmanExplanation(
       passed: true,
       matchedKeywords: matched,
       feedback: `太棒了！你成功用自己的話抓到了關鍵概念（命中關鍵點：${matched.join("、") || "核心邏輯"}），邏輯清楚，已經通過本單元的費曼檢核！熟練度 +20。`,
+      fallbackWarning,
     };
   }
   const missing = node.feynmanKeywords.filter((k) => !matched.includes(k)).slice(0, 3);
@@ -114,6 +166,7 @@ export async function evaluateFeynmanExplanation(
     passed: false,
     matchedKeywords: matched,
     feedback: `方向不錯，但還可以說得更完整！試著把「${missing.join("、")}」這幾個關鍵想法放進你的解釋裡，想像你在教一個完全沒學過的國七同學，再試一次看看！`,
+    fallbackWarning,
   };
 }
 
@@ -149,15 +202,15 @@ const MATH_NC_RUBRICS: Record<string, MathNcRubric> = {
       "【3 分滿分示範寫法】\n(1) 買 6 瓶：甲超商只需付 4 瓶錢 = 35×4 = 140 元；乙超商打 7 折 = 35×6×0.7 = 147 元。甲較便宜，便宜 7 元。\n(2) 買 5 瓶：甲超商買 2 送 1（3 瓶）再單買 2 瓶，共付 4 瓶錢 = 140 元；乙超商 = 35×5×0.7 = 122.5 元。乙較便宜，便宜 17.5 元。",
   },
   "math-nc-3": {
-    checks: [/摺疊|AF|AB|10|畢氏/, /DF|8|CF|2/, /10\/3|3\.33|3\s*又\s*1\/3|CE/],
+    checks: [/摺疊|AF|AB|10|畢氏/, /DF|8|CF|2/, /8\/3|2\.67|2\s*又\s*2\/3/],
     labels: ["摺疊等長與畢氏定理", "DF 與 CF 長度推導", "CE 長度方程式求解"],
-    comments: ["由摺疊得 AF = AB = 10、EF = BE", "Rt△ADF 中 DF = √(10²−6²) = 8，故 CF = 2", "設 CE = x，則 (6−x)² = x² + 2² ⇒ x = 10/3"],
+    comments: ["由摺疊得 AF = AB = 10、EF = BE", "Rt△ADF 中 DF = √(10²−6²) = 8，故 CF = 10−8 = 2", "設 CE = x，則 (6−x)² = x² + 2² ⇒ 12x = 32 ⇒ x = 8/3"],
     improvements: [
       "第一行應寫出摺疊關鍵條件「AF = AB = 10、BE = FE」，不可直接跳到數字。",
-      "求解 CE 時建議設 CE = x、FE = BE = 6 − x，代入 Rt△ECF 畢氏定理列出完整一元一次方程式。",
+      "求解 CE 時設 CE = x、FE = BE = 6 − x，代入 Rt△ECF 畢氏定理：(6 − x)² = x² + 2² ⇒ 36 − 12x + x² = x² + 4 ⇒ x = 8/3。",
     ],
     sample:
-      "【3 分滿分示範寫法】\n(1) 依題意 BC = 10、CD = AB = 6，由摺疊知 AF = AB = 10。在 Rt△ADF 中，AD = 10、DF = 8（題目設定長邊 BC = 10、AB = 6 時請依對應邊確認直角三角形兩股），進而求得 CF。\n(2) 設 CE = x，利用摺疊等長 EF = BE 建立 Rt△ECF 的畢氏方程式解出 x。\n註：請務必畫出摺痕並標記所有直角與等長線段。",
+      "【3 分滿分示範寫法】\n(1) 依題意 AB = CD = 10、BC = AD = 6，由摺疊性質知 AF = AB = 10。在 Rt△ADF 中，由畢氏定理得 DF = √(10² − 6²) = 8，故 CF = CD − DF = 10 − 8 = 2。\n(2) 設 CE = x，則 BE = 6 − x；由摺疊知 EF = BE = 6 − x。在 Rt△ECF 中，(6 − x)² = x² + 2² ⇒ 36 − 12x = 4 ⇒ 12x = 32 ⇒ x = 8/3。\n答：(1) DF = 8、CF = 2；(2) CE = 8/3。",
   },
   "math-nc-4": {
     checks: [/40\s*-\s*2x|40−2x|寬.*x/, /配方法|\(\s*x\s*-\s*10\s*\)|\(\s*x−10\s*\)|頂點/, /200/],
@@ -217,7 +270,9 @@ export async function gradeWritingOrMath(
   imageDataUrl?: string,
   apiKey?: string,
   promptId?: string
-): Promise<Omit<WritingSubmission, "id" | "createdAt">> {
+): Promise<Omit<WritingSubmission, "id" | "createdAt"> & { fallbackWarning?: string }> {
+  let fallbackWarning: string | undefined;
+
   if (apiKey?.trim()) {
     try {
       const rubric =
@@ -242,7 +297,7 @@ export async function gradeWritingOrMath(
   ],
   "upgradedSample": "一段示範如何升級到滿分的改寫或完整標準解題步驟（120~200字）"
 }`;
-      const raw = await callGemini(apiKey.trim(), prompt, imageDataUrl);
+      const raw = await callGemini(apiKey.trim(), prompt, { imageDataUrl });
       const cleaned = raw.replace(/```json|```/g, "").trim();
       const parsed = JSON.parse(cleaned);
       return {
@@ -257,9 +312,38 @@ export async function gradeWritingOrMath(
           upgradedSample: parsed.upgradedSample || "",
         },
       };
-    } catch {
-      // fallback below
+    } catch (err) {
+      fallbackWarning = describeGeminiError(err);
     }
+  }
+
+  // 手寫照片辨識需要即時多模態 AI，未啟用或連線失敗時避免誤判為 0 字低分
+  if (!content.trim() && imageDataUrl) {
+    const sample =
+      mode === "math_non_choice"
+        ? ((promptId && MATH_NC_RUBRICS[promptId]) || MATH_NC_RUBRICS["math-nc-1"]).sample
+        : (promptId && WRITING_SAMPLES[promptId]) || WRITING_SAMPLES["wp-113"];
+    return {
+      promptTitle,
+      mode,
+      content: "（手寫照片上傳作答）",
+      estimatedLevel: "需啟用 AI 辨識",
+      fallbackWarning:
+        fallbackWarning ?? "手寫照片 OCR 閱卷批改需先在右上角「設定」填入 Gemini API Key。",
+      feedback: {
+        strengths: ["已成功接收手寫照片附件，並完成壓縮預覽。"],
+        improvements: [
+          "內建離線規準檢核僅能分析文字內容，無法直接判讀手寫照片。",
+          "請至右上角「設定」填入有效的 Gemini API Key 以啟用照片 OCR 批改，或改將作答內容輸入文字欄。",
+        ],
+        rubricScores: [
+          { label: "照片辨識狀態", score: "待連線", comment: "需使用 Gemini 多模態模型判讀手寫稿紙" },
+          { label: "文字備援模式", score: "可使用", comment: "直接輸入文字即可先進行結構／關鍵步驟檢核" },
+          { label: "滿分參考示範", score: "已提供", comment: "可先對照下方示範寫法自我檢視" },
+        ],
+        upgradedSample: sample,
+      },
+    };
   }
 
   // 內建規準檢核模式（依 promptId 對應專屬評分規準與滿分範例）
@@ -280,6 +364,7 @@ export async function gradeWritingOrMath(
       mode,
       content: content || "（手寫照片上傳作答）",
       estimatedLevel: `${pts} 分（滿分 3 分）`,
+      fallbackWarning,
       feedback: {
         strengths: [
           hit0 ? `已掌握關鍵策略：${rubric.labels[0]}。` : "已嘗試列出算式推導。",
@@ -310,6 +395,7 @@ export async function gradeWritingOrMath(
     mode,
     content: content || "（手寫照片上傳作答）",
     estimatedLevel: level,
+    fallbackWarning,
     feedback: {
       strengths: [
         `目前總字數約 ${len} 字、共 ${paragraphs} 段，已具備基本敘述脈絡。`,

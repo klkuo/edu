@@ -62,7 +62,7 @@ export function Navbar() {
             </div>
           </Link>
 
-          <nav aria-label="主要導覽" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="主要導覽" className="hidden items-center gap-1 lg:flex">
             {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
               const active = isActive(href);
               return (
@@ -70,7 +70,7 @@ export function Navbar() {
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
                     active
                       ? "bg-blue-50/70 text-blue-700"
                       : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -105,7 +105,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-menu"
               aria-label="切換導覽選單"
-              className="rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 md:hidden"
+              className="rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
@@ -116,7 +116,7 @@ export function Navbar() {
           <nav
             id="mobile-nav-menu"
             aria-label="行動版導覽"
-            className="border-t border-slate-100 bg-white px-4 py-3 md:hidden"
+            className="border-t border-slate-100 bg-white px-4 py-3 lg:hidden"
           >
             <ul className="space-y-1">
               {NAV_ITEMS.map(({ href, label, icon: Icon }) => {

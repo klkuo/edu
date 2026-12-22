@@ -1,26 +1,44 @@
-import type { KnowledgeNode } from "@/types/edu";
-import { STUDY_ENRICHMENT_STEM, type StudyEnrichment } from "./study-enrichment-stem";
-import { STUDY_ENRICHMENT_HUMANITIES } from "./study-enrichment-humanities";
+import type { SubjectId } from "@/types/edu";
+import type { StudyEnrichment } from "./enrichment/types";
 
 export type { StudyEnrichment };
 
-export const STUDY_ENRICHMENT: Record<string, StudyEnrichment> = {
-  ...STUDY_ENRICHMENT_STEM,
-  ...STUDY_ENRICHMENT_HUMANITIES,
-};
+const subjectCache: Partial<Record<SubjectId, Record<string, StudyEnrichment>>> = {};
 
 /**
- * Returns the tailored StudyEnrichment for a node, falling back to its linked sibling
- * core node (via `edges`) so all 99/99 study rooms stay rich, accurate, and engaging.
+ * Code-splits StudyEnrichment by subject so each Study Room visit only loads
+ * the single subject module it needs (99/99 nodes covered directly, no cross-node mismatch fallback).
  */
-export function getStudyEnrichment(node: KnowledgeNode): StudyEnrichment | null {
-  if (STUDY_ENRICHMENT[node.id]) {
-    return STUDY_ENRICHMENT[node.id];
+export async function loadStudyEnrichment(
+  subjectId: SubjectId,
+  nodeId: string
+): Promise<StudyEnrichment | null> {
+  if (subjectCache[subjectId]) {
+    return subjectCache[subjectId]![nodeId] ?? null;
   }
-  for (const edge of node.edges) {
-    if (STUDY_ENRICHMENT[edge.targetId]) {
-      return STUDY_ENRICHMENT[edge.targetId];
-    }
+
+  let mod: { ENRICHMENT: Record<string, StudyEnrichment> };
+  switch (subjectId) {
+    case "math":
+      mod = await import("./enrichment/math");
+      break;
+    case "science":
+      mod = await import("./enrichment/science");
+      break;
+    case "social":
+      mod = await import("./enrichment/social");
+      break;
+    case "chinese":
+      mod = await import("./enrichment/chinese");
+      break;
+    case "english":
+      mod = await import("./enrichment/english");
+      break;
+    case "writing":
+      mod = await import("./enrichment/writing");
+      break;
   }
-  return null;
+
+  subjectCache[subjectId] = mod.ENRICHMENT;
+  return mod.ENRICHMENT[nodeId] ?? null;
 }

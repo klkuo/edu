@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, ImagePlus, Sparkles } from "lucide-react";
+import { AlertCircle, CheckCircle2, ImagePlus, Sparkles, X } from "lucide-react";
 import { WRITING_PROMPTS } from "@/data/questions";
 import { gradeWritingOrMath } from "@/lib/ai";
 import { compressImageFile } from "@/lib/imageUpload";
@@ -22,6 +22,7 @@ export function WritingTab({
   const [essayText, setEssayText] = useState("");
   const [photoDataUrl, setPhotoDataUrl] = useState<string>("");
   const [photoError, setPhotoError] = useState<string>("");
+  const [gradingWarning, setGradingWarning] = useState<string | null>(null);
   const [grading, setGrading] = useState(false);
 
   const selectedPrompt =
@@ -45,7 +46,8 @@ export function WritingTab({
     e.preventDefault();
     if ((!essayText.trim() && !photoDataUrl) || grading) return;
     setGrading(true);
-    const graded = await gradeWritingOrMath(
+    setGradingWarning(null);
+    const { fallbackWarning, ...graded } = await gradeWritingOrMath(
       selectedPrompt.mode,
       selectedPrompt.title,
       selectedPrompt.instruction,
@@ -54,6 +56,7 @@ export function WritingTab({
       geminiApiKey,
       selectedPrompt.id
     );
+    if (fallbackWarning) setGradingWarning(fallbackWarning);
     onAddSubmission(graded);
     setGrading(false);
   };
@@ -201,6 +204,25 @@ export function WritingTab({
       {/* Grading Result History */}
       <div className="space-y-4 lg:col-span-6">
         <h2 className="text-sm font-bold text-slate-900">AI 批改診斷報告</h2>
+        {gradingWarning && (
+          <div
+            role="alert"
+            className="flex items-start justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900"
+          >
+            <span className="flex items-start gap-1.5">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+              <span>{gradingWarning}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setGradingWarning(null)}
+              aria-label="關閉警告"
+              className="rounded p-0.5 hover:bg-amber-100"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        )}
         {writingSubmissions.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500">
             在左側輸入作文或數學非選步驟後送出，這裡會顯示依心測中心規準評定的預估級分、優缺點與升分示範！

@@ -1,27 +1,50 @@
 "use client";
 
-import React, { Suspense, useEffect, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Calculator,
   ClipboardCheck,
+  Clock,
+  Flag,
+  LayoutGrid,
+  Pause,
   PenTool,
+  Play,
   RotateCcw,
+  Square,
   Volume2,
+  X,
 } from "lucide-react";
 import { getNodeById, getNodesBySubject } from "@/data/curriculum";
 import { PRACTICE_QUESTIONS } from "@/data/questions";
 import { EXAM_DISTRICTS, SUBJECTS, scoreToCapLevel } from "@/data/subjects";
-import { loadFullSubjectQuestions } from "@/lib/capBank";
-import { speakDialogue } from "@/lib/tts";
+import { ZoomableImage } from "@/components/ImageLightbox";
 import { MathText } from "@/components/MathText";
 import { PlacementTab } from "@/components/exam/PlacementTab";
 import { WritingTab } from "@/components/exam/WritingTab";
+import { loadFullSubjectQuestions } from "@/lib/capBank";
 import { useEdu } from "@/lib/storage";
+import { speakDialogue, stopSpeaking } from "@/lib/tts";
 import type { CapLevel, ExamDistrictId, PracticeQuestion, SubjectId } from "@/types/edu";
 
 type ExamTab = "mock" | "placement" | "writing";
+type SourceFilter = "all" | "original" | "variation" | "listening";
+
+function getExamDurationSeconds(subject: SubjectId, sourceFilter: SourceFilter): number {
+  if (sourceFilter === "listening") return 25 * 60;
+  if (subject === "math") return 80 * 60;
+  if (subject === "english") return 60 * 60;
+  return 70 * 60;
+}
+
+function formatTimer(sec: number): string {
+  const safe = Math.max(0, sec);
+  const m = Math.floor(safe / 60);
+  const s = safe % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
 
 function ExamCenterContent() {
   const router = useRouter();
@@ -45,9 +68,13 @@ function ExamCenterContent() {
       ? Number(rawYear)
       : 115;
   const examUnitId = searchParams.get("unit") || "all";
+  const rawSource = searchParams.get("source");
+  const examSourceFilter: SourceFilter =
+    rawSource === "original" || rawSource === "variation" || (rawSource === "listening" && examSubject === "english")
+      ? rawSource
+      : "all";
 
   // --- Tab 1: Mock Exam State ---
-  const [examSourceFilter, setExamSourceFilter] = useState<"all" | "original" | "variation" | "listening">("all");
   const [bankBySubject, setBankBySubject] = useState<Partial<Record<SubjectId, PracticeQuestion[]>>>({});
   const loadedBank = useMemo(
     () => bankBySubject[examSubject] ?? PRACTICE_QUESTIONS.filter((q) => q.subjectId === examSubject),
@@ -56,8 +83,50 @@ function ExamCenterContent() {
   const bankLoading = !bankBySubject[examSubject];
   const [examPage, setExamPage] = useState(1);
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [flaggedIds, setFlaggedIds] = useState<Record<string, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submittedScopeIds, setSubmittedScopeIds] = useState<string[] | null>(null);
+  const [showAnswerSheet, setShowAnswerSheet] = useState(true);
   const [speechRate, setSpeechRate] = useState(0.92);
+  const [speakingQid, setSpeakingQid] = useState<string | null>(null);
+
+  // Countdown timer
+  const defaultDuration = getExamDurationSeconds(examSubject, examSourceFilter);
+  const [timerKey, setTimerKey] = useState(`${examSubject}-${examSourceFilter}-${examYear}`);
+  const [secondsLeft, setSecondsLeft] = useState(defaultDuration);
+  const [timerRunning, setTimerRunning] = useState(false);
+
+  const desiredTimerKey = `${examSubject}-${examSourceFilter}-${examYear}`;
+  if (desiredTimerKey !== timerKey) {
+    setTimerKey(desiredTimerKey);
+    setSecondsLeft(defaultDuration);
+    setTimerRunning(false);
+  }
+
+  useEffect(() => {
+    if (!timerRunning || submitted) return;
+    const id = window.setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          setTimerRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [timerRunning, submitted]);
+
+  // Confirm unanswered dialog
+  const confirmDialogRef = useRef<HTMLDialogElement>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
+  useEffect(() => {
+    const dialog = confirmDialogRef.current;
+    if (!dialog) return;
+    if (confirmOpen && !dialog.open) dialog.showModal();
+    else if (!confirmOpen && dialog.open) dialog.close();
+  }, [confirmOpen]);
 
   useEffect(() => {
     if (bankBySubject[examSubject]) return;
@@ -74,9 +143,7 @@ function ExamCenterContent() {
 
   useEffect(() => {
     return () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      stopSpeaking();
     };
   }, []);
 
@@ -120,69 +187,97 @@ function ExamCenterContent() {
 
   const EXAM_PAGE_SIZE = examYear === "all" ? 15 : 60;
   const totalExamPages = Math.max(1, Math.ceil(examQuestions.length / EXAM_PAGE_SIZE));
+  const safeExamPage = Math.min(examPage, totalExamPages);
   const pagedExamQuestions = useMemo(() => {
-    const start = (Math.min(examPage, totalExamPages) - 1) * EXAM_PAGE_SIZE;
+    const start = (safeExamPage - 1) * EXAM_PAGE_SIZE;
     return examQuestions.slice(start, start + EXAM_PAGE_SIZE);
-  }, [examQuestions, examPage, totalExamPages, EXAM_PAGE_SIZE]);
+  }, [examQuestions, safeExamPage, EXAM_PAGE_SIZE]);
+
+  // Scope of grading: single page when browsing "全部 4 屆" to avoid grading unvisited pages!
+  const activeGradingQuestions = examYear === "all" ? pagedExamQuestions : examQuestions;
+  const answeredInScopeCount = activeGradingQuestions.filter((q) => answers[q.id] !== undefined).length;
+  const unansweredCount = activeGradingQuestions.length - answeredInScopeCount;
 
   const examResult = useMemo(() => {
     if (!submitted) return null;
+    const scope = submittedScopeIds
+      ? activeGradingQuestions.filter((q) => submittedScopeIds.includes(q.id))
+      : activeGradingQuestions;
     let correct = 0;
     const weakNodes = new Set<string>();
-    examQuestions.forEach((q) => {
+    scope.forEach((q) => {
       if (answers[q.id] === q.correctIndex) {
         correct++;
       } else {
         q.nodeIds.forEach((nid) => weakNodes.add(nid));
       }
     });
-    const ratio = examQuestions.length ? correct / examQuestions.length : 0;
+    const ratio = scope.length ? correct / scope.length : 0;
     return {
       correct,
-      total: examQuestions.length,
-      level: scoreToCapLevel(ratio),
+      total: scope.length,
+      level: scoreToCapLevel(ratio, examSubject),
       weakNodeIds: Array.from(weakNodes),
     };
-  }, [submitted, examQuestions, answers]);
+  }, [submitted, submittedScopeIds, activeGradingQuestions, answers, examSubject]);
 
-  const handleSubmitExam = () => {
-    if (examQuestions.length === 0) return;
+  const finalizeSubmitExam = (includeUnansweredInMistakes: boolean) => {
+    if (activeGradingQuestions.length === 0) return;
+    setConfirmOpen(false);
+    setTimerRunning(false);
     setSubmitted(true);
+    setSubmittedScopeIds(activeGradingQuestions.map((q) => q.id));
+
     let correct = 0;
     const weakNodes = new Set<string>();
-    examQuestions.forEach((q) => {
+    activeGradingQuestions.forEach((q) => {
       const chosen = answers[q.id];
       if (chosen === q.correctIndex) {
         correct++;
         q.nodeIds.forEach((nid) => recordNodeProgress(nid, 10));
       } else {
-        q.nodeIds.forEach((nid) => weakNodes.add(nid));
-        addMistake({
-          subjectId: q.subjectId,
-          nodeId: q.nodeIds[0],
-          questionId: q.id,
-          stem: q.stem,
-          options: q.options,
-          userWrongAnswer: chosen !== undefined ? q.options[chosen] : "未作答",
-          correctAnswer: q.options[q.correctIndex],
-          explanation: q.explanation,
-          reflectionNote: "會考模擬實戰答錯，建議點選關聯知識點回顧前置觀念。",
-        });
+        if (chosen !== undefined || includeUnansweredInMistakes) {
+          q.nodeIds.forEach((nid) => weakNodes.add(nid));
+          addMistake({
+            subjectId: q.subjectId,
+            nodeId: q.nodeIds[0],
+            questionId: q.id,
+            stem: q.stem,
+            options: q.options,
+            correctIndex: q.correctIndex,
+            userWrongAnswer: chosen !== undefined ? q.options[chosen] : "未作答",
+            correctAnswer: q.options[q.correctIndex],
+            explanation: q.explanation,
+            imageUrl: q.imageUrl,
+            passage: q.passage,
+            passageImageUrl: q.passageImageUrl,
+            reflectionNote: "會考模擬實戰答錯，建議點選關聯知識點回顧前置觀念。",
+          });
+        }
       }
     });
-    const ratio = examQuestions.length ? correct / examQuestions.length : 0;
-    const level = scoreToCapLevel(ratio);
-    const title = `${examYear === "all" ? "歷屆" : `${examYear} 年`}${
-      SUBJECTS.find((s) => s.id === examSubject)?.name ?? ""
-    }會考實戰`;
+    const ratio = activeGradingQuestions.length ? correct / activeGradingQuestions.length : 0;
+    const level = scoreToCapLevel(ratio, examSubject);
+    const title = `${
+      examYear === "all" ? `歷屆（第 ${safeExamPage} 頁）` : `${examYear} 年`
+    }${SUBJECTS.find((s) => s.id === examSubject)?.name ?? ""}會考實戰`;
     addExamAttempt({
       subjectId: examSubject,
       title,
       correctCount: correct,
-      totalCount: examQuestions.length,
+      totalCount: activeGradingQuestions.length,
       capLevel: level,
       weakNodeIds: Array.from(weakNodes),
     });
+  };
+
+  const handleSubmitClick = () => {
+    if (activeGradingQuestions.length === 0) return;
+    if (unansweredCount > 0) {
+      setConfirmOpen(true);
+    } else {
+      finalizeSubmitExam(false);
+    }
   };
 
   const updateExamParams = (updates: {
@@ -190,16 +285,22 @@ function ExamCenterContent() {
     subject?: SubjectId;
     year?: number | "all";
     unit?: string;
+    source?: SourceFilter;
   }) => {
     const nextTab = updates.tab ?? activeTab;
     const nextSub = updates.subject ?? examSubject;
     const nextYear = updates.year ?? examYear;
     const nextUnit = updates.unit ?? examUnitId;
+    let nextSource = updates.source ?? examSourceFilter;
+    if (nextSub !== "english" && nextSource === "listening") {
+      nextSource = "all";
+    }
     const params = new URLSearchParams();
     if (nextTab !== "mock") params.set("tab", nextTab);
     if (nextSub !== "math") params.set("subject", nextSub);
     if (nextYear !== 115) params.set("year", String(nextYear));
     if (nextUnit !== "all") params.set("unit", nextUnit);
+    if (nextSource !== "all") params.set("source", nextSource);
     const qs = params.toString();
     router.replace(qs ? `/exam?${qs}` : "/exam", { scroll: false });
   };
@@ -207,21 +308,40 @@ function ExamCenterContent() {
   const setActiveTab = (t: ExamTab) => updateExamParams({ tab: t });
   const setExamYear = (y: number | "all") => updateExamParams({ year: y });
   const setExamUnitId = (u: string) => updateExamParams({ unit: u });
+  const setExamSourceFilter = (s: SourceFilter) => updateExamParams({ source: s });
 
   const resetExam = (nextSub?: SubjectId) => {
     if (nextSub) {
       updateExamParams({ subject: nextSub, unit: "all" });
-      if (nextSub !== "english" && examSourceFilter === "listening") {
-        setExamSourceFilter("all");
-      }
     }
     setExamPage(1);
     setAnswers({});
+    setFlaggedIds({});
     setSubmitted(false);
+    setSubmittedScopeIds(null);
+    setSecondsLeft(getExamDurationSeconds(nextSub ?? examSubject, examSourceFilter));
+    setTimerRunning(false);
   };
 
-  const speakAudio = (text: string) => {
-    speakDialogue(text, speechRate);
+  const speakAudio = (qId: string, text: string) => {
+    setSpeakingQid(qId);
+    speakDialogue(text, speechRate, {
+      onEnd: () => setSpeakingQid((cur) => (cur === qId ? null : cur)),
+    });
+  };
+
+  const stopAudio = () => {
+    stopSpeaking();
+    setSpeakingQid(null);
+  };
+
+  const toggleFlag = (qId: string) => {
+    setFlaggedIds((prev) => ({ ...prev, [qId]: !prev[qId] }));
+  };
+
+  const scrollToQuestion = (qId: string) => {
+    const el = document.getElementById(`exam-q-${qId}`);
+    el?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
   // --- Tab 2: Placement Calculator State ---
@@ -254,7 +374,7 @@ function ExamCenterContent() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900">會考實戰考場、落點換算與 AI 批改</h1>
         <p className="mt-1 text-sm text-slate-600">
-          全科歷屆概念測驗（含英聽語音模擬）、各就學區積分落點、以及 1～6 級分作文與數學非選批改一次整合。
+          全科歷屆概念測驗（含計時器、答題卡、標記不確定題與英聽男女分聲）、各就學區積分落點與 AI 作文／數學非選批改。
         </p>
       </div>
 
@@ -292,8 +412,9 @@ function ExamCenterContent() {
           <div role="tabpanel" aria-labelledby="exam-tab-mock" hidden={activeTab !== "mock"}>
             <div className="mb-5 space-y-3">
               <div className="rounded-xl bg-blue-50 px-3.5 py-2 text-xs text-blue-900">
-                📚 已完整掛載 <strong>112～115 年全四屆、五科共 856 題官方會考真題</strong>（每題皆對照官方解答並自動匹配國七～九 108 課綱單元，含原卷圖表裁切圖）！
+                📚 已完整掛載 <strong>112～115 年全四屆、五科共 856 題官方會考真題</strong>（每題皆修正選項格式並精準匹配 108 課綱單元，圖表支援點擊全螢幕放大）！
               </div>
+
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-2">
                   {SUBJECTS.filter((s) => s.id !== "writing").map((sub) => (
@@ -339,7 +460,9 @@ function ExamCenterContent() {
                       setExamYear(yr);
                       setExamPage(1);
                       setAnswers({});
+                      setFlaggedIds({});
                       setSubmitted(false);
+                      setSubmittedScopeIds(null);
                     }}
                     className={`rounded-lg px-2.5 py-1 font-medium ${
                       examYear === yr
@@ -359,7 +482,9 @@ function ExamCenterContent() {
                     setExamUnitId(e.target.value);
                     setExamPage(1);
                     setAnswers({});
+                    setFlaggedIds({});
                     setSubmitted(false);
+                    setSubmittedScopeIds(null);
                   }}
                   className="max-w-xs rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
                 >
@@ -387,7 +512,9 @@ function ExamCenterContent() {
                       setExamSourceFilter(f.id);
                       setExamPage(1);
                       setAnswers({});
+                      setFlaggedIds({});
                       setSubmitted(false);
+                      setSubmittedScopeIds(null);
                     }}
                     className={`rounded-lg px-2.5 py-1 font-medium ${
                       examSourceFilter === f.id
@@ -399,6 +526,93 @@ function ExamCenterContent() {
                   </button>
                 ))}
               </div>
+
+              {/* Sticky Timer & Answer Sheet Toolbar */}
+              {!bankLoading && activeGradingQuestions.length > 0 && (
+                <div className="sticky top-16 z-20 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-xs backdrop-blur">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono font-bold ${
+                          secondsLeft <= 300
+                            ? "bg-rose-100 text-rose-800"
+                            : "bg-slate-100 text-slate-800"
+                        }`}
+                      >
+                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                        {formatTimer(secondsLeft)}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={submitted || secondsLeft === 0}
+                        onClick={() => setTimerRunning((r) => !r)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                      >
+                        {timerRunning ? <Pause className="h-3 w-3" aria-hidden="true" /> : <Play className="h-3 w-3" aria-hidden="true" />}
+                        {timerRunning ? "暫停" : "開始計時"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTimerRunning(false);
+                          setSecondsLeft(defaultDuration);
+                        }}
+                        className="rounded-lg border border-slate-200 bg-white px-2 py-1 font-medium text-slate-600 hover:bg-slate-50"
+                      >
+                        重設
+                      </button>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <span className="text-slate-500">
+                        已答 <strong className="text-slate-900">{answeredInScopeCount}</strong> / {activeGradingQuestions.length}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setShowAnswerSheet((v) => !v)}
+                        className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-200"
+                      >
+                        <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                        {showAnswerSheet ? "隱藏答題卡" : "展開答題卡"}
+                      </button>
+                    </div>
+                  </div>
+
+                  {showAnswerSheet && (
+                    <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-2.5">
+                      {activeGradingQuestions.map((q, idx) => {
+                        const qNo =
+                          examYear === "all" ? (safeExamPage - 1) * EXAM_PAGE_SIZE + idx + 1 : idx + 1;
+                        const answered = answers[q.id] !== undefined;
+                        const flagged = Boolean(flaggedIds[q.id]);
+                        let cellCls = "border-slate-200 bg-white text-slate-600 hover:bg-slate-50";
+                        if (submitted) {
+                          cellCls =
+                            answers[q.id] === q.correctIndex
+                              ? "border-emerald-500 bg-emerald-500 text-white"
+                              : "border-rose-500 bg-rose-500 text-white";
+                        } else if (answered) {
+                          cellCls = "border-blue-600 bg-blue-600 text-white";
+                        }
+                        if (flagged && !submitted) {
+                          cellCls += " ring-2 ring-amber-400";
+                        }
+                        return (
+                          <button
+                            key={q.id}
+                            type="button"
+                            onClick={() => scrollToQuestion(q.id)}
+                            aria-label={`跳至第 ${qNo} 題${flagged ? "（已標記不確定）" : ""}`}
+                            className={`h-7 min-w-7 rounded-md border px-1 text-[11px] font-bold transition ${cellCls}`}
+                          >
+                            {qNo}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Result Banner */}
@@ -406,13 +620,18 @@ function ExamCenterContent() {
               <div className="mb-6 rounded-2xl border border-blue-200 bg-blue-50 p-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <div className="text-xs font-semibold text-blue-700">本次實戰即時換算等級</div>
+                    <div className="text-xs font-semibold text-blue-700">本次實戰即時換算等級（依{SUBJECTS.find((s) => s.id === examSubject)?.name}科近年標準）</div>
                     <div className="mt-1 flex items-baseline gap-3">
                       <span className="text-3xl font-extrabold text-blue-900">{examResult.level}</span>
                       <span className="text-sm font-medium text-blue-800">
-                        答對 {examResult.correct} / {examResult.total} 題（錯題已自動收入錯題本）
+                        答對 {examResult.correct} / {examResult.total} 題
                       </span>
                     </div>
+                    {(examSubject === "math" || examSubject === "english") && (
+                      <p className="mt-1 text-[11px] text-blue-700">
+                        註：正式會考{examSubject === "math" ? "數學另含非選擇題（占 15%）" : "英語另含聽力測驗（占 20%）"}，本等級為純選擇題答對率換算之參考值。
+                      </p>
+                    )}
                   </div>
                   <button
                     type="button"
@@ -459,22 +678,30 @@ function ExamCenterContent() {
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                   <span>
                     目前篩選共 <strong>{examQuestions.length}</strong> 題
-                    {totalExamPages > 1 && `（第 ${Math.min(examPage, totalExamPages)} / ${totalExamPages} 頁）`}
+                    {totalExamPages > 1 && `（第 ${safeExamPage} / ${totalExamPages} 頁）`}
                   </span>
                   {totalExamPages > 1 && (
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        disabled={examPage <= 1}
-                        onClick={() => setExamPage((p) => Math.max(1, p - 1))}
+                        disabled={safeExamPage <= 1}
+                        onClick={() => {
+                          setExamPage((p) => Math.max(1, p - 1));
+                          setSubmitted(false);
+                          setSubmittedScopeIds(null);
+                        }}
                         className="rounded-lg border border-slate-200 px-2.5 py-1 font-medium text-slate-700 disabled:opacity-40"
                       >
                         上一頁
                       </button>
                       <button
                         type="button"
-                        disabled={examPage >= totalExamPages}
-                        onClick={() => setExamPage((p) => Math.min(totalExamPages, p + 1))}
+                        disabled={safeExamPage >= totalExamPages}
+                        onClick={() => {
+                          setExamPage((p) => Math.min(totalExamPages, p + 1));
+                          setSubmitted(false);
+                          setSubmittedScopeIds(null);
+                        }}
                         className="rounded-lg border border-slate-200 px-2.5 py-1 font-medium text-slate-700 disabled:opacity-40"
                       >
                         下一頁
@@ -488,176 +715,209 @@ function ExamCenterContent() {
                     此篩選條件下尚無符合的題目，請切換年份、108 課綱單元或題型篩選！
                   </div>
                 ) : (
-                <div className="space-y-4">
-                  {pagedExamQuestions.map((q, idx) => {
-                    const sub = SUBJECTS.find((s) => s.id === q.subjectId);
-                    const matchedNode = q.nodeIds[0] ? getNodeById(q.nodeIds[0]) : undefined;
-                    const chosen = answers[q.id];
-                    return (
-                      <div key={q.id} className="rounded-xl border border-slate-200 p-4">
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-bold text-slate-900">
-                              第 {(Math.min(examPage, totalExamPages) - 1) * EXAM_PAGE_SIZE + idx + 1} 題
-                            </span>
-                            <span className={`rounded border px-1.5 py-0.5 font-semibold ${sub?.badgeClass}`}>
-                              {sub?.name}
-                            </span>
-                            {q.capYear && (
-                              <span className="rounded bg-blue-50 px-1.5 py-0.5 font-semibold text-blue-700">
-                                {q.capQuestionNo
-                                  ? `${q.capYear} 會考 第 ${q.capQuestionNo} 題`
-                                  : `${q.capYear} 變化延伸`}
+                  <div className="space-y-4">
+                    {pagedExamQuestions.map((q, idx) => {
+                      const sub = SUBJECTS.find((s) => s.id === q.subjectId);
+                      const matchedNode = q.nodeIds[0] ? getNodeById(q.nodeIds[0]) : undefined;
+                      const chosen = answers[q.id];
+                      const flagged = Boolean(flaggedIds[q.id]);
+                      return (
+                        <div
+                          key={q.id}
+                          id={`exam-q-${q.id}`}
+                          className={`rounded-xl border p-4 scroll-mt-36 ${
+                            flagged && !submitted ? "border-amber-400 bg-amber-50/20" : "border-slate-200"
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-bold text-slate-900">
+                                第 {(safeExamPage - 1) * EXAM_PAGE_SIZE + idx + 1} 題
                               </span>
-                            )}
-                            {q.variationType && q.variationType !== "original" && (
-                              <span className="rounded bg-violet-50 px-1.5 py-0.5 font-semibold text-violet-700">
-                                {q.variationType === "number_swap"
-                                  ? "🔄 數據變換"
-                                  : q.variationType === "trap_reverse"
-                                  ? "⚠️ 反向陷阱"
-                                  : "🌟 情境延伸"}
+                              <span className={`rounded border px-1.5 py-0.5 font-semibold ${sub?.badgeClass}`}>
+                                {sub?.name}
                               </span>
-                            )}
-                            {matchedNode && (
-                              <Link
-                                href={`/study?node=${matchedNode.id}`}
-                                className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700"
-                              >
-                                🔗 {matchedNode.semester}・{matchedNode.unitTitle}
-                              </Link>
-                            )}
-                          </div>
-                          <span className="text-slate-500">難度 {q.difficulty}</span>
-                        </div>
-
-                        {q.audioTranscript && (
-                          <div className="mt-2.5 flex items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => speakAudio(q.audioTranscript!)}
-                              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
-                            >
-                              <Volume2 className="h-4 w-4" aria-hidden="true" />
-                              播放英聽對話
-                            </button>
-                            <span className="text-[11px] text-slate-500">
-                              （使用瀏覽器語音引擎模擬考場英聽）
-                            </span>
-                          </div>
-                        )}
-
-                        {(q.passageImageUrl || q.passage) && (
-                          <div className="mt-2.5 rounded-xl border border-amber-200 bg-amber-50/50 p-3">
-                            <div className="mb-1.5 text-[11px] font-bold text-amber-900">
-                              📖 題組閱讀資料
+                              {q.capYear && (
+                                <span className="rounded bg-blue-50 px-1.5 py-0.5 font-semibold text-blue-700">
+                                  {q.capQuestionNo
+                                    ? `${q.capYear} 會考 第 ${q.capQuestionNo} 題`
+                                    : `${q.capYear} 變化延伸`}
+                                </span>
+                              )}
+                              {q.variationType && q.variationType !== "original" && (
+                                <span className="rounded bg-violet-50 px-1.5 py-0.5 font-semibold text-violet-700">
+                                  {q.variationType === "number_swap"
+                                    ? "🔄 數據變換"
+                                    : q.variationType === "trap_reverse"
+                                    ? "⚠️ 反向陷阱"
+                                    : "🌟 情境延伸"}
+                                </span>
+                              )}
+                              {matchedNode && (
+                                <Link
+                                  href={`/study?node=${matchedNode.id}`}
+                                  className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700"
+                                >
+                                  🔗 {matchedNode.semester}・{matchedNode.unitTitle}
+                                </Link>
+                              )}
                             </div>
-                            {q.passageImageUrl && (
-                              <div className="overflow-hidden rounded-lg border border-amber-200/80 bg-white p-1.5">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                  src={q.passageImageUrl}
-                                  alt={`${q.capYear ?? ""} 年會考題組原卷閱讀資料`}
-                                  loading="lazy"
-                                  className="max-h-96 w-auto rounded object-contain"
-                                />
+                            <div className="flex items-center gap-2">
+                              {!submitted && (
+                                <button
+                                  type="button"
+                                  onClick={() => toggleFlag(q.id)}
+                                  className={`inline-flex items-center gap-1 rounded px-2 py-0.5 font-semibold transition ${
+                                    flagged
+                                      ? "bg-amber-200 text-amber-900"
+                                      : "bg-slate-100 text-slate-500 hover:bg-amber-50 hover:text-amber-700"
+                                  }`}
+                                >
+                                  <Flag className="h-3 w-3" aria-hidden="true" />
+                                  {flagged ? "已標記" : "標記"}
+                                </button>
+                              )}
+                              <span className="text-slate-500">難度 {q.difficulty}</span>
+                            </div>
+                          </div>
+
+                          {q.audioTranscript && (
+                            <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => speakAudio(q.id, q.audioTranscript!)}
+                                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                              >
+                                <Volume2 className="h-4 w-4" aria-hidden="true" />
+                                {speakingQid === q.id ? "重播英聽對話" : "播放英聽對話"}
+                              </button>
+                              {speakingQid === q.id && (
+                                <button
+                                  type="button"
+                                  onClick={stopAudio}
+                                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                                >
+                                  <Square className="h-3 w-3 fill-current" aria-hidden="true" />
+                                  停止
+                                </button>
+                              )}
+                              <span className="text-[11px] text-slate-500">
+                                （瀏覽器男女分聲引擎模擬考場英聽）
+                              </span>
+                            </div>
+                          )}
+
+                          {(q.passageImageUrl || q.passage) && (
+                            <div className="mt-2.5 rounded-xl border border-amber-200 bg-amber-50/50 p-3">
+                              <div className="mb-1.5 text-[11px] font-bold text-amber-900">
+                                📖 題組閱讀資料
                               </div>
-                            )}
-                            {q.passage &&
-                              (q.passageImageUrl ? (
-                                <details className="mt-2 text-xs text-slate-700">
-                                  <summary className="cursor-pointer font-semibold text-amber-800 hover:underline">
-                                    展開純文字版原文（方便選取／複製）
-                                  </summary>
-                                  <p className="mt-1.5 whitespace-pre-line leading-relaxed text-slate-800">
+                              {q.passageImageUrl && (
+                                <div className="overflow-hidden rounded-lg border border-amber-200/80 bg-white p-1.5">
+                                  <ZoomableImage
+                                    src={q.passageImageUrl}
+                                    alt={`${q.capYear ?? ""} 年會考題組原卷閱讀資料`}
+                                    className="max-h-96 w-auto rounded object-contain"
+                                  />
+                                </div>
+                              )}
+                              {q.passage &&
+                                (q.passageImageUrl ? (
+                                  <details className="mt-2 text-xs text-slate-700">
+                                    <summary className="cursor-pointer font-semibold text-amber-800 hover:underline">
+                                      展開純文字版原文（方便選取／複製）
+                                    </summary>
+                                    <p className="mt-1.5 whitespace-pre-line leading-relaxed text-slate-800">
+                                      {q.passage}
+                                    </p>
+                                  </details>
+                                ) : (
+                                  <p className="whitespace-pre-line text-xs leading-relaxed text-slate-800">
                                     {q.passage}
                                   </p>
-                                </details>
-                              ) : (
-                                <p className="whitespace-pre-line text-xs leading-relaxed text-slate-800">
-                                  {q.passage}
-                                </p>
-                              ))}
+                                ))}
+                            </div>
+                          )}
+
+                          <p className="mt-2.5 whitespace-pre-line text-sm font-medium leading-relaxed text-slate-900">
+                            <MathText text={q.stem} />
+                          </p>
+
+                          {q.imageUrl && (
+                            <div className="mt-2.5 overflow-hidden rounded-lg border border-slate-200 bg-white p-1.5">
+                              <ZoomableImage
+                                src={q.imageUrl}
+                                alt={`${q.capYear ?? ""} 年會考第 ${q.capQuestionNo ?? ""} 題原卷題圖`}
+                                className="max-h-80 w-auto rounded object-contain"
+                              />
+                            </div>
+                          )}
+
+                          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            {q.options.map((opt, oi) => {
+                              const selected = chosen === oi;
+                              let style = "border-slate-200 hover:bg-slate-50";
+                              if (submitted) {
+                                if (oi === q.correctIndex) {
+                                  style = "border-emerald-500 bg-emerald-50 font-semibold text-emerald-900";
+                                } else if (selected) {
+                                  style = "border-rose-400 bg-rose-50 text-rose-900";
+                                }
+                              } else if (selected) {
+                                style = "border-blue-500 bg-blue-50 font-medium text-blue-900";
+                              }
+                              return (
+                                <button
+                                  key={oi}
+                                  type="button"
+                                  disabled={submitted}
+                                  onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: oi }))}
+                                  className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-left text-sm transition ${style}`}
+                                >
+                                  <span className="font-bold">{String.fromCharCode(65 + oi)}.</span>
+                                  <span>
+                                    <MathText text={opt} />
+                                  </span>
+                                </button>
+                              );
+                            })}
                           </div>
-                        )}
 
-                        <p className="mt-2.5 whitespace-pre-line text-sm font-medium leading-relaxed text-slate-900">
-                          <MathText text={q.stem} />
-                        </p>
-
-                        {q.imageUrl && (
-                          <div className="mt-2.5 overflow-hidden rounded-lg border border-slate-200 bg-white p-1.5">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={q.imageUrl}
-                              alt={`${q.capYear ?? ""} 年會考第 ${q.capQuestionNo ?? ""} 題原卷題圖`}
-                              loading="lazy"
-                              className="max-h-80 w-auto rounded object-contain"
-                            />
-                          </div>
-                        )}
-
-                    <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      {q.options.map((opt, oi) => {
-                        const selected = chosen === oi;
-                        let style = "border-slate-200 hover:bg-slate-50";
-                        if (submitted) {
-                          if (oi === q.correctIndex) {
-                            style = "border-emerald-500 bg-emerald-50 font-semibold text-emerald-900";
-                          } else if (selected) {
-                            style = "border-rose-400 bg-rose-50 text-rose-900";
-                          }
-                        } else if (selected) {
-                          style = "border-blue-500 bg-blue-50 font-medium text-blue-900";
-                        }
-                        return (
-                          <button
-                            key={oi}
-                            type="button"
-                            disabled={submitted}
-                            onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: oi }))}
-                            className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-left text-sm transition ${style}`}
-                          >
-                            <span className="font-bold">{String.fromCharCode(65 + oi)}.</span>
-                            <span>
-                              <MathText text={opt} />
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {submitted && (
-                      <div className="mt-3 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
-                        <strong className="text-slate-900">詳解：</strong>
-                        <MathText text={q.explanation} />
-                        {q.audioTranscript && (
-                          <div className="mt-1.5 text-slate-500">
-                            <strong>英聽原文：</strong>
-                            {q.audioTranscript}
-                          </div>
-                        )}
-                      </div>
-                    )}
+                          {submitted && (
+                            <div className="mt-3 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
+                              <strong className="text-slate-900">詳解：</strong>
+                              <MathText text={q.explanation} />
+                              {q.audioTranscript && (
+                                <div className="mt-1.5 text-slate-500">
+                                  <strong>英聽原文：</strong>
+                                  {q.audioTranscript}
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
-                );
-              })}
-            </div>
                 )}
               </>
             )}
 
-            {!submitted && !bankLoading && examQuestions.length > 0 && (
-              <div className="mt-6 flex items-center justify-between rounded-xl bg-slate-50 p-4">
+            {!submitted && !bankLoading && activeGradingQuestions.length > 0 && (
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-4">
                 <span className="text-xs text-slate-600">
-                  已作答 {Object.keys(answers).length} / {examQuestions.length} 題
+                  {examYear === "all" ? `本頁（第 ${safeExamPage} 頁）` : "整卷"}已作答{" "}
+                  <strong>{answeredInScopeCount}</strong> / {activeGradingQuestions.length} 題
+                  {unansweredCount > 0 && `（尚有 ${unansweredCount} 題未作答）`}
                 </span>
                 <button
                   type="button"
-                  onClick={handleSubmitExam}
+                  onClick={handleSubmitClick}
                   className="rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-700"
                 >
-                  交卷並換算會考等級
+                  {examYear === "all"
+                    ? `批改本頁（${activeGradingQuestions.length} 題）並換算等級`
+                    : "交卷並換算會考等級"}
                 </button>
               </div>
             )}
@@ -687,6 +947,56 @@ function ExamCenterContent() {
           </div>
         </div>
       </div>
+
+      {/* Unanswered confirmation native dialog */}
+      <dialog
+        ref={confirmDialogRef}
+        aria-labelledby="exam-confirm-title"
+        onClose={() => setConfirmOpen(false)}
+        className="m-auto w-[min(92vw,28rem)] rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl"
+      >
+        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+          <h2 id="exam-confirm-title" className="text-base font-bold">
+            尚有 {unansweredCount} 題未作答
+          </h2>
+          <button
+            type="button"
+            onClick={() => confirmDialogRef.current?.close()}
+            aria-label="關閉確認視窗"
+            className="rounded-lg p-1 text-slate-500 hover:bg-slate-100"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="space-y-4 px-5 py-4 text-sm text-slate-600">
+          <p>
+            目前計分範圍共 {activeGradingQuestions.length} 題，你已作答 {answeredInScopeCount} 題。請問要如何處理未作答的題目？
+          </p>
+          <div className="flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={() => finalizeSubmitExam(false)}
+              className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-700"
+            >
+              直接交卷（僅收錄已作答的錯題）
+            </button>
+            <button
+              type="button"
+              onClick={() => finalizeSubmitExam(true)}
+              className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-900 hover:bg-amber-100"
+            >
+              直接交卷（未作答也收入錯題本）
+            </button>
+            <button
+              type="button"
+              onClick={() => confirmDialogRef.current?.close()}
+              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              返回繼續作答
+            </button>
+          </div>
+        </div>
+      </dialog>
     </div>
   );
 }

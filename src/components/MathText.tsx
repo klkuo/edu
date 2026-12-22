@@ -8,6 +8,18 @@ interface MathTextProps {
   className?: string;
 }
 
+function isLikelyLatex(expr: string): boolean {
+  if (!expr || !expr.trim() || /[\r\n]/.test(expr)) return false;
+  // Reject English/Chinese currency ranges like "$10 an hour. She expects $"
+  if (/^\d+(?:[.,]\d+)?\s+[A-Za-z\u4e00-\u9fff]/.test(expr.trim())) return false;
+  // Reject trailing/leading whitespace typical of currency fragments like "$20 $"
+  if (/^\s|\s$/.test(expr)) return false;
+  // Strip \text{...} before checking for long CJK prose
+  const stripped = expr.replace(/\\text\{[^}]*\}/g, "");
+  if (/[\u4e00-\u9fff]{3,}/.test(stripped)) return false;
+  return true;
+}
+
 /**
  * Renders inline LaTeX expressions wrapped in `$...$` using KaTeX,
  * while keeping surrounding Traditional Chinese prose as safe React text nodes.
@@ -21,10 +33,18 @@ export function MathText({ text, className }: MathTextProps) {
     let match: RegExpExecArray | null;
 
     while ((match = regex.exec(safeText)) !== null) {
+      const inner = match[1];
+      if (!isLikelyLatex(inner)) {
+        // Keep the opening "$" and text up to before the closing "$" so a later valid "$...$" can still match
+        tokens.push({ type: "text", value: safeText.slice(lastIndex, match.index + 1) });
+        regex.lastIndex = match.index + 1;
+        lastIndex = match.index + 1;
+        continue;
+      }
       if (match.index > lastIndex) {
         tokens.push({ type: "text", value: safeText.slice(lastIndex, match.index) });
       }
-      tokens.push({ type: "math", value: match[1] });
+      tokens.push({ type: "math", value: inner });
       lastIndex = regex.lastIndex;
     }
     if (lastIndex < safeText.length) {

@@ -200,12 +200,22 @@ export const EXAM_DISTRICTS: DistrictConfig[] = [
   },
 ];
 
-export function scoreToCapLevel(ratio: number): CapLevel {
-  if (ratio >= 0.93) return "A++";
-  if (ratio >= 0.87) return "A+";
-  if (ratio >= 0.8) return "A";
-  if (ratio >= 0.68) return "B++";
-  if (ratio >= 0.56) return "B+";
-  if (ratio >= 0.42) return "B";
+export function scoreToCapLevel(ratio: number, subjectId?: string): CapLevel {
+  const cutoffs: Record<string, [number, number, number, number, number, number]> = {
+    chinese: [0.93, 0.88, 0.81, 0.69, 0.55, 0.4],
+    english: [0.95, 0.91, 0.84, 0.72, 0.56, 0.35],
+    math: [0.92, 0.84, 0.76, 0.64, 0.52, 0.36],
+    social: [0.94, 0.89, 0.83, 0.72, 0.57, 0.41],
+    science: [0.94, 0.88, 0.8, 0.68, 0.54, 0.38],
+  };
+  const [app, ap, a, bpp, bp, b] = (subjectId && cutoffs[subjectId]) || [
+    0.93, 0.87, 0.8, 0.68, 0.56, 0.42,
+  ];
+  if (ratio >= app) return "A++";
+  if (ratio >= ap) return "A+";
+  if (ratio >= a) return "A";
+  if (ratio >= bpp) return "B++";
+  if (ratio >= bp) return "B+";
+  if (ratio >= b) return "B";
   return "C";
 }

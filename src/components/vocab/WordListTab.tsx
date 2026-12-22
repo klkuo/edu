@@ -19,7 +19,7 @@ interface WordListTabProps {
   safePage: number;
   totalPages: number;
   pageSize: number;
-  masteredVocabIds: string[];
+  masteredSet: Set<string>;
   onPrevPage: () => void;
   onNextPage: () => void;
   onSpeak: (text: string, rate?: number) => void;
@@ -32,7 +32,7 @@ export function WordListTab({
   safePage,
   totalPages,
   pageSize,
-  masteredVocabIds,
+  masteredSet,
   onPrevPage,
   onNextPage,
   onSpeak,
@@ -79,7 +79,7 @@ export function WordListTab({
 
       <div className="divide-y divide-slate-100">
         {pagedVocab.map((v) => {
-          const mastered = masteredVocabIds.includes(v.id);
+          const mastered = masteredSet.has(v.id);
           return (
             <div key={v.id} className="flex flex-col justify-between gap-2 py-3 sm:flex-row sm:items-center">
               <div className="space-y-0.5">

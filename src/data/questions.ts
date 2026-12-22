@@ -937,7 +937,7 @@ export const WRITING_PROMPTS: WritingPromptItem[] = [
     title: "數學非選 3：長方形紙片摺疊求線段長（畢氏定理）",
     year: "會考非選 3 分制",
     instruction:
-      "題目：已知長方形紙片 ABCD 中，AB = 6，BC = 10。今將紙片沿直線 AE 摺疊（E 點在 BC 上），使頂點 B 恰好落在 CD 邊上的 F 點。請完整寫出推導過程，求 (1) DF 與 CF 的長度；(2) 線段 CE 的長度。",
+      "題目：已知長方形紙片 ABCD 中，AB = 10，BC = 6。今將紙片沿直線 AE 摺疊（E 點在 BC 上），使頂點 B 恰好落在 CD 邊上的 F 點。請完整寫出推導過程，求 (1) DF 與 CF 的長度；(2) 線段 CE 的長度。",
   },
   {
     id: "math-nc-4",

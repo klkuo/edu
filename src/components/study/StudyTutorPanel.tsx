@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { MessageSquare, Send } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { AlertCircle, MessageSquare, Send, X } from "lucide-react";
 import { MathText } from "@/components/MathText";
 import { askSocraticTutor, evaluateFeynmanExplanation } from "@/lib/ai";
 import type { KnowledgeNode } from "@/types/edu";
@@ -21,26 +21,38 @@ export function StudyTutorPanel({
 }: StudyTutorPanelProps) {
   const [chatInput, setChatInput] = useState("");
   const [chatLoading, setChatLoading] = useState(false);
+  const [tutorWarning, setTutorWarning] = useState<string | null>(null);
   const [chatHistory, setChatHistory] = useState<Array<{ role: "user" | "ai"; text: string }>>([
     {
       role: "ai",
       text: `嗨！我是「${node.title}」的蘇格拉底 AI 家教。\n哪一步觀念覺得卡卡的？直接打字問我，我會用引導式提問帶你自己想通！`,
     },
   ]);
+  const chatEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (activeTab === "tutor") {
+      chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
+  }, [chatHistory, chatLoading, activeTab]);
 
   const [feynmanText, setFeynmanText] = useState("");
   const [feynmanLoading, setFeynmanLoading] = useState(false);
+  const [feynmanWarning, setFeynmanWarning] = useState<string | null>(null);
   const [feynmanResult, setFeynmanResult] = useState<{ passed: boolean; feedback: string } | null>(null);
 
   const handleAskTutor = async (e: React.FormEvent) => {
     e.preventDefault();
     const question = chatInput.trim();
     if (!question || chatLoading) return;
+    const priorHistory = chatHistory;
     setChatHistory((prev) => [...prev, { role: "user", text: question }]);
     setChatInput("");
     setChatLoading(true);
-    const reply = await askSocraticTutor(node, question, geminiApiKey);
-    setChatHistory((prev) => [...prev, { role: "ai", text: reply }]);
+    setTutorWarning(null);
+    const { text, fallbackWarning } = await askSocraticTutor(node, question, geminiApiKey, priorHistory);
+    setChatHistory((prev) => [...prev, { role: "ai", text }]);
+    if (fallbackWarning) setTutorWarning(fallbackWarning);
     setChatLoading(false);
   };
 
@@ -48,8 +60,10 @@ export function StudyTutorPanel({
     e.preventDefault();
     if (!feynmanText.trim() || feynmanLoading) return;
     setFeynmanLoading(true);
+    setFeynmanWarning(null);
     const res = await evaluateFeynmanExplanation(node, feynmanText.trim(), geminiApiKey);
     setFeynmanResult({ passed: res.passed, feedback: res.feedback });
+    if (res.fallbackWarning) setFeynmanWarning(res.fallbackWarning);
     if (res.passed) {
       onFeynmanPassed();
     }
@@ -61,6 +75,26 @@ export function StudyTutorPanel({
       {/* Tab 2: Socratic Tutor */}
       <div role="tabpanel" aria-labelledby="tab-tutor" hidden={activeTab !== "tutor"}>
         <div className="flex h-[28rem] flex-col">
+          {tutorWarning && (
+            <div
+              role="alert"
+              className="mb-2.5 flex items-start justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900"
+            >
+              <span className="flex items-start gap-1.5">
+                <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
+                <span>{tutorWarning}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setTutorWarning(null)}
+                aria-label="關閉警告"
+                className="rounded p-0.5 hover:bg-amber-100"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
           <div className="flex-1 space-y-3 overflow-y-auto rounded-xl bg-slate-50 p-4">
             {chatHistory.map((msg, i) => (
               <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
@@ -76,6 +110,7 @@ export function StudyTutorPanel({
               </div>
             ))}
             {chatLoading && <div className="text-xs text-slate-500">AI 家教正在思考引導問題…</div>}
+            <div ref={chatEndRef} />
           </div>
 
           <form onSubmit={handleAskTutor} className="mt-3 flex gap-2">
@@ -102,6 +137,26 @@ export function StudyTutorPanel({
       {/* Tab 3: Feynman Check */}
       <div role="tabpanel" aria-labelledby="tab-feynman" hidden={activeTab !== "feynman"}>
         <div className="space-y-4">
+          {feynmanWarning && (
+            <div
+              role="alert"
+              className="flex items-start justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900"
+            >
+              <span className="flex items-start gap-1.5">
+                <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
+                <span>{feynmanWarning}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setFeynmanWarning(null)}
+                aria-label="關閉警告"
+                className="rounded p-0.5 hover:bg-amber-100"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
           <div className="rounded-xl bg-violet-50 p-4">
             <div className="flex items-center gap-1.5 text-xs font-bold text-violet-800">
               <MessageSquare className="h-4 w-4" aria-hidden="true" />

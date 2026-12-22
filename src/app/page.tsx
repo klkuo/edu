@@ -1,13 +1,15 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  AlertTriangle,
   ArrowRight,
   BookOpen,
   Calendar,
   CheckCircle2,
   ClipboardCheck,
+  Clock,
   Flame,
   GitBranch,
   Languages,
@@ -15,51 +17,48 @@ import {
   RotateCcw,
   Sparkles,
   Target,
+  X,
   Zap,
 } from "lucide-react";
-import { ALL_KNOWLEDGE_NODES } from "@/data/curriculum";
+import { ALL_KNOWLEDGE_NODES, getNodeById } from "@/data/curriculum";
 import { EXAM_DISTRICTS, SUBJECTS } from "@/data/subjects";
 import { MathText } from "@/components/MathText";
+import { getEndOfLocalDayTs, getLocalDateKey } from "@/lib/date";
 import { useEdu } from "@/lib/storage";
+import type { KnowledgeNode, SubjectId } from "@/types/edu";
 
 export default function DashboardPage() {
-  const { profile, masteryMap, mistakes, examAttempts, masteredVocabIds } = useEdu();
+  const {
+    profile,
+    masteryMap,
+    mistakes,
+    examAttempts,
+    masteredVocabIds,
+    dailyChecks,
+    toggleDailyCheck,
+    storageWarning,
+    dismissStorageWarning,
+  } = useEdu();
   const [nowTs, setNowTs] = useState<number | null>(null);
-  const [dailyDone, setDailyDone] = useState<Record<string, boolean>>({});
+  const [todayKey, setTodayKey] = useState<string>("");
 
   useEffect(() => {
     let active = true;
     queueMicrotask(() => {
       if (!active) return;
-      const ts = Date.now();
-      setNowTs(ts);
-      const todayKey = `cap_daily_checks_${new Date(ts).toISOString().slice(0, 10)}`;
-      try {
-        const saved = localStorage.getItem(todayKey);
-        if (saved) setDailyDone(JSON.parse(saved));
-      } catch {
-        // ignore storage errors
-      }
+      const now = new Date();
+      setNowTs(now.getTime());
+      setTodayKey(getLocalDateKey(now));
     });
     return () => {
       active = false;
     };
   }, []);
 
-  const toggleDailyTask = (taskId: string) => {
-    setDailyDone((prev) => {
-      const next = { ...prev, [taskId]: !prev[taskId] };
-      if (nowTs !== null) {
-        const todayKey = `cap_daily_checks_${new Date(nowTs).toISOString().slice(0, 10)}`;
-        try {
-          localStorage.setItem(todayKey, JSON.stringify(next));
-        } catch {
-          // ignore
-        }
-      }
-      return next;
-    });
-  };
+  const dailyDone = useMemo(
+    () => (todayKey ? dailyChecks[todayKey] ?? {} : {}),
+    [todayKey, dailyChecks]
+  );
 
   const examTs = new Date(profile.capExamDate).getTime();
   const daysLeft =
@@ -76,46 +75,130 @@ export default function DashboardPage() {
     return { ...sub, nodeCount: nodes.length, avg, masteredCount };
   });
 
+  const endOfTodayTs = nowTs !== null ? getEndOfLocalDayTs(new Date(nowTs)) : null;
+
   const dueMistakes = mistakes.filter(
-    (m) => !m.resolved && (nowTs === null || new Date(m.nextReviewAt).getTime() <= nowTs + 86400000)
+    (m) => !m.resolved && (endOfTodayTs === null || new Date(m.nextReviewAt).getTime() <= endOfTodayTs)
   );
 
-  // Recommend nodes sorted by lowest mastery score first
-  const recommendedNodes = [...ALL_KNOWLEDGE_NODES]
-    .filter((n) => (masteryMap[n.id]?.score ?? 0) < 80)
-    .sort((a, b) => (masteryMap[a.id]?.score ?? 0) - (masteryMap[b.id]?.score ?? 0))
-    .slice(0, 4);
+  // Concept nodes due for spaced-repetition review
+  const dueNodes = useMemo(() => {
+    if (nowTs === null) return [];
+    return Object.values(masteryMap)
+      .filter((m) => m.score > 0 && m.score < 100 && new Date(m.nextReviewAt).getTime() <= nowTs)
+      .sort((a, b) => new Date(a.nextReviewAt).getTime() - new Date(b.nextReviewAt).getTime())
+      .map((m) => getNodeById(m.nodeId))
+      .filter((n): n is KnowledgeNode => Boolean(n));
+  }, [masteryMap, nowTs]);
+
+  // Smart recommendation: recent exam weaknesses -> due SRS nodes -> grade-matched high-freq nodes, diverse across subjects
+  const recommendedNodes = useMemo(() => {
+    const candidates: KnowledgeNode[] = [];
+    const seenIds = new Set<string>();
+    const pushNode = (n: KnowledgeNode | undefined) => {
+      if (!n || seenIds.has(n.id)) return;
+      if ((masteryMap[n.id]?.score ?? 0) >= 80) return;
+      seenIds.add(n.id);
+      candidates.push(n);
+    };
+
+    // 1. Weak nodes from recent exam attempts
+    for (const attempt of examAttempts.slice(0, 5)) {
+      for (const nid of attempt.weakNodeIds) pushNode(getNodeById(nid));
+    }
+
+    // 2. Due spaced-repetition nodes
+    for (const n of dueNodes) pushNode(n);
+
+    // 3. Grade-matched unmastered high-frequency nodes
+    const gradePrefix = profile.grade;
+    const rest = [...ALL_KNOWLEDGE_NODES]
+      .filter((n) => (masteryMap[n.id]?.score ?? 0) < 80)
+      .sort((a, b) => {
+        const aGrade = a.semester.startsWith(gradePrefix) ? 0 : 1;
+        const bGrade = b.semester.startsWith(gradePrefix) ? 0 : 1;
+        if (aGrade !== bGrade) return aGrade - bGrade;
+        const freqScore = (f: string) => (f === "high" ? 0 : f === "medium" ? 1 : 2);
+        const fDiff = freqScore(a.capFrequency) - freqScore(b.capFrequency);
+        if (fDiff !== 0) return fDiff;
+        return (masteryMap[a.id]?.score ?? 0) - (masteryMap[b.id]?.score ?? 0);
+      });
+    for (const n of rest) pushNode(n);
+
+    // Enforce cross-subject diversity (at most 1 per subject on first pass)
+    const picked: KnowledgeNode[] = [];
+    const usedSubjects = new Set<SubjectId>();
+    for (const n of candidates) {
+      if (picked.length >= 4) break;
+      if (!usedSubjects.has(n.subjectId)) {
+        picked.push(n);
+        usedSubjects.add(n.subjectId);
+      }
+    }
+    for (const n of candidates) {
+      if (picked.length >= 4) break;
+      if (!picked.some((p) => p.id === n.id)) picked.push(n);
+    }
+    return picked;
+  }, [examAttempts, dueNodes, masteryMap, profile.grade]);
 
   const dailyPlanItems = [
     {
       id: "srs-mistakes",
       minutes: dueMistakes.length > 0 ? "8 分鐘" : "已完成",
+      autoDone: mistakes.length > 0 && dueMistakes.length === 0,
       title:
         dueMistakes.length > 0
           ? `清零 ${Math.min(dueMistakes.length, 5)} 題到期錯題（目前待複習 ${dueMistakes.length} 題）`
-          : "今日無到期錯題，保持良好複習節奏！",
+          : mistakes.length > 0
+          ? "今日到期錯題已全數清空，保持節奏！"
+          : "今日無到期錯題，可去做組實戰檢驗弱點",
       href: "/mistakes",
       cta: dueMistakes.length > 0 ? "立即複習錯題" : "查看錯題本",
     },
-    ...(recommendedNodes.slice(0, 2).map((n, i) => ({
+    ...recommendedNodes.slice(0, 2).map((n, i) => ({
       id: `weak-node-${i}`,
       minutes: "7 分鐘",
-      title: `打通弱點單元：${n.semester} ${n.unitTitle}（熟練度 ${masteryMap[n.id]?.score ?? 0}%）`,
+      autoDone: false,
+      title: `打通關鍵單元：${n.semester} ${n.unitTitle}（熟練度 ${masteryMap[n.id]?.score ?? 0}%）`,
       href: `/study?node=${n.id}`,
       cta: "進學習室",
-    }))),
+    })),
     {
       id: "daily-vocab",
       minutes: "8 分鐘",
+      autoDone: false,
       title: `快刷 20 個英文高頻單字或片語（已精熟 ${masteredVocabIds.length} / 5,000 字）`,
       href: "/vocab",
       cta: "背單字去",
     },
   ];
-  const dailyCompletedCount = dailyPlanItems.filter((it) => dailyDone[it.id]).length;
+  const dailyCompletedCount = dailyPlanItems.filter(
+    (it) => Boolean(dailyDone[it.id]) || it.autoDone
+  ).length;
 
   return (
     <div className="space-y-6">
+      {storageWarning && (
+        <div
+          role="alert"
+          className="flex items-start justify-between gap-3 rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-900"
+        >
+          <span className="flex items-start gap-2">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" aria-hidden="true" />
+            <span>{storageWarning}</span>
+          </span>
+          <button
+            type="button"
+            onClick={dismissStorageWarning}
+            aria-label="關閉空間警示"
+            className="rounded p-0.5 hover:bg-rose-100"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
       {/* Hero Banner */}
       <section className="rounded-2xl bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 p-6 text-white shadow-lg sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
@@ -203,7 +286,7 @@ export default function DashboardPage() {
                 今日 30 分鐘智慧讀書清單
               </h2>
               <p className="text-xs text-slate-500">
-                依據你的到期錯題、最低熟練度單元與單字進度自動排程
+                依國{profile.grade}年級進度、到期錯題、模考弱點與跨科均衡自動排程（隨備份同步）
               </p>
             </div>
           </div>
@@ -214,7 +297,7 @@ export default function DashboardPage() {
 
         <div className="mt-3.5 grid grid-cols-1 gap-2.5 md:grid-cols-2">
           {dailyPlanItems.map((item) => {
-            const checked = Boolean(dailyDone[item.id]);
+            const checked = Boolean(dailyDone[item.id]) || item.autoDone;
             return (
               <div
                 key={item.id}
@@ -227,7 +310,8 @@ export default function DashboardPage() {
                 <div className="flex min-w-0 items-start gap-2.5">
                   <button
                     type="button"
-                    onClick={() => toggleDailyTask(item.id)}
+                    disabled={!todayKey}
+                    onClick={() => todayKey && toggleDailyCheck(todayKey, item.id)}
                     aria-label={`標記「${item.title}」為${checked ? "未完成" : "已完成"}`}
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition ${
                       checked
@@ -247,6 +331,7 @@ export default function DashboardPage() {
                     </div>
                     <span className="mt-0.5 inline-block text-[11px] font-medium text-indigo-600">
                       ⏱️ {item.minutes}
+                      {item.autoDone && "・系統已自動確認完成"}
                     </span>
                   </div>
                 </div>
@@ -261,6 +346,35 @@ export default function DashboardPage() {
           })}
         </div>
       </section>
+
+      {/* Due Concept Review Strip (from masteryMap.nextReviewAt) */}
+      {dueNodes.length > 0 && (
+        <section className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-sm font-bold text-amber-950">
+              <Clock className="h-4 w-4 text-amber-600" aria-hidden="true" />
+              到期觀念複習提醒（共 {dueNodes.length} 個單元該溫習囉！）
+            </div>
+            <Link href="/map?view=graph" className="text-xs font-semibold text-amber-800 hover:underline">
+              看知識卡片 →
+            </Link>
+          </div>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {dueNodes.slice(0, 6).map((n) => (
+              <Link
+                key={n.id}
+                href={`/study?node=${n.id}`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-amber-950 hover:bg-amber-100"
+              >
+                <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold">
+                  {n.semester}
+                </span>
+                <MathText text={n.unitTitle} />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Six-subject Mastery Grid */}
       <section aria-labelledby="subjects-heading">
@@ -314,7 +428,7 @@ export default function DashboardPage() {
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Flame className="h-5 w-5 text-amber-500" aria-hidden="true" />
-              <h2 className="text-base font-bold text-slate-900">今日建議打通的關鍵段落</h2>
+              <h2 className="text-base font-bold text-slate-900">今日建議打通的關鍵段落（跨科推薦）</h2>
             </div>
             <span className="text-xs text-slate-500">點擊直接進入學習室與前置溯源</span>
           </div>
@@ -368,7 +482,7 @@ export default function DashboardPage() {
             <div className="rounded-xl bg-rose-50 p-3.5">
               <div className="text-xs font-semibold text-rose-800">智慧錯題本（SRS 遺忘曲線）</div>
               <div className="mt-1 text-2xl font-extrabold text-rose-700">
-                {dueMistakes.length} <span className="text-xs font-normal">題待複習</span>
+                {dueMistakes.length} <span className="text-xs font-normal">題今日到期</span>
               </div>
               <Link
                 href="/mistakes"

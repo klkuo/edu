@@ -1,16 +1,19 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
+  AlertCircle,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Headphones,
   Layers,
   List,
+  RefreshCw,
   RotateCcw,
   Shuffle,
   Sparkles,
+  Square,
   Volume2,
   Zap,
 } from "lucide-react";
@@ -18,6 +21,7 @@ import { VOCAB_LEVEL_META } from "@/data/vocab";
 import { PhrasesTab } from "@/components/vocab/PhrasesTab";
 import { WordListTab } from "@/components/vocab/WordListTab";
 import { useEdu } from "@/lib/storage";
+import { speakText, stopSpeaking } from "@/lib/tts";
 import type { VocabLevel } from "@/types/edu";
 
 interface CompactVocab {
@@ -32,6 +36,11 @@ interface CompactVocab {
   exZh?: string;
 }
 
+interface QuizSnapshot {
+  target: CompactVocab;
+  options: CompactVocab[];
+}
+
 type VocabTab = "flashcard" | "quiz" | "list" | "phrases";
 type QuizMode = "en_to_zh" | "audio_to_zh";
 
@@ -44,18 +53,50 @@ const LEVEL_TOTALS: Record<VocabLevel, number> = {
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const PAGE_SIZE = 50;
 
+function drawQuizQuestion(
+  pool: CompactVocab[],
+  seed: number,
+  prevTargetId?: string
+): QuizSnapshot | null {
+  if (pool.length < 4) return null;
+  let targetIdx = (seed * 37 + 13) % pool.length;
+  if (prevTargetId && pool.length > 1 && pool[targetIdx].id === prevTargetId) {
+    targetIdx = (targetIdx + 1) % pool.length;
+  }
+  const target = pool[targetIdx];
+  const distractors: CompactVocab[] = [];
+  let step = 1;
+  while (distractors.length < 3 && step < pool.length) {
+    const cand = pool[(targetIdx + step * 29) % pool.length];
+    if (cand.id !== target.id && cand.zh !== target.zh && !distractors.some((d) => d.id === cand.id)) {
+      distractors.push(cand);
+    }
+    step++;
+  }
+  const allOpts = [target, ...distractors].sort(
+    (a, b) =>
+      ((a.w.charCodeAt(0) * 7 + seed * 3) % 17) - ((b.w.charCodeAt(0) * 7 + seed * 3) % 17)
+  );
+  return { target, options: allOpts };
+}
+
 export default function VocabPage() {
   const { masteredVocabIds, toggleVocabMastered } = useEdu();
+  const masteredSet = useMemo(() => new Set(masteredVocabIds), [masteredVocabIds]);
+
   const [selectedLevel, setSelectedLevel] = useState<VocabLevel>("1200");
   const [cache, setCache] = useState<Partial<Record<VocabLevel, CompactVocab[]>>>({});
   const [failedLevels, setFailedLevels] = useState<Partial<Record<VocabLevel, boolean>>>({});
-  const loading = !cache[selectedLevel] && !failedLevels[selectedLevel];
+  const [retryToken, setRetryToken] = useState(0);
+  const failed = Boolean(failedLevels[selectedLevel]);
+  const loading = !cache[selectedLevel] && !failed;
 
   const [selectedLetter, setSelectedLetter] = useState<string>("ALL");
   const [onlyUnmastered, setOnlyUnmastered] = useState(false);
   const [onlyWithExample, setOnlyWithExample] = useState(false);
   const [search, setSearch] = useState("");
   const [activeTab, setActiveTab] = useState<VocabTab>("flashcard");
+  const [speaking, setSpeaking] = useState(false);
 
   // Flashcard state
   const [cardIndex, setCardIndex] = useState(0);
@@ -64,15 +105,16 @@ export default function VocabPage() {
   // List pagination state
   const [page, setPage] = useState(1);
 
-  // Quiz state
+  // Quiz state: lock current question snapshot so marking mastered won't swap mid-feedback!
   const [quizMode, setQuizMode] = useState<QuizMode>("en_to_zh");
   const [quizSeed, setQuizSeed] = useState(1);
+  const [lockedQuiz, setLockedQuiz] = useState<QuizSnapshot | null>(null);
   const [quizChosen, setQuizChosen] = useState<string | null>(null);
   const [quizStreak, setQuizStreak] = useState(0);
 
   // Lazy-load the selected level's JSON from /data/vocab-{level}.json (respecting basePath on GitHub Pages)
   useEffect(() => {
-    if (cache[selectedLevel]) {
+    if (cache[selectedLevel] || failedLevels[selectedLevel]) {
       return;
     }
     let cancelled = false;
@@ -95,13 +137,11 @@ export default function VocabPage() {
     return () => {
       cancelled = true;
     };
-  }, [selectedLevel, cache]);
+  }, [selectedLevel, cache, failedLevels, retryToken]);
 
   useEffect(() => {
     return () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      stopSpeaking();
     };
   }, []);
 
@@ -111,7 +151,7 @@ export default function VocabPage() {
     const q = search.trim().toLowerCase();
     return currentPool.filter((v) => {
       if (selectedLetter !== "ALL" && !v.w.toUpperCase().startsWith(selectedLetter)) return false;
-      if (onlyUnmastered && masteredVocabIds.includes(v.id)) return false;
+      if (onlyUnmastered && masteredSet.has(v.id)) return false;
       if (onlyWithExample && !v.exEn) return false;
       if (q) {
         return (
@@ -122,7 +162,7 @@ export default function VocabPage() {
       }
       return true;
     });
-  }, [currentPool, selectedLetter, onlyUnmastered, onlyWithExample, masteredVocabIds, search]);
+  }, [currentPool, selectedLetter, onlyUnmastered, onlyWithExample, masteredSet, search]);
 
   const safeIndex = filteredVocab.length > 0 ? cardIndex % filteredVocab.length : 0;
   const currentCard: CompactVocab | undefined = filteredVocab[safeIndex];
@@ -134,38 +174,32 @@ export default function VocabPage() {
     return filteredVocab.slice(start, start + PAGE_SIZE);
   }, [filteredVocab, safePage]);
 
-  const speak = (text: string, rate = 0.9) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
-    u.rate = rate;
-    window.speechSynthesis.speak(u);
-  };
+  const speak = useCallback((text: string, rate = 0.9) => {
+    setSpeaking(true);
+    speakText(text, rate, () => setSpeaking(false));
+  }, []);
 
-  // 4-choice quiz question from active pool
+  const handleStopSpeaking = useCallback(() => {
+    stopSpeaking();
+    setSpeaking(false);
+  }, []);
+
+  const resetQuizView = useCallback(() => {
+    setLockedQuiz(null);
+    setQuizChosen(null);
+    setQuizSeed((s) => s + 1);
+  }, []);
+
+  // Derive active quiz question: use lockedQuiz if present (prevents instant-swap bug on answer!)
   const quizQuestion = useMemo(() => {
+    if (lockedQuiz) return lockedQuiz;
     const pool = filteredVocab.length >= 4 ? filteredVocab : currentPool;
-    if (pool.length < 4) return null;
-    const targetIdx = (quizSeed * 37 + 13) % pool.length;
-    const target = pool[targetIdx];
-    const distractors: CompactVocab[] = [];
-    let step = 1;
-    while (distractors.length < 3 && step < pool.length) {
-      const cand = pool[(targetIdx + step * 29) % pool.length];
-      if (cand.id !== target.id && cand.zh !== target.zh && !distractors.some((d) => d.id === cand.id)) {
-        distractors.push(cand);
-      }
-      step++;
-    }
-    const allOpts = [target, ...distractors].sort(
-      (a, b) => ((a.w.charCodeAt(0) * 7 + quizSeed * 3) % 17) - ((b.w.charCodeAt(0) * 7 + quizSeed * 3) % 17)
-    );
-    return { target, options: allOpts };
-  }, [filteredVocab, currentPool, quizSeed]);
+    return drawQuizQuestion(pool, quizSeed);
+  }, [lockedQuiz, filteredVocab, currentPool, quizSeed]);
 
   const handleQuizAnswer = (optId: string) => {
     if (!quizQuestion || quizChosen) return;
+    setLockedQuiz(quizQuestion);
     setQuizChosen(optId);
     if (optId === quizQuestion.target.id) {
       setQuizStreak((s) => s + 1);
@@ -176,8 +210,12 @@ export default function VocabPage() {
   };
 
   const nextQuiz = () => {
+    const pool = filteredVocab.length >= 4 ? filteredVocab : currentPool;
+    const nextSeed = quizSeed + 1;
+    const prevId = quizQuestion?.target.id;
+    setQuizSeed(nextSeed);
     setQuizChosen(null);
-    setQuizSeed((s) => s + 1);
+    setLockedQuiz(drawQuizQuestion(pool, nextSeed, prevId));
   };
 
   const randomCard = () => {
@@ -185,6 +223,48 @@ export default function VocabPage() {
     const next = Math.floor(Math.random() * filteredVocab.length);
     setCardIndex(next);
     setFlipped(false);
+  };
+
+  // Keyboard shortcuts for flashcards (Space=flip, Left/Right=nav, 1=review, 2=mastered, S=speak)
+  useEffect(() => {
+    if (activeTab !== "flashcard" || !currentCard) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(target.tagName)) {
+        return;
+      }
+      if (e.key === " ") {
+        e.preventDefault();
+        setFlipped((f) => !f);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setCardIndex((i) => (i - 1 + filteredVocab.length) % filteredVocab.length);
+        setFlipped(false);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setCardIndex((i) => (i + 1) % filteredVocab.length);
+        setFlipped(false);
+      } else if (e.key === "1") {
+        toggleVocabMastered(currentCard.id, false);
+        setCardIndex((i) => (i + 1) % filteredVocab.length);
+        setFlipped(false);
+      } else if (e.key === "2") {
+        toggleVocabMastered(currentCard.id, true);
+        if (!onlyUnmastered) {
+          setCardIndex((i) => (i + 1) % filteredVocab.length);
+        }
+        setFlipped(false);
+      } else if (e.key.toLowerCase() === "s") {
+        speak(currentCard.w.split("/")[0], 0.85);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeTab, currentCard, filteredVocab.length, onlyUnmastered, speak, toggleVocabMastered]);
+
+  const handleRetryLoad = () => {
+    setFailedLevels((prev) => ({ ...prev, [selectedLevel]: false }));
+    setRetryToken((t) => t + 1);
   };
 
   return (
@@ -195,23 +275,35 @@ export default function VocabPage() {
             英語完整分級單字館（1200 / 3000 / 5000 字・共 5,000 字）
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            整合大考中心 108 課綱完整分級詞彙表（含 IPA 音標、詞性、繁中釋義與會考精選例句），支援 A–Z 快選、翻卡、聽音測驗與分頁清單。
+            整合大考中心 108 課綱完整分級詞彙表（含 IPA 音標、詞性、繁中釋義；1200 核心字 100% 附搭配詞與例句），支援 A–Z 快選、翻卡快捷鍵、聽音測驗與分頁清單。
           </p>
         </div>
-        <input
-          type="search"
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            setCardIndex(0);
-            setPage(1);
-            setFlipped(false);
-            setQuizChosen(null);
-          }}
-          placeholder="搜尋英文單字或中文意思…"
-          aria-label="搜尋單字"
-          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm sm:w-72"
-        />
+        <div className="flex items-center gap-2">
+          {speaking && (
+            <button
+              type="button"
+              onClick={handleStopSpeaking}
+              className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+            >
+              <Square className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+              停止朗讀
+            </button>
+          )}
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCardIndex(0);
+              setPage(1);
+              setFlipped(false);
+              resetQuizView();
+            }}
+            placeholder="搜尋英文單字或中文意思…"
+            aria-label="搜尋單字"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm sm:w-72"
+          />
+        </div>
       </div>
 
       {/* Level Summary Cards */}
@@ -233,7 +325,7 @@ export default function VocabPage() {
                 setCardIndex(0);
                 setPage(1);
                 setFlipped(false);
-                setQuizChosen(null);
+                resetQuizView();
               }}
               className={`rounded-2xl border p-4 text-left transition ${
                 active
@@ -291,82 +383,102 @@ export default function VocabPage() {
 
         {/* A-Z Quick Filter + Checkboxes */}
         {activeTab !== "phrases" && (
-        <div className="space-y-3 border-b border-slate-100 bg-slate-50/70 px-5 py-3">
-          <div className="flex flex-wrap items-center gap-1 text-xs">
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedLetter("ALL");
-                setCardIndex(0);
-                setPage(1);
-                setFlipped(false);
-                setQuizChosen(null);
-              }}
-              className={`rounded-md px-2 py-1 font-bold ${
-                selectedLetter === "ALL" ? "bg-slate-900 text-white" : "bg-white text-slate-700 border border-slate-200"
-              }`}
-            >
-              全部 A–Z
-            </button>
-            {ALPHABET.map((ch) => (
+          <div className="space-y-3 border-b border-slate-100 bg-slate-50/70 px-5 py-3">
+            <div className="flex flex-wrap items-center gap-1 text-xs">
               <button
-                key={ch}
                 type="button"
                 onClick={() => {
-                  setSelectedLetter(ch);
+                  setSelectedLetter("ALL");
                   setCardIndex(0);
                   setPage(1);
                   setFlipped(false);
-                  setQuizChosen(null);
+                  resetQuizView();
                 }}
-                className={`w-7 rounded-md py-1 text-center font-semibold ${
-                  selectedLetter === ch
-                    ? "bg-blue-600 text-white"
-                    : "bg-white text-slate-700 border border-slate-200 hover:bg-blue-50"
+                className={`rounded-md px-2 py-1 font-bold ${
+                  selectedLetter === "ALL"
+                    ? "bg-slate-900 text-white"
+                    : "border border-slate-200 bg-white text-slate-700"
                 }`}
               >
-                {ch}
+                全部 A–Z
               </button>
-            ))}
-          </div>
+              {ALPHABET.map((ch) => (
+                <button
+                  key={ch}
+                  type="button"
+                  onClick={() => {
+                    setSelectedLetter(ch);
+                    setCardIndex(0);
+                    setPage(1);
+                    setFlipped(false);
+                    resetQuizView();
+                  }}
+                  className={`w-7 rounded-md py-1 text-center font-semibold ${
+                    selectedLetter === ch
+                      ? "bg-blue-600 text-white"
+                      : "border border-slate-200 bg-white text-slate-700 hover:bg-blue-50"
+                  }`}
+                >
+                  {ch}
+                </button>
+              ))}
+            </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-700">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium">
-              <input
-                type="checkbox"
-                checked={onlyUnmastered}
-                onChange={(e) => {
-                  setOnlyUnmastered(e.target.checked);
-                  setCardIndex(0);
-                  setPage(1);
-                  setFlipped(false);
-                  setQuizChosen(null);
-                }}
-                className="rounded border-slate-300"
-              />
-              只看尚未精熟
-            </label>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium">
-              <input
-                type="checkbox"
-                checked={onlyWithExample}
-                onChange={(e) => {
-                  setOnlyWithExample(e.target.checked);
-                  setCardIndex(0);
-                  setPage(1);
-                  setFlipped(false);
-                  setQuizChosen(null);
-                }}
-                className="rounded border-slate-300"
-              />
-              只看精選會考例句字
-            </label>
+            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-700">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium">
+                <input
+                  type="checkbox"
+                  checked={onlyUnmastered}
+                  onChange={(e) => {
+                    setOnlyUnmastered(e.target.checked);
+                    setCardIndex(0);
+                    setPage(1);
+                    setFlipped(false);
+                    resetQuizView();
+                  }}
+                  className="rounded border-slate-300"
+                />
+                只看尚未精熟
+              </label>
+              <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium">
+                <input
+                  type="checkbox"
+                  checked={onlyWithExample}
+                  onChange={(e) => {
+                    setOnlyWithExample(e.target.checked);
+                    setCardIndex(0);
+                    setPage(1);
+                    setFlipped(false);
+                    resetQuizView();
+                  }}
+                  className="rounded border-slate-300"
+                />
+                只看精選會考例句字
+              </label>
+            </div>
           </div>
-        </div>
         )}
 
         <div className="p-5 sm:p-6">
-          {loading ? (
+          {failed ? (
+            <div className="rounded-xl border border-rose-200 bg-rose-50 p-8 text-center">
+              <AlertCircle className="mx-auto h-8 w-8 text-rose-600" aria-hidden="true" />
+              <p className="mt-2 text-sm font-bold text-rose-900">
+                無法載入 {VOCAB_LEVEL_META[selectedLevel].label} 字庫
+              </p>
+              <p className="mt-1 text-xs text-rose-700">
+                請檢查網路連線後點擊下方按鈕重新載入。
+              </p>
+              <button
+                type="button"
+                onClick={handleRetryLoad}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700"
+              >
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                重新載入
+              </button>
+            </div>
+          ) : loading ? (
             <div className="py-12 text-center text-sm text-slate-500">
               正在載入 {VOCAB_LEVEL_META[selectedLevel].label} 完整字庫…
             </div>
@@ -522,6 +634,14 @@ export default function VocabPage() {
                         <ChevronRight className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
+
+                    <p className="hidden text-center text-[11px] text-slate-400 sm:block">
+                      ⌨️ 快捷鍵：<kbd className="rounded bg-slate-100 px-1.5 py-0.5 font-mono">Space</kbd> 翻面・
+                      <kbd className="rounded bg-slate-100 px-1.5 py-0.5 font-mono">←/→</kbd> 換字・
+                      <kbd className="rounded bg-slate-100 px-1.5 py-0.5 font-mono">1</kbd> 再複習・
+                      <kbd className="rounded bg-slate-100 px-1.5 py-0.5 font-mono">2</kbd> 記住了・
+                      <kbd className="rounded bg-slate-100 px-1.5 py-0.5 font-mono">S</kbd> 朗讀
+                    </p>
                   </div>
                 )}
               </div>
@@ -649,7 +769,7 @@ export default function VocabPage() {
                   safePage={safePage}
                   totalPages={totalPages}
                   pageSize={PAGE_SIZE}
-                  masteredVocabIds={masteredVocabIds}
+                  masteredSet={masteredSet}
                   onPrevPage={() => setPage((p) => Math.max(1, p - 1))}
                   onNextPage={() => setPage((p) => Math.min(totalPages, p + 1))}
                   onSpeak={speak}

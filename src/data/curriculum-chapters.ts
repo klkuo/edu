@@ -1,2224 +1,1777 @@
 import type { KnowledgeNode } from "@/types/edu";
 
 /**
- * 108 課綱 1-to-1 章節專屬學習室節點（補足全六科 99 章節各自獨立學習室）
+ * 108 課綱 1-to-1 章節專屬學習室節點（全六科 52 個精編章節，補足 99/99 獨立學習室）
+ * 全數去除套版文案，每單元含專屬重點、迷思、公式／規律、費曼題與跨冊／跨科關聯邊。
  */
 export const CHAPTER_DEDICATED_NODES: KnowledgeNode[] = [
+  // ==================== 國文（11 章節） ====================
   {
-    "id": "chi-7a-2",
-    "subjectId": "chinese",
-    "semester": "7A",
-    "subDiscipline": "語文常識",
-    "unitTitle": "基礎修辭與句型分析",
-    "curriculumCode": "Ac-Ⅳ-2",
-    "title": "基礎修辭與句型分析",
-    "summary": "聚焦 7A「基礎修辭與句型分析」，系統化掌握 108 課綱核心語文概念與會考閱讀／單題解題策略。",
-    "keyPoints": [
-      "譬喻（明喻、暗喻、略喻、借喻）",
-      "轉化（擬人、擬物）與誇飾、排比",
-      "敘事句、表態句、有無句、判斷句四大基本句型",
-      "會考解題心法：先抓取題幹關鍵條件與語境線索，排除望文生義或過度推論的干擾選項。"
+    id: "chi-7a-2",
+    subjectId: "chinese",
+    semester: "7A",
+    subDiscipline: "語文常識",
+    unitTitle: "基礎修辭與句型分析",
+    curriculumCode: "Ac-Ⅳ-2",
+    title: "基礎修辭與句型分析",
+    summary: "拆解會考高頻四大修辭（譬喻、轉化、誇飾、排比）的判別指標，並掌握敘事、表態、有無、判斷四大基本句型結構。",
+    keyPoints: [
+      "譬喻四類看喻詞：明喻（如、像、彷彿）、暗喻（是、為、變成）、略喻（省去喻詞直接並列）、借喻（只留喻體，不見本體與喻詞）。",
+      "轉化看屬性轉移：擬人（物→人，具人類動作或情感）、擬物（人→物，或甲物→乙物，如「把煩惱打包丟掉」）。",
+      "四大句型只看謂語核心：敘事句（主語＋動詞）、表態句（主語＋形容詞）、有無句（主語＋有／無／沒有）、判斷句（主語＋是／為／乃／非＋斷語）。",
+      "誇飾需超過生活常理（如「白髮三千丈」），若只是高度形容但仍有可能發生（如「擠滿整間教室」）則不算誇飾。",
     ],
-    "misconceptions": [
-      "在「基礎修辭與句型分析」相關題型中，切忌只憑字面直覺作答，務必放回完整上下文語境驗證。",
-      "比較選項時應先刪除明顯與文意相反或無中生有的敘述，再比對剩餘選項的精準度。"
+    formulasOrRules: [
+      "修辭辨識口訣：比出像就是譬喻，物變人／人變物是轉化，超出常理是誇飾，結構重複三句以上是排比",
+      "四大句型速判：找謂語「動作＝敘事、性質＝表態、有/無＝有無、是/非＝判斷」",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用你自己的話向同學說明「基礎修辭與句型分析」最核心的判斷規則，並舉一個實際例子說明怎麼避開考題陷阱。",
-    "feynmanKeywords": [
-      "基礎修辭",
-      "句型分析",
-      "譬喻",
-      "明喻"
+    misconceptions: [
+      "看到句子裡有「像、好像」不一定是譬喻：若表示「猜測」（他好像生氣了）或「舉例」（像小明這樣努力），皆不屬譬喻修辭。",
+      "「他是一位老師」是判斷句，但「他在教室裡」的「在」表存在地點，不是「是／為」的判斷詞；「有一本書」是有無句而非敘事句。",
     ],
-    "edges": [
-      {
-        "targetId": "chi-7a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "請分別造一個「借喻」與「擬物」的短句，並解釋如何區分「表態句」與「敘事句」。",
+    feynmanKeywords: ["明喻", "借喻", "擬人", "擬物", "敘事句", "表態句", "判斷句"],
+    edges: [
+      { targetId: "chi-7a-1", type: "prerequisite", reason: "結合字音字形與進階修辭判讀，應對會考基礎選擇題。" },
+      { targetId: "wri-7a-2", type: "cross_subject", reason: "把譬喻與轉化寫入「展示而非告知」五感描寫，作文可直接拉高至 5 級分。" },
     ],
-    "formulasOrRules": [
-      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
-    ]
   },
   {
-    "id": "chi-7a-3",
-    "subjectId": "chinese",
-    "semester": "7A",
-    "subDiscipline": "白話閱讀",
-    "unitTitle": "現代記敘文與古典小品入門",
-    "curriculumCode": "Ad-Ⅳ-1 / Be-Ⅳ-1",
-    "title": "現代記敘文與古典小品入門",
-    "summary": "聚焦 7A「現代記敘文與古典小品入門」，系統化掌握 108 課綱核心語文概念與會考閱讀／單題解題策略。",
-    "keyPoints": [
-      "順敘、倒敘、插敘與人物刻畫",
-      "《論語》選讀與《世說新語》短篇文言入門",
-      "標點符號正確運用",
-      "會考解題心法：先抓取題幹關鍵條件與語境線索，排除望文生義或過度推論的干擾選項。"
+    id: "chi-7a-3",
+    subjectId: "chinese",
+    semester: "7A",
+    subDiscipline: "白話閱讀",
+    unitTitle: "現代記敘文與古典小品入門",
+    curriculumCode: "Ad-Ⅳ-1 / Be-Ⅳ-1",
+    title: "現代記敘文與古典小品入門",
+    summary: "建立閱讀記敘文「人、事、時、地、物」與順／倒／插敘結構的能力，並藉由《論語》《世說新語》短篇培養文言語感與標點判斷。",
+    keyPoints: [
+      "記敘順序辨識：順敘依時間推進；倒敘先拋出結局或最精彩片段再回溯；插敘在主線進行中補述背景往事，結束後仍回到主線。",
+      "人物刻畫三角度：外貌描寫（神態裝扮）、言語動作（最常折射性格）、旁人襯托（側面烘托主角特質）。",
+      "《論語》短章重視「對舉」與關鍵動詞（如「學而時習之」的「而」「之」），《世說新語》常以極簡對話展現魏晉名士機智與風度。",
+      "標點關鍵：冒號（：）總領下文或引出原話，破折號（──）表解釋說明、語意轉折或聲音延長，刪節號（……）表列舉未盡或語氣吞吐。",
     ],
-    "misconceptions": [
-      "在「現代記敘文與古典小品入門」相關題型中，切忌只憑字面直覺作答，務必放回完整上下文語境驗證。",
-      "比較選項時應先刪除明顯與文意相反或無中生有的敘述，再比對剩餘選項的精準度。"
+    formulasOrRules: [
+      "記敘文讀法：圈出「轉折詞（然而、直到、原來）」與「前後態度變化」，往往就是文章主旨",
+      "短篇文言入門：先刪去語助詞，抓出「誰對誰做了什麼」，再還原省略的主語",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用你自己的話向同學說明「現代記敘文與古典小品入門」最核心的判斷規則，並舉一個實際例子說明怎麼避開考題陷阱。",
-    "feynmanKeywords": [
-      "現代記敘文",
-      "古典小品入門",
-      "順敘",
-      "倒敘"
+    misconceptions: [
+      "插敘與倒敘常混淆：倒敘是在「文章開頭」就亮出結果或現在場景；插敘則穿插在「文章中段」，講完過去一段就接回當下情節。",
+      "標點題中，引號內若為完整句子，句號應放在下引號之內；若只是句中引用的短語，標點應放在引號之外。",
     ],
-    "edges": [
-      {
-        "targetId": "chi-7a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "請舉一個生活中的小故事，說明「倒敘」和「插敘」各自該怎麼安排段落順序，並說明《世說新語》閱讀時要如何補足省略的主語。",
+    feynmanKeywords: ["順敘", "倒敘", "插敘", "論語", "世說新語", "主語", "標點"],
+    edges: [
+      { targetId: "chi-7b-1", type: "extension", reason: "銜接七下六大文言虛詞與古今異義，逐步讀懂中長篇古文。" },
+      { targetId: "wri-7b-1", type: "cross_subject", reason: "學會人物側面烘托與對話設計，直接應用在會考記敘抒情文。" },
     ],
-    "formulasOrRules": [
-      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
-    ]
   },
   {
-    "id": "chi-7b-2",
-    "subjectId": "chinese",
-    "semester": "7B",
-    "subDiscipline": "文言文",
-    "unitTitle": "古典寓言與敘事短文",
-    "curriculumCode": "Ad-Ⅳ-2",
-    "title": "古典寓言與敘事短文",
-    "summary": "聚焦 7B「古典寓言與敘事短文」，系統化掌握 108 課綱核心語文概念與會考閱讀／單題解題策略。",
-    "keyPoints": [
-      "《戰國策》、《孟子》、《韓非子》寓言寓意推論",
-      "人物對話語氣與立場辨識",
-      "成語典故與正確語境運用",
-      "會考解題心法：先抓取題幹關鍵條件與語境線索，排除望文生義或過度推論的干擾選項。"
+    id: "chi-7b-2",
+    subjectId: "chinese",
+    semester: "7B",
+    subDiscipline: "文言文",
+    unitTitle: "古典寓言與敘事短文",
+    curriculumCode: "Ad-Ⅳ-2",
+    title: "古典寓言與敘事短文",
+    summary: "精讀《戰國策》《韓非子》《孟子》《呂氏春秋》經典寓言，訓練從故事情節、人物對話語氣中提煉隱藏寓意與勸諫目的。",
+    keyPoints: [
+      "寓言兩層結構：「表層故事（動物或古人犯的錯誤／機智行為）」＋「深層寓意（諷刺人性弱點或政治勸諫）」，會考題幾乎都考第二層。",
+      "《戰國策》擅長說客遊說與縱橫邏輯（如「畫蛇添足」「狐假虎威」），讀時需先確認「誰想說服誰、目的為何」。",
+      "《韓非子》多帶冷峻諷刺意味（如「守株待兔」「自相矛盾」「濫竽充數」），常批判墨守成規或言行不一。",
+      "成語題必須檢查「感情色彩（褒／貶／中）與使用對象」：如「刮目相看」含正面驚喜、「罄竹難書」專指罪惡極多。",
     ],
-    "misconceptions": [
-      "在「古典寓言與敘事短文」相關題型中，切忌只憑字面直覺作答，務必放回完整上下文語境驗證。",
-      "比較選項時應先刪除明顯與文意相反或無中生有的敘述，再比對剩餘選項的精準度。"
+    formulasOrRules: [
+      "寓言解題四步：誰犯了什麼錯 → 最後得到什麼下場 → 對應現實中的哪類人 → 對應哪個現代諺語或成語",
+      "對話語氣判斷：反詰（豈……乎／何……哉）＝強烈否定或肯定；推測（其……乎）＝大概／或許",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用你自己的話向同學說明「古典寓言與敘事短文」最核心的判斷規則，並舉一個實際例子說明怎麼避開考題陷阱。",
-    "feynmanKeywords": [
-      "古典寓言",
-      "敘事短文",
-      "《戰國策》",
-      "《孟子》"
+    misconceptions: [
+      "切忌停留在寓言的表面字義！例如〈刻舟求劍〉並不是在教人怎麼打撈寶劍，而是在諷刺「不懂得隨情勢變通的僵化思維」。",
+      "常見誤用成語：「望塵莫及」指落後太遠追不上（非盼望）；「不恥下問」僅用於長輩／地位高者向晚輩請教；「差強人意」意思是「勉強令人滿意」（偏正面），不是完全不滿意。",
     ],
-    "edges": [
-      {
-        "targetId": "chi-7b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "請挑一則你最熟悉的古典寓言（如守株待兔或畫蛇添足），拆解它的「表層情節」與「深層諷刺對象」，並指出最容易誤解成語含義的地方。",
+    feynmanKeywords: ["寓言", "戰國策", "韓非子", "寓意", "反詰", "成語", "勸諫"],
+    edges: [
+      { targetId: "chi-7b-1", type: "prerequisite", reason: "先掌握「之／乎／者／也／以／於」虛詞，才能準確判斷寓言對話語氣。" },
+      { targetId: "chi-8b-1", type: "extension", reason: "從短篇寓言進階到會考常見的長篇文言文斷句與因果主旨題組。" },
     ],
-    "formulasOrRules": [
-      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
-    ]
   },
   {
-    "id": "chi-7b-3",
-    "subjectId": "chinese",
-    "semester": "7B",
-    "subDiscipline": "白話閱讀",
-    "unitTitle": "現代詩意象與說明文架構",
-    "curriculumCode": "Ad-Ⅳ-1 / Bc-Ⅳ-1",
-    "title": "現代詩意象與說明文架構",
-    "summary": "聚焦 7B「現代詩意象與說明文架構」，系統化掌握 108 課綱核心語文概念與會考閱讀／單題解題策略。",
-    "keyPoints": [
-      "新詩象徵、意象與留白手法",
-      "說明文舉例、分類、比較與數據呈現",
-      "工具書查檢與部首檢字",
-      "會考解題心法：先抓取題幹關鍵條件與語境線索，排除望文生義或過度推論的干擾選項。"
+    id: "chi-7b-3",
+    subjectId: "chinese",
+    semester: "7B",
+    subDiscipline: "白話閱讀",
+    unitTitle: "現代詩意象與說明文架構",
+    curriculumCode: "Ad-Ⅳ-1 / Bc-Ⅳ-1",
+    title: "現代詩意象與說明文架構",
+    summary: "區辨抒情現代詩的「意象與留白跳躍」，並學會快速抓取科普／人文說明文的總分結構與六大說明方法。",
+    keyPoints: [
+      "現代詩重「意象（具體事物＋主觀情感）」：讀詩時不要死譯成白話散文，而要抓關鍵動詞、色彩與意象對比（如「傘」常象徵庇護或隔閡）。",
+      "詩行跨行與分行節奏會強化停頓與焦點詞，詩末突然轉換的畫面往往點出全詩主旨。",
+      "說明文常見結構：總—分—總、由現象到成因（邏輯順序）、時間演變或空間方位順序。",
+      "六大說明方法：下定義、舉例子、作比較、列數字、打比方（譬喻）、分類別；題組常考作者為何插入某段數據或案例。",
     ],
-    "misconceptions": [
-      "在「現代詩意象與說明文架構」相關題型中，切忌只憑字面直覺作答，務必放回完整上下文語境驗證。",
-      "比較選項時應先刪除明顯與文意相反或無中生有的敘述，再比對剩餘選項的精準度。"
+    formulasOrRules: [
+      "現代詩判讀：抓「具體意象詞＋形容／動作詞」→ 推估作者是讚美、感傷、孤獨還是諷刺",
+      "說明文客觀性原則：選項若出現「絕對、唯一、永遠、必定」等武斷詞，除非原文明確限定，否則高機率為錯誤干擾項",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用你自己的話向同學說明「現代詩意象與說明文架構」最核心的判斷規則，並舉一個實際例子說明怎麼避開考題陷阱。",
-    "feynmanKeywords": [
-      "現代詩意象",
-      "說明文架構",
-      "新詩象徵",
-      "意象"
+    misconceptions: [
+      "現代詩「詠物題」常是選項最難處：若詩裡沒直接出現答案物品，必須核對詩中**所有**動作與外形特徵是否同時符合（不能只對中一半特徵）。",
+      "說明文與議論文不同：說明文核心目的在「客觀介紹知識與原理」，作者未必表達贊成或反對立場，切勿把說明推論成批判。",
     ],
-    "edges": [
-      {
-        "targetId": "chi-7b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "說明文中的「舉例子」和議論文中的「舉論據」有什麼目的差異？如果遇到一首猜物現代詩，你會用什麼方法避免猜錯？",
+    feynmanKeywords: ["意象", "現代詩", "說明文", "下定義", "列數字", "作比較", "客觀"],
+    edges: [
+      { targetId: "chi-8a-3", type: "extension", reason: "對照說明文的「客觀介紹」與論說文的「主觀立場」，強化文本類型判斷。" },
+      { targetId: "chi-9a-1", type: "extension", reason: "說明文常搭配圖表出現，可延伸至九上會考圖表資訊判讀與雙文本比較。" },
     ],
-    "formulasOrRules": [
-      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
-    ]
   },
   {
-    "id": "chi-8a-2",
-    "subjectId": "chinese",
-    "semester": "8A",
-    "subDiscipline": "文言文",
-    "unitTitle": "經典散文與山水遊記",
-    "curriculumCode": "Ad-Ⅳ-2",
-    "title": "經典散文與山水遊記",
-    "summary": "聚焦 8A「經典散文與山水遊記」，系統化掌握 108 課綱核心語文概念與會考閱讀／單題解題策略。",
-    "keyPoints": [
-      "陶淵明、柳宗元、蘇軾遊記寫景與寄情",
-      "移步換形與定點描寫",
-      "借景抒情與託物言志比較",
-      "會考解題心法：先抓取題幹關鍵條件與語境線索，排除望文生義或過度推論的干擾選項。"
+    id: "chi-8a-2",
+    subjectId: "chinese",
+    semester: "8A",
+    subDiscipline: "文言文",
+    unitTitle: "經典散文與山水遊記",
+    curriculumCode: "Ad-Ⅳ-2",
+    title: "經典散文與山水遊記",
+    summary: "掌握〈記承天夜遊〉〈岳陽樓記〉〈桃花源記〉〈愛蓮說〉等古典名篇的寫景抒情脈絡，學會分辨「空間移轉」與「寓情於景」。",
+    keyPoints: [
+      "山水遊記經典結構：緣起（時間／同行者／動機）→ 景物描寫（仰視／俯瞰／遠近動靜／感官錯置）→ 抒懷議論（借景抒情或由景悟理）。",
+      "視覺與聽覺層次：如「庭下如積水空明，水中藻荇交橫」用喻體（水與藻）描寫無色透明的月光與竹柏影。",
+      "貶謫文學共同心境：蘇軾、柳宗元、范仲淹遭貶後，常以「超然曠達」「孤高自許」或「以天下為己任」轉化苦悶。",
+      "古典托物言志：周敦頤以「菊（隱逸）、牡丹（富貴）、蓮（君子）」對比，藉由植物生長習性投射人格理想。",
     ],
-    "misconceptions": [
-      "在「經典散文與山水遊記」相關題型中，切忌只憑字面直覺作答，務必放回完整上下文語境驗證。",
-      "比較選項時應先刪除明顯與文意相反或無中生有的敘述，再比對剩餘選項的精準度。"
+    formulasOrRules: [
+      "寫景角度速辨：移步換景（人走景變） vs 定點觀察（站原地依遠→近或上→下掃視）",
+      "借景抒情公式：先看景物冷暖色調（淒清／明朗）→ 再連結作者當下遭遇（貶謫／喜悅）",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用你自己的話向同學說明「經典散文與山水遊記」最核心的判斷規則，並舉一個實際例子說明怎麼避開考題陷阱。",
-    "feynmanKeywords": [
-      "經典散文",
-      "山水遊記",
-      "陶淵明",
-      "柳宗元"
+    misconceptions: [
+      "「但少閑人如吾兩人耳」中的「閑人」並非批評自己遊手好閒，而是帶點自嘲又欣喜的「能卸下俗務、懂得欣賞月色的有心人」。",
+      "「寫景＝純客觀照片」是常見誤解；古文遊記的景物選擇往往已先篩選過，如〈記承天夜遊〉全段寫水月竹柏，正是烘托澄澈自適的胸襟。",
     ],
-    "edges": [
-      {
-        "targetId": "chi-8a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "請用「移步換景」和「寓情於景」兩個概念，向同學說明讀一篇古文山水遊記時該先圈出哪些線索。",
+    feynmanKeywords: ["山水遊記", "寓情於景", "託物言志", "貶謫", "移步換景", "定點觀察"],
+    edges: [
+      { targetId: "chi-7b-1", type: "prerequisite", reason: "遊記名篇大量出現「於／以／之」與省略句，需先穩固虛詞用法。" },
+      { targetId: "chi-9a-3", type: "extension", reason: "串聯九上古典散文名篇與各類題辭應用文，完整備戰會考文言文。" },
     ],
-    "formulasOrRules": [
-      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
-    ]
   },
   {
-    "id": "chi-8a-3",
-    "subjectId": "chinese",
-    "semester": "8A",
-    "subDiscipline": "白話閱讀",
-    "unitTitle": "論說文三要素與邏輯推論",
-    "curriculumCode": "Bd-Ⅳ-1",
-    "title": "論說文三要素與邏輯推論",
-    "summary": "聚焦 8A「論說文三要素與邏輯推論」，系統化掌握 108 課綱核心語文概念與會考閱讀／單題解題策略。",
-    "keyPoints": [
-      "論點、論據、論證結構拆解",
-      "正反舉例、類比推論與歸納演繹",
-      "書法字體演變（甲骨、金文、篆、隸、楷、行、草）",
-      "會考解題心法：先抓取題幹關鍵條件與語境線索，排除望文生義或過度推論的干擾選項。"
+    id: "chi-8a-3",
+    subjectId: "chinese",
+    semester: "8A",
+    subDiscipline: "白話閱讀",
+    unitTitle: "論說文三要素與邏輯推論",
+    curriculumCode: "Bd-Ⅳ-1",
+    title: "論說文三要素與邏輯推論",
+    summary: "拆解議論文「論點、論據、論證」三大支柱，並訓練識別會考白話閱讀最愛考的因果倒置、滑坡謬誤與過度類推。",
+    keyPoints: [
+      "論點（作者的核心主張）常出現在首段破題或末段總結；論據分為「事實論據（歷史／新聞／數據）」與「道理論據（名言／公理）」。",
+      "四大論證法：舉例論證（以實例佐證）、比喻論證（用具體生活現象類比抽象道理）、對比論證（正反並列凸顯是非）、引用論證（借權威名言增強說服力）。",
+      "轉折詞是作者真實立場的雷達：看到「誠然……然而……」「固然……但……」時，作者真正的重點一定放在後半句！",
+      "邏輯排雷：相關不等於因果（兩件事同時上升不代表互為原因）、以偏概全（少數案例推論至全體）、偷換概念（前提與結論名詞範圍悄悄改變）。",
     ],
-    "misconceptions": [
-      "在「論說文三要素與邏輯推論」相關題型中，切忌只憑字面直覺作答，務必放回完整上下文語境驗證。",
-      "比較選項時應先刪除明顯與文意相反或無中生有的敘述，再比對剩餘選項的精準度。"
+    formulasOrRules: [
+      "論說文快速結構圖：破題亮立場 → 正面論證（事／理） → 讓步反駁（雖有人認為……但……） → 結論深化",
+      "推論驗證原則：正確選項必須能直接「從原文前提推得」，凡是把「可能」改成「必定」、把「部分」改成「全部」的選項直接淘汰",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用你自己的話向同學說明「論說文三要素與邏輯推論」最核心的判斷規則，並舉一個實際例子說明怎麼避開考題陷阱。",
-    "feynmanKeywords": [
-      "論說文三要素",
-      "邏輯推論",
-      "論點",
-      "論據"
+    misconceptions: [
+      "在「讓步句」中，作者先寫別人的反對意見（如「不可否認，科技帶來便利」），切忌誤把讓步部分當作作者的主張；「但／然而」之後才是本意。",
+      "「引用名言」不一定等於「認同該名言」：作者有時會先引用俗諺或名人說法，接著進行反駁與修正，考題常在此設陷阱。",
     ],
-    "edges": [
-      {
-        "targetId": "chi-8a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "請分別舉一個「事實論據」與「道理論據」來支持「閱讀紙本書仍有價值」，並提醒同學看到「雖然……但是……」時該注意什麼。",
+    feynmanKeywords: ["論點", "論據", "論證", "對比論證", "比喻論證", "轉折詞", "因果"],
+    edges: [
+      { targetId: "chi-9a-1", type: "extension", reason: "強化推論驗證，直接對接九上雙文本觀點比較與長文論述題組。" },
+      { targetId: "wri-8a-1", type: "cross_subject", reason: "把正反論證與讓步反駁結構反向應用到會考思辨型寫作。" },
     ],
-    "formulasOrRules": [
-      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
-    ]
   },
   {
-    "id": "chi-8b-2",
-    "subjectId": "chinese",
-    "semester": "8B",
-    "subDiscipline": "語文常識",
-    "unitTitle": "樂府詩、古體詩與詞曲入門",
-    "curriculumCode": "Ad-Ⅳ-1",
-    "title": "樂府詩、古體詩與詞曲入門",
-    "summary": "聚焦 8B「樂府詩、古體詩與詞曲入門」，系統化掌握 108 課綱核心語文概念與會考閱讀／單題解題策略。",
-    "keyPoints": [
-      "樂府詩（如〈木蘭詩〉）與近體詩格律差異",
-      "宋詞（豪放派 vs 婉約派）與元曲特色",
-      "借代、雙關、映襯、頂真等進階修辭",
-      "會考解題心法：先抓取題幹關鍵條件與語境線索，排除望文生義或過度推論的干擾選項。"
+    id: "chi-8b-2",
+    subjectId: "chinese",
+    semester: "8B",
+    subDiscipline: "語文常識",
+    unitTitle: "樂府詩、古體詩與詞曲入門",
+    curriculumCode: "Ad-Ⅳ-1",
+    title: "樂府詩、古體詩與詞曲入門",
+    summary: "建立漢魏樂府、古體詩、近體詩、宋詞與元曲的縱向演變表，並比較四者句數、押韻、平仄與對仗規定。",
+    keyPoints: [
+      "演變軸線：詩經（四言）→ 樂府／古體詩（唐前／不限格律）→ 近體詩（唐，絕句律詩）→ 宋詞（長短句／依詞牌填詞）→ 元曲（散曲／雜劇，可加襯字）。",
+      "樂府 vs 古體詩：樂府原為音樂機關採集的民歌，**可入樂、多敘事、偏重民間生活**（如〈木蘭詩〉）；古體詩不可入樂、多抒情言志，兩者皆**不限字數句數、可換韻、不強制平仄對仗**。",
+      "詞的特徵：又稱「詩餘／長短句／倚聲」，每首詞有固定「詞牌」（如〈虞美人〉〈水調歌頭〉）規定字數平仄，**詞牌與內容主題通常無關**。",
+      "元曲的特徵：散曲分小令與套數，最大特色是可在正格之外加入口語「襯字」，語言最活潑通俗（如馬致遠〈天淨沙・秋思〉）。",
     ],
-    "misconceptions": [
-      "在「樂府詩、古體詩與詞曲入門」相關題型中，切忌只憑字面直覺作答，務必放回完整上下文語境驗證。",
-      "比較選項時應先刪除明顯與文意相反或無中生有的敘述，再比對剩餘選項的精準度。"
+    formulasOrRules: [
+      "四體格律速判：可換韻＋長短不齊＝樂府／古體；嚴格 4 或 8 句＋一韻到底＋講究平仄對仗＝近體詩；有詞牌且長短句＝宋詞；有曲牌＋宮調＋口語襯字＝元曲",
+      "代表作對應：〈木蘭詩〉＝北朝樂府；〈飲酒〉＝五言古詩；〈望月懷遠〉＝律詩；〈天淨沙〉＝元曲小令",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用你自己的話向同學說明「樂府詩、古體詩與詞曲入門」最核心的判斷規則，並舉一個實際例子說明怎麼避開考題陷阱。",
-    "feynmanKeywords": [
-      "樂府詩",
-      "古體詩",
-      "詞曲入門",
-      "如〈木蘭詩〉"
+    misconceptions: [
+      "看到題目寫「〈如夢令〉」「〈水調歌頭〉」千萬別以為內容在寫做夢或唱歌！詞牌與曲牌只決定音樂格律，真正的題目要看詞牌後面附的小字或內文。",
+      "誤以為「近體詩一定比古體詩早」或「絕句不能對仗」：絕句只是「不強制」對仗，但仍可以對仗（如「兩個黃鸝鳴翠柳，一行白鷺上青天」）。",
     ],
-    "edges": [
-      {
-        "targetId": "chi-8b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "medium",
+    feynmanPrompt: "請用「句式長短、能否換韻、是否講究對仗、標題性質」四個標準，幫同學一眼分辨樂府詩、近體詩、宋詞與元曲。",
+    feynmanKeywords: ["樂府詩", "古體詩", "近體詩", "宋詞", "元曲", "詞牌", "襯字"],
+    edges: [
+      { targetId: "chi-8a-1", type: "prerequisite", reason: "先熟悉近體詩的平仄、押韻與對仗規則，再對照其他韻文體裁更清楚。" },
+      { targetId: "soc-8a-1", type: "cross_subject", reason: "對應唐詩、宋詞、元曲背後的朝代文化與市民社會興起脈絡。" },
     ],
-    "formulasOrRules": [
-      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
-    ]
   },
   {
-    "id": "chi-8b-3",
-    "subjectId": "chinese",
-    "semester": "8B",
-    "subDiscipline": "白話閱讀",
-    "unitTitle": "古典章回小說與現代小說賞析",
-    "curriculumCode": "Ad-Ⅳ-1",
-    "title": "古典章回小說與現代小說賞析",
-    "summary": "聚焦 8B「古典章回小說與現代小說賞析」，系統化掌握 108 課綱核心語文概念與會考閱讀／單題解題策略。",
-    "keyPoints": [
-      "《水滸傳》、《三國演義》、《儒林外史》人物形象",
-      "小說情節（開端、發展、高潮、結局）與視角",
-      "跨文本人物比較",
-      "會考解題心法：先抓取題幹關鍵條件與語境線索，排除望文生義或過度推論的干擾選項。"
+    id: "chi-8b-3",
+    subjectId: "chinese",
+    semester: "8B",
+    subDiscipline: "白話閱讀",
+    unitTitle: "古典章回小說與現代小說賞析",
+    curriculumCode: "Ad-Ⅳ-1",
+    title: "古典章回小說與現代小說賞析",
+    summary: "掌握小說「人物、情節、環境」三要素與敘事視角差異，熟悉四大奇書與《儒林外史》《老殘遊記》等章回經典考點。",
+    keyPoints: [
+      "小說敘事視角：第一人稱（「我」，真實親密但資訊受限）、第三人稱全知（上帝視角，洞悉所有角色內心）、第三人稱限知（緊跟單一主角視線）。",
+      "四大章回經典：《三國演義》（歷史演義／三分實七分虛）、《水滸傳》（英雄傳奇／官逼民反）、《西遊記》（神怪寓意）、《紅樓夢》（寫實世情與興衰）。",
+      "清代諷刺與譴責小說：《儒林外史》（吳敬梓諷刺科舉毒害士人，如〈范進中舉〉）、《老殘遊記》（劉鶚寫景如〈大明湖〉並揭露官場弊端）。",
+      "情節曲線五段：開端 → 發展 → 高潮（衝突頂點）→ 結局（＋尾聲）；現代短篇小說常把焦點放在「單一事件引發的內心頓悟」。",
     ],
-    "misconceptions": [
-      "在「古典章回小說與現代小說賞析」相關題型中，切忌只憑字面直覺作答，務必放回完整上下文語境驗證。",
-      "比較選項時應先刪除明顯與文意相反或無中生有的敘述，再比對剩餘選項的精準度。"
+    formulasOrRules: [
+      "人物性格推論：看「行為反差」＞看「對話語氣」＞看「外貌描述」；作者很少直接說他是偽君子，而是用言行矛盾讓你自己看出來",
+      "小說環境功能：①交代時代背景 ②渲染氣氛情緒 ③推動情節衝突 ④象徵人物命運",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用你自己的話向同學說明「古典章回小說與現代小說賞析」最核心的判斷規則，並舉一個實際例子說明怎麼避開考題陷阱。",
-    "feynmanKeywords": [
-      "古典章回小說",
-      "現代小說賞析",
-      "《水滸傳》",
-      "《三國演義》"
+    misconceptions: [
+      "不要把《三國演義》當成正史《三國志》！如「草船借箭」「空城計」等情節多出自小說演義加工，會考跨科題常辨析文學與史實差異。",
+      "閱讀小說節錄時，若某位角色以諷刺口吻說話（如〈范進中舉〉裡岳父前後態度 180 度轉變），要結合前後行為判斷角色真正的價值觀，而非只看字面客套話。",
     ],
-    "edges": [
-      {
-        "targetId": "chi-8b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "medium",
+    feynmanPrompt: "第一人稱與第三人稱全知視角各有什麼寫作優缺點？為什麼《儒林外史》能靠「前後對比」而不是直接罵人來達到諷刺效果？",
+    feynmanKeywords: ["章回小說", "全知視角", "第一人稱", "三國演義", "紅樓夢", "儒林外史", "情節"],
+    edges: [
+      { targetId: "chi-7a-3", type: "prerequisite", reason: "從基礎記敘文的人物刻畫延伸至小說的敘事視角與高潮設計。" },
+      { targetId: "wri-7b-1", type: "cross_subject", reason: "借鑑小說「言行反差與環境烘托」寫法，讓作文人物立體生動。" },
     ],
-    "formulasOrRules": [
-      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
-    ]
   },
   {
-    "id": "chi-9a-2",
-    "subjectId": "chinese",
-    "semester": "9A",
-    "subDiscipline": "白話閱讀",
-    "unitTitle": "雙文本／多文本觀點比較",
-    "curriculumCode": "Ad-Ⅳ-3",
-    "title": "雙文本／多文本觀點比較",
-    "summary": "聚焦 9A「雙文本／多文本觀點比較」，系統化掌握 108 課綱核心語文概念與會考閱讀／單題解題策略。",
-    "keyPoints": [
-      "古今對讀（文言甲文＋白話乙文）主旨異同",
-      "同一議題不同立場之論證比較",
-      "跨領域科普／歷史／社會文本閱讀",
-      "會考解題心法：先抓取題幹關鍵條件與語境線索，排除望文生義或過度推論的干擾選項。"
+    id: "chi-9a-2",
+    subjectId: "chinese",
+    semester: "9A",
+    subDiscipline: "白話閱讀",
+    unitTitle: "雙文本／多文本觀點比較",
+    curriculumCode: "Ad-Ⅳ-3",
+    title: "雙文本／多文本觀點比較",
+    summary: "專攻近年會考壓軸「甲乙雙文本」題組，練習快速對齊兩文共同主題、立場異同、論證視角差異與跨文本推論。",
+    keyPoints: [
+      "雙文本四大關係：①互補（一文講歷史源頭、一文講現代應用）②對立（對同一議題正反觀點衝突）③印證（一文提出理論、一文提供案例驗證）④古今對話（文言典籍搭配現代評論）。",
+      "讀題策略：先讀「甲文」圈 2 個關鍵詞寫在旁，再讀「乙文」直接標出與甲文「相同處（＝）」與「衝突處（≠）」，節省重複翻讀時間。",
+      "若題目問「甲文作者最可能如何評價乙文某人的做法？」，必須嚴格套用**甲文的價值標準**去判斷乙文事件，不可混用自己或乙文的想法。",
+      "跨文本圖表題常要求把「文字規則」映射到「統計圖或流程表」中找例外或符合條件的個案，需逐項核對限定詞。",
     ],
-    "misconceptions": [
-      "在「雙文本／多文本觀點比較」相關題型中，切忌只憑字面直覺作答，務必放回完整上下文語境驗證。",
-      "比較選項時應先刪除明顯與文意相反或無中生有的敘述，再比對剩餘選項的精準度。"
+    formulasOrRules: [
+      "雙文本比對矩陣：核心主題相同嗎？ → 作者立場（支持／反對／中立）相同嗎？ → 切入角度（經濟／心理／歷史／環境）有何差異？",
+      "排除法鐵律：凡是寫「甲乙兩文皆提到……」的選項，只要其中一文**隻字未提**，立刻判錯！",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用你自己的話向同學說明「雙文本／多文本觀點比較」最核心的判斷規則，並舉一個實際例子說明怎麼避開考題陷阱。",
-    "feynmanKeywords": [
-      "雙文本",
-      "多文本觀點比較",
-      "古今對讀",
-      "主旨異同"
+    misconceptions: [
+      "最常失分的陷阱是「乙文有寫，甲文沒寫，卻誤選『兩文皆強調』」：核對每個跨文本選項時，一定要分別回甲文與乙文各找出一句對應證據。",
+      "將甲文與乙文合併解讀時，若兩文對同一事件年代、定義或條件不同，應以題幹指定的那一文本為準，不可自行腦補折衷。",
     ],
-    "edges": [
-      {
-        "targetId": "chi-9a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "面對會考「甲乙雙文本」長題組，你會怎麼在 3 分鐘內判斷兩文的關係，並確認一個「甲乙皆同意」的選項是不是陷阱？",
+    feynmanKeywords: ["雙文本", "互補", "對立", "印證", "證據", "視角", "立場"],
+    edges: [
+      { targetId: "chi-9a-1", type: "prerequisite", reason: "結合圖表判讀與推論驗證，組成會考壓軸長文閱讀解題套路。" },
+      { targetId: "chi-8a-3", type: "prerequisite", reason: "先學會拆解單篇論說文的立場與論據，才能精準比對雙文本衝突點。" },
     ],
-    "formulasOrRules": [
-      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
-    ]
   },
   {
-    "id": "chi-9a-3",
-    "subjectId": "chinese",
-    "semester": "9A",
-    "subDiscipline": "語文常識",
-    "unitTitle": "古典散文名篇與題辭應用文",
-    "curriculumCode": "Bb-Ⅳ-3",
-    "title": "古典散文名篇與題辭應用文",
-    "summary": "聚焦 9A「古典散文名篇與題辭應用文」，系統化掌握 108 課綱核心語文概念與會考閱讀／單題解題策略。",
-    "keyPoints": [
-      "〈出師表〉、〈陋室銘〉、〈愛蓮說〉、〈岳陽樓記〉核心主旨",
-      "婚喪喜慶與各行各業實用題辭",
-      "常見成語誤用辨析",
-      "會考解題心法：先抓取題幹關鍵條件與語境線索，排除望文生義或過度推論的干擾選項。"
+    id: "chi-9a-3",
+    subjectId: "chinese",
+    semester: "9A",
+    subDiscipline: "語文常識",
+    unitTitle: "古典散文名篇與題辭應用文",
+    curriculumCode: "Bb-Ⅳ-3",
+    title: "古典散文名篇與題辭應用文",
+    summary: "統整〈生於憂患〉〈出師表〉〈陋室銘〉〈與朱元思書〉等精選古文思想，並熟記婚嫁、祝壽、開幕、哀輓與書信柬帖高頻題辭。",
+    keyPoints: [
+      "古典名篇主旨速聯：〈生於憂患死於安樂〉（困境磨練心志）、〈陋室銘〉（身居簡陋而德馨自足）、〈五柳先生傳〉（安貧樂道不慕榮利）、〈愛蓮說〉（出淤泥而不染）。",
+      "常用題辭依場合分類：婚嫁（百年好合、琴瑟和鳴、宜室宜家）、生子（弄璋之喜＝男／弄瓦之喜＝女）、祝壽（松鶴遐齡、椿萱並茂）、喬遷（鶯遷喬木、德必有鄰）。",
+      "其他必考題辭：開業（駿業宏開、近悅遠來）、診所（杏林春暖、華佗再世）、教育界（杏壇之光、春風化雨）、哀輓（音容宛在、典型夙昔、慈竹風摧）。",
+      "書信稱謂：對對方用「尊稱」（賢昆仲、令尊、府上），自稱用「謙稱」（家父、舍弟、寒舍）；信封收信人欄「啟／收」不可寫「敬啟」或「鈞啟」錯位。",
     ],
-    "misconceptions": [
-      "在「古典散文名篇與題辭應用文」相關題型中，切忌只憑字面直覺作答，務必放回完整上下文語境驗證。",
-      "比較選項時應先刪除明顯與文意相反或無中生有的敘述，再比對剩餘選項的精準度。"
+    formulasOrRules: [
+      "杏林 vs 杏壇口訣：「醫院看病躲樹林（杏林春暖），老師講學站講壇（杏壇之光）」",
+      "男璋女瓦口訣：「男玩玉璋（弄璋之喜），女紡陶瓦（弄瓦之喜）」；「萱草＝母、椿樹＝父」",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用你自己的話向同學說明「古典散文名篇與題辭應用文」最核心的判斷規則，並舉一個實際例子說明怎麼避開考題陷阱。",
-    "feynmanKeywords": [
-      "古典散文名篇",
-      "題辭應用文",
-      "〈出師表〉",
-      "〈陋室銘〉"
+    misconceptions: [
+      "「弄瓦之喜」不是在嘲笑生女兒！古代「瓦」指紡車的陶製線軸，象徵女子勤勞持家；且「杏林（醫）」與「杏壇（師）」是會考超高頻易混雙胞胎。",
+      "信封中路寫收信人姓名與稱謂時，應寫**寄信人對收信人的稱呼**（如「王大明先生 大啟」），不能寫成對郵差的自稱；「敬啟」是收信人「恭敬打開」，絕不能用來寫給長輩或平輩。",
     ],
-    "edges": [
-      {
-        "targetId": "chi-9a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "請用一組生活情境比較「杏林 vs 杏壇」、「弄璋 vs 弄瓦」、「家父 vs 令尊」，並解釋為什麼信封上寫給老師不能填「敬啟」。",
+    feynmanKeywords: ["題辭", "杏林", "杏壇", "弄璋", "弄瓦", "謙稱", "尊稱", "哀輓"],
+    edges: [
+      { targetId: "chi-9b-1", type: "extension", reason: "整合書信柬帖、年齡稱謂與季節風物，完整掃描國文應用文考點。" },
+      { targetId: "chi-8a-2", type: "prerequisite", reason: "串聯八年級古典散文與托物言志技巧，深化古文名篇理解。" },
     ],
-    "formulasOrRules": [
-      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
-    ]
   },
   {
-    "id": "chi-9b-2",
-    "subjectId": "chinese",
-    "semester": "9B",
-    "subDiscipline": "白話閱讀",
-    "unitTitle": "會考全卷模擬與時間分配策略",
-    "curriculumCode": "Ad-Ⅳ-4",
-    "title": "會考全卷模擬與時間分配策略",
-    "summary": "聚焦 9B「會考全卷模擬與時間分配策略」，系統化掌握 108 課綱核心語文概念與會考閱讀／單題解題策略。",
-    "keyPoints": [
-      "42 題單題與題組 70 分鐘配速演練",
-      "課外文言文題組秒殺斷句法",
-      "歷屆會考高頻錯題總清零",
-      "會考解題心法：先抓取題幹關鍵條件與語境線索，排除望文生義或過度推論的干擾選項。"
+    id: "chi-9b-2",
+    subjectId: "chinese",
+    semester: "9B",
+    subDiscipline: "白話閱讀",
+    unitTitle: "會考全卷模擬與時間分配策略",
+    curriculumCode: "Ad-Ⅳ-4",
+    title: "會考全卷模擬與時間分配策略",
+    summary: "針對 70 分鐘 42 題的會考國文節奏，建立「單題速解→閱讀題組圈證→雙文本核驗→最後 5 分鐘防呆」的全卷配速系統。",
+    keyPoints: [
+      "黃金 70 分鐘配速：前 25 題單題（字形音義、成語修辭、應用文、短文）控制在 22～25 分鐘；後 17 題長篇題組與文言雙文本留 38～40 分鐘；最後 5 分鐘專查畫卡與否定題幹。",
+      "「先讀題幹，再讀文章」技巧：掃過問題與關鍵詞（如「何者錯誤」「甲文認為」），帶著問題回文本定位，能將閱讀速度提升近 30%。",
+      "二選一卡關策略：超過 90 秒仍在猶豫時，先刪掉絕對詞／無中生有項，標記星號先選直覺較貼合原文的選項，寫完後再回頭檢視。",
+      "文言長題組容錯心法：遇到少數看不懂的冷僻字詞先跳過，利用前後對偶句與已知動詞推估整體正負語氣，不要卡死在單一字上。",
     ],
-    "misconceptions": [
-      "在「會考全卷模擬與時間分配策略」相關題型中，切忌只憑字面直覺作答，務必放回完整上下文語境驗證。",
-      "比較選項時應先刪除明顯與文意相反或無中生有的敘述，再比對剩餘選項的精準度。"
+    formulasOrRules: [
+      "70 分鐘配速口訣：「單題 1 分鐘、題組 2 分半、雙文留 10 分、檢查 5 分鐘」",
+      "審題圈字習慣：每題必圈出「最恰當／錯誤／未提及／無法推知／甲文／乙文」等限制詞",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用你自己的話向同學說明「會考全卷模擬與時間分配策略」最核心的判斷規則，並舉一個實際例子說明怎麼避開考題陷阱。",
-    "feynmanKeywords": [
-      "會考全卷模擬",
-      "時間分配策略",
-      "題單題",
-      "題組"
+    misconceptions: [
+      "最大失分主因往往不是難題，而是把「何者**不**正確」「**未**提及」看反，以及畫卡順移一格。寫完每一大頁就立即核對一次題號。",
+      "看到長篇白話文就從頭逐字朗讀容易超時；但也不能完全不讀文章只看選項亂猜——正確做法是「抓每段首尾句＋轉折詞＋對應題幹段落精讀」。",
     ],
-    "edges": [
-      {
-        "targetId": "chi-9b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "請規劃你在正式會考國文 70 分鐘內的分段時間表，並說明遇到「二選一卡關」與「文言生詞」時的具體處理步驟。",
+    feynmanKeywords: ["時間分配", "配速", "題幹", "畫卡", "否定題", "二選一", "對偶"],
+    edges: [
+      { targetId: "chi-9a-2", type: "prerequisite", reason: "雙文本壓軸題組最耗時，熟練比對技巧才能守住全卷配速。" },
+      { targetId: "wri-9b-1", type: "cross_subject", reason: "與寫作測驗 50 分鐘考場配速法搭配，穩住國文與作文雙科表現。" },
     ],
-    "formulasOrRules": [
-      "解題三步驟：抓題幹限制詞（最恰當／錯誤／推論）→ 定位關鍵句 → 刪去過度推論項"
-    ]
+  },
+
+  // ==================== 英語（11 章節） ====================
+  {
+    id: "eng-7a-2",
+    subjectId: "english",
+    semester: "7A",
+    subDiscipline: "文法句型",
+    unitTitle: "現在進行式、祈使句與介系詞",
+    curriculumCode: "B-Ⅳ-2",
+    title: "現在進行式、祈使句與介系詞",
+    summary: "熟練現在進行式 `be + V-ing` 的拼字規則、祈使句禮貌用法（please / Don't / Let's），以及時間與地點介系詞 `at / on / in` 金字塔。",
+    keyPoints: [
+      "現在進行式結構：`S + am/is/are + V-ing`，搭配時間標記 `now / right now / Look! / Listen!`；注意去 e 加 ing（write → writing）與短母音＋單子音重複字尾（run → running, swim → swimming）。",
+      "祈使句省略主詞 you，一律用**原形動詞**開頭；否定句加 `Don't`（或 `Never`），邀請大家一起做用 `Let's + 原形動詞`。",
+      "時間介系詞金字塔：`at`（時刻點／noon／night）＜ `on`（星期／特定日期／特定某天早午晚）＜ `in`（月份／季節／年份／世紀／泛指 morning）。",
+      "地點介系詞：`at`（精確小點／門牌）、`on`（表面／街道）、`in`（封閉空間／城市國家）；`between A and B` 表兩者之間，`next to / in front of / behind` 表相對方位。",
+    ],
+    formulasOrRules: [
+      "時間介系詞口訣：「點用 at、天用 on、月季年長段用 in」",
+      "祈使句公式：V 原形... / Don't + V 原形... / Let's (not) + V 原形...",
+    ],
+    misconceptions: [
+      "看到 `morning` 別反射性填 `in`：一旦加上特定星期或形容詞（如 `on Sunday morning`、`on a cold morning`），介系詞就必須改成 `on`！",
+      "不是所有動詞都能用進行式：表達狀態、擁有的靜態動詞（如 `know, like, love, want, have(擁有)`）通常不用現在進行式。",
+    ],
+    exampleSentences: [
+      { en: "Look! The boys are swimming in the pool right now.", zh: "看！男孩們現在正在泳池裡游泳。", highlight: "Look! 提示現在進行式；swim 屬短母音單子音，須重複字尾 m → swimming。" },
+      { en: "Our school trip starts at 8:00 on Friday morning.", zh: "我們的校外教學在週五早上八點開始。", highlight: "時刻點用 at 8:00；特定星期幾的早上必須用 on Friday morning。" },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "為什麼「in the morning」到了「週日早上」要變成「on Sunday morning」？請順便舉一個祈使句肯定與否定各一句。",
+    feynmanKeywords: ["V-ing", "現在進行式", "祈使句", "Don't", "at", "on", "in"],
+    edges: [
+      { targetId: "eng-7a-1", type: "prerequisite", reason: "先掌握五大句型起點與 be 動詞搭配，才能正確造出現在進行式。" },
+      { targetId: "eng-7a-3", type: "extension", reason: "與一般動詞現在簡單式對比，辨析「習慣」與「此刻正在進行」。" },
+    ],
   },
   {
-    "id": "eng-7a-2",
-    "subjectId": "english",
-    "semester": "7A",
-    "subDiscipline": "文法句型",
-    "unitTitle": "現在進行式、祈使句與介系詞",
-    "curriculumCode": "B-Ⅳ-2",
-    "title": "現在進行式、祈使句與介系詞",
-    "summary": "專攻 7A「現在進行式、祈使句與介系詞」，強化會考必考文法句型結構、高頻搭配詞與語境辨析能力。",
-    "keyPoints": [
-      "be + V-ing 表此刻動作與動詞加 ing 規則",
-      "祈使句（Don't / Let's）與場所介系詞 in/on/at/under",
-      "There is / There are 句型與時間表達",
-      "會考解題心法：作答文法題務必先圈出「時間副詞、主詞單複數與連接詞」，再鎖定正確動詞變化。"
+    id: "eng-7a-3",
+    subjectId: "english",
+    semester: "7A",
+    subDiscipline: "文法句型",
+    unitTitle: "一般動詞現在簡單式與助動詞 can",
+    curriculumCode: "B-Ⅳ-2",
+    title: "一般動詞現在簡單式與助動詞 can",
+    summary: "攻克國中英語最基礎也最常漏的「第三人稱單數加 s/es」、助動詞 `do / does` 否定疑問還原規則，以及情態助動詞 `can` 用法。",
+    keyPoints: [
+      "現在簡單式表達「習慣、事實、真理」，常搭配頻率副詞（`always / usually / often / sometimes / seldom / never`）與 `every day / on Sundays`。",
+      "三單動詞變化（he/she/it/單數名詞）：一般加 s；ch/sh/s/x/o 結尾加 es（watches, goes）；子音+y 去 y 加 ies（studies）；have 變 has。",
+      "助動詞 `do / does` 與 `can` 都是「動詞還原機」：後面遇到主要動詞一律打回**原形**（She doesn't like... / Does he play...? / Can you swim?）。",
+      "頻率副詞位置口訣：「be 動與助動之後，一般動詞之前」（He is always late. / She often walks to school.）。",
     ],
-    "misconceptions": [
-      "練習「現在進行式、祈使句與介系詞」時，最常因忽略前後句時態一致或主詞單複數而掉入會考陷阱。",
-      "不可逐字中翻英直譯句型，應以英文母語句構與固定搭配詞（collocation）為判斷依據。"
+    formulasOrRules: [
+      "三單還原鐵律：肯定句 He plays. → 否定句 He doesn't play. → 疑問句 Does he play?",
+      "頻率副詞位置：「be 後動前」；但簡答句時不可縮寫且必放助動詞／be 動詞前（Yes, he always is.）",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用一句簡單英文例句示範「現在進行式、祈使句與介系詞」的用法，並用中文解釋為何這裡不能換成其他詞性或時態。",
-    "feynmanKeywords": [
-      "現在進行式",
-      "祈使句",
-      "介系詞",
-      "be"
+    misconceptions: [
+      "最經典錯誤是「Doesn't / Does 後面又重複加 s」（寫成 `Does he likes...?`）；記得只要出現 `does / doesn't`，主要動詞立刻變原形！",
+      "`can` 與 `do` 不能同時出現在同一動詞前，問能力用 `Can you...?`，否定是 `can't`（而非 `don't can`）。",
     ],
-    "edges": [
+    exampleSentences: [
+      { en: "Mia studies English every evening, but she doesn't watch TV on weekdays.", zh: "Mia 每天晚上讀英文，但她平日不看電視。", highlight: "三單 study 去 y 加 ies → studies；出現 doesn't 後 watch 還原為原形。" },
+      { en: "Can your brother play the guitar? Yes, he plays it very well.", zh: "你哥哥會彈吉他嗎？會，他彈得非常好。", highlight: "情態助動詞 Can 後接原形 play；肯定回答無助動詞，三單動詞須加 s。" },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請用「動詞還原機」的觀念向學弟妹解釋為什麼「He plays」改成疑問句時，s 不見了？並說明頻率副詞的位置口訣。",
+    feynmanKeywords: ["第三人稱單數", "does", "原形動詞", "can", "頻率副詞", "現在簡單式"],
+    edges: [
+      { targetId: "eng-7a-2", type: "prerequisite", reason: "對比現在進行式「此刻發生」與現在簡單式「日常習慣」，避免混用 be 與 do。" },
+      { targetId: "eng-7b-2", type: "extension", reason: "把 do/does 還原概念平移到過去式的 did，學文法事半功倍。" },
+    ],
+  },
+  {
+    id: "eng-7b-2",
+    subjectId: "english",
+    semester: "7B",
+    subDiscipline: "文法句型",
+    unitTitle: "過去簡單式（Be 動詞與一般動詞）",
+    curriculumCode: "B-Ⅳ-3",
+    title: "過去簡單式（Be 動詞與一般動詞）",
+    summary: "掌握過去時間副詞信號、Be 動詞 `was / were` 搭配、規則／不規則過去式變化，以及助動詞 `did` 的問答還原邏輯。",
+    keyPoints: [
+      "常見過去時間副詞信號：`yesterday`、`last + 時間`、`時間 + ago`、`this morning`（已過去時）、`in 2020`、`just now`（剛才）。",
+      "過去式 Be 動詞：`I / he / she / it / 單數` 配 `was`；`you / we / they / 複數` 配 `were`，疑問句直接把 was/were 移到句首。",
+      "一般動詞過去式：規則變化加 -ed / -d / 去 y 加 ied / 重複字尾加 ed（stop → stopped, plan → planned）；高頻不規則動詞必背（go→went, eat→ate, buy→bought, take→took, see→saw, write→wrote, read→read）。",
+      "過去式助動詞 `did / didn't` 不分人稱，一律搭配**原形動詞**（Did you go...? / No, I didn't go.）。",
+    ],
+    formulasOrRules: [
+      "過去式公式：肯定 S + V-ed/不規則；否定 S + didn't + V 原；疑問 Did + S + V 原?",
+      "There was / There were ＝ 過去「有……」；千萬不可寫成 There had。",
+    ],
+    misconceptions: [
+      "最常在閱讀與文法題踩雷：`read`（原形 /rid/）與過去式 `read`（/rɛd/）拼字相同！當主詞是三單 `He read a book.` 沒加 s 時，其實是**過去式**。",
+      "不要把 `was/were` 和一般動詞原形混在一起（錯例：`I was go to Taipei.`）；只有被動語態或進行式才能在 be 動詞後面再接其他動詞形式。",
+    ],
+    exampleSentences: [
+      { en: "Did you see Jason yesterday? No, he stayed home because he had a cold.", zh: "你昨天有看到 Jason 嗎？沒有，他因為感冒待在家。", highlight: "yesterday 觸發過去式；Did 後接原形 see，回答句無 did 故動詞用 stayed / had。" },
+      { en: "There were many people at the night market two hours ago.", zh: "兩小時前夜市有很多人。", highlight: "「過去有許多人」用 There were + 複數名詞，不可寫成 There had。" },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請說明看到「He read a newspaper.」時，為什麼不用檢查 s 就能斷定它是過去式？並舉一句用 didn't 造的否定句。",
+    feynmanKeywords: ["was", "were", "did", "過去式", "原形動詞", "不規則動詞", "ago"],
+    edges: [
+      { targetId: "eng-7b-1", type: "prerequisite", reason: "整合七下所有格與未來式，形成完整「過去—現在—未來」三時態軸線。" },
+      { targetId: "eng-9a-1", type: "extension", reason: "過去分詞（p.p.）常與過去式長相相似，學好不規則變化才能銜接完成式與被動。" },
+    ],
+  },
+  {
+    id: "eng-7b-3",
+    subjectId: "english",
+    semester: "7B",
+    subDiscipline: "文法句型",
+    unitTitle: "未來式與日期、天氣表達",
+    curriculumCode: "B-Ⅳ-3",
+    title: "未來式與日期、天氣表達",
+    summary: "比較 `will` 與 `be going to` 的語氣差異、來去動詞進行式表未來、序數日期寫法，以及天氣句型的三種主詞轉換。",
+    keyPoints: [
+      "未來式兩大結構：`will + 原形`（當下決定、承諾、客觀預測）與 `be going to + 原形`（事前已計畫好的打算、眼見徵兆即將發生）。",
+      "來去動詞（`go / come / leave / arrive`）常以現在進行式表示即將發生的確定行程（如 `The train is leaving in ten minutes.`）。",
+      "天氣三種問答法：① `It is rainy/sunny/cloudy.`（It + be + 形容詞）② `It rains/snows a lot.`（It + 動詞）③ `We have a lot of rain.`（人 + have + 名詞）。",
+      "日期讀寫用「序數」（first, second, third, twelfth, twentieth），問日期用 `What is the date today?`，問星期用 `What day is today?`。",
+    ],
+    formulasOrRules: [
+      "天氣三句型：It is + adj. / It + rains(snows) / There is + a lot of rain(snow)",
+      "日期 vs 星期：What day（星期幾）→ on Monday；What date（幾月幾日）→ on May 5th",
+    ],
+    misconceptions: [
+      "不可說 `will be going to` 或 `is will rain`：兩者擇一即可！另外 `There will be...` 不可寫成 `There will have...`。",
+      "描述「明天會下雨」可以說 `It will rain.` 或 `It will be rainy.`，但絕不能說 `It will rainy.`（漏掉 be 動詞）或 `There is rain.` 的名詞動詞混淆。",
+    ],
+    exampleSentences: [
+      { en: "Look at the dark clouds. It is going to rain soon, so take an umbrella.", zh: "看那些烏雲。很快就要下雨了，記得帶雨傘。", highlight: "有眼前徵兆（烏雲）用 is going to + 原形 rain。" },
+      { en: "We have a lot of rain in Taipei in winter, and it was very rainy last week.", zh: "台北冬天有很多雨，上週也非常多雨。", highlight: "rain 當不可數名詞接在 have a lot of 後；rainy 為形容詞須搭配 be 動詞。" },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請用「雨」這個天氣現象，一次造出「當動詞」、「當名詞」、「當形容詞」三個正確句子，並說明 What day 和 What date 的差別。",
+    feynmanKeywords: ["will", "be going to", "rainy", "There will be", "序數", "What day", "What date"],
+    edges: [
+      { targetId: "eng-7b-1", type: "prerequisite", reason: "延續七下時態基礎，熟記 future 時間副詞（tomorrow, next week, in + 一段時間）。" },
+      { targetId: "eng-8b-3", type: "extension", reason: "未來式搭配條件子句時會出現「主將從現（If it rains, I will stay home.）」高頻考點！" },
+    ],
+  },
+  {
+    id: "eng-8a-2",
+    subjectId: "english",
+    semester: "8A",
+    subDiscipline: "文法句型",
+    unitTitle: "不定詞（to V）與動名詞（V-ing）",
+    curriculumCode: "B-Ⅳ-5",
+    title: "不定詞（to V）與動名詞（V-ing）",
+    summary: "系統歸納國中必考動詞後接 `to V`、`V-ing` 或「兩者皆可但語意完全不同」的五大陷阱動詞，並掌握虛主詞 `It` 句型。",
+    keyPoints: [
+      "只接不定詞 `to V`（偏未來、還沒做）：`want, plan, hope, decide, need, promise, agree, learn, expect`。",
+      "只接動名詞 `V-ing`（偏經驗、持續或介系詞後）：`enjoy, practice, finish, mind, keep, avoid, quit, give up, look forward to`。",
+      "兩者皆可但**意思不同**：`stop to V`（停下來去做另一事）vs `stop V-ing`（停止正在做的事）；`remember/forget to V`（記得/忘了**要去**做）vs `remember/forget V-ing`（記得/忘了**曾經**做過）。",
+      "動名詞或不定詞當主詞時一律視為**單數**（`Playing video games is fun.`）；也可改寫為虛主詞 `It is + adj. + (for人) + to V`。",
+    ],
+    formulasOrRules: [
+      "介系詞後一律用 V-ing：be good at / thank you for / interested in / look forward to + V-ing",
+      "高頻陷阱口訣：「未來目標 to V，享受完成 V-ing；stop/remember/forget 要做 to V、做過 V-ing」",
+    ],
+    misconceptions: [
+      "看到 `to` 別無腦填原形！在 `look forward to`、`be used to`（習慣於）、`say no to` 中，`to` 是**介系詞**，後面必須接 `V-ing`！",
+      "主詞是 `To read books and listen to music`（兩件獨立行為）用 `are`，但單一動名詞片語 `Reading comic books`（哪怕 books 是複數）動詞必須用單數 `is`！",
+    ],
+    exampleSentences: [
+      { en: "Don't forget to lock the door when you leave, and stop talking loudly.", zh: "你離開時別忘了要鎖門，而且別再大聲講話了。", highlight: "forget to lock 指「忘了要去做」；stop talking 指「停止正在做的動作」。" },
+      { en: "I look forward to seeing you at the party after finishing the exam.", zh: "考完試後我很期待在派對見到你。", highlight: "look forward to 的 to 與 after 皆為介系詞，後方皆須接 V-ing。" },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請用一組對照例句解釋「remember to call him」和「remember calling him」的意思差異，並說出為什麼 look forward to 後面要加 -ing。",
+    feynmanKeywords: ["不定詞", "動名詞", "to V", "V-ing", "enjoy", "remember", "介系詞", "單數"],
+    edges: [
+      { targetId: "eng-8a-1", type: "prerequisite", reason: "與 because/although 連接詞與花費動詞串聯，組成八上核心文法網。" },
+      { targetId: "eng-8b-2", type: "extension", reason: "進一步對比使役動詞與感官動詞後為何省略 to 直接接原形動詞。" },
+    ],
+  },
+  {
+    id: "eng-8a-3",
+    subjectId: "english",
+    semester: "8A",
+    subDiscipline: "文法句型",
+    unitTitle: "四大花費動詞與問路交通表達",
+    curriculumCode: "B-Ⅳ-5",
+    title: "四大花費動詞與問路交通表達",
+    summary: "徹底釐清 `spend / cost / take / pay` 的主詞與介系詞公式，並結合 MRT/bus 交通方式切換與英聽問路高頻句型。",
+    keyPoints: [
+      "花費動詞看主詞：①人 `spend` 時間／錢 `(in) V-ing / on N` ②物 `cost` 人 錢 ③`It` `take` 人 時間 `to V` ④人 `pay` 錢 `for` 物。",
+      "交通方式兩種轉換：動詞片語 `take the MRT / ride a bike / walk`（當主要動詞）vs 介系詞片語 `by MRT / by bike / on foot`（放句尾修飾動詞）。",
+      "問路與方向關鍵句：`Go straight for two blocks.`、`Turn right at the corner.`、`It's across from the bank / between A and B.`。",
+      "詢問時間長度用 `How long does it take...?`；詢問金額用 `How much does it cost...?`。",
+    ],
+    formulasOrRules: [
+      "四大花費口訣：「人 spend (in) V-ing / on N；人 pay 錢 for 物；物 cost 人 錢；It/事 take 人 時間 to V」",
+      "交通方式注意：「by + 交通工具（中間不加 the/a）」；但 `in/on + the/a + 交通工具`（如 on the bus / in a car）",
+    ],
+    misconceptions: [
+      "`cost` 和 `take` 絕不能用「人」當主詞去花錢／花時間（除非人當作「耗費某代價的事項」）；一般情況下人花錢必用 `spend` 或 `pay`。",
+      "`by the bus` 與 `by foot` 都是錯的！正確寫法是 `by bus`、`on foot`（或是 `take the bus`、`walk`）。",
+    ],
+    exampleSentences: [
+      { en: "It takes me twenty minutes to get to school by MRT, and the ticket costs NT$20.", zh: "我搭捷運到學校需要 20 分鐘，車票花費新台幣 20 元。", highlight: "It takes + 人 + 時間 + to V；物(ticket)當主詞配 costs；by MRT 中間不加 the。" },
+      { en: "Kevin spent two hours practicing the piano and paid NT$1,500 for the music book.", zh: "Kevin 花了兩小時練鋼琴，並付了 1,500 元買樂譜。", highlight: "人當主詞：spend 時間 + V-ing；pay 錢 + for 物品。" },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請用同一件事「買一本 300 元的書，讀了兩小時」，分別用 spend、pay、cost、take 四個動詞各造一個正確句子。",
+    feynmanKeywords: ["spend", "cost", "take", "pay", "by", "on foot", "How long"],
+    edges: [
+      { targetId: "eng-8a-2", type: "prerequisite", reason: "spend 後接 V-ing、take 後接 to V，其實就是動名詞與不定詞的直接應用！" },
+      { targetId: "eng-9b-1", type: "extension", reason: "英聽問路與交通花費題幾乎年年必考，搭配多角色對話練習抓取數字。" },
+    ],
+  },
+  {
+    id: "eng-8b-2",
+    subjectId: "english",
+    semester: "8B",
+    subDiscipline: "文法句型",
+    unitTitle: "連綴動詞、使役動詞與感官動詞",
+    curriculumCode: "B-Ⅳ-6",
+    title: "連綴動詞、使役動詞與感官動詞",
+    summary: "攻克國中英語三大特殊動詞家族：連綴動詞後接形容詞／`like + N`、使役動詞省略 `to`、以及感官動詞 `V 原形 vs V-ing` 的差異。",
+    keyPoints: [
+      "連綴動詞（看起來／聽起來／聞起來／嚐起來／摸起來／變得）：`look, sound, smell, taste, feel, become, get, turn`，後面直接接**形容詞**；若後接名詞必須加 `like`（`It tastes like chicken.`）。",
+      "使役動詞 `make / have / let + 受詞 + 原形動詞`（無 to！）；注意 `help` 後接原形或 `to V` 皆可；但 `tell / ask / want` 不是使役動詞，必須接 `to V`。",
+      "感官動詞 `see / watch / look at / hear / listen to / feel + 受詞 + 原形動詞（動作全貌）或 V-ing（正在進行）`。",
+      "當感官／使役動詞 `make` 變成**被動語態**時，原本被省略的 `to` 必須**還原**（`He was made to clean the room.` / `She was seen to enter the shop.`）。",
+    ],
+    formulasOrRules: [
+      "連綴公式：感官連綴 + adj. / + like + N（例：sound great / sound like a good idea）",
+      "特殊動詞補語：make/have/let + O + V 原（被動還原 to V）；see/hear + O + V 原 / V-ing",
+    ],
+    misconceptions: [
+      "連綴動詞後面**不能**接副詞！如「這個主意聽起來很棒」要說 `sounds good`（而非 `sounds well`；例外：`well` 當「身體健康」形容詞時可用於 `feel well`）。",
+      "`look` 當「看起來」是連綴動詞接形容詞（`He looks happy.`）；當「看某物」的動作動詞（`He looked at me happily.`）才接副詞！",
+    ],
+    exampleSentences: [
+      { en: "Mom made me wash the dishes, and I heard the neighbor's dog barking outside.", zh: "媽媽叫我洗碗，而且我聽到鄰居的狗正在外面吠叫。", highlight: "使役動詞 make + O + 原形 wash；感官動詞 hear + O + V-ing 表當時正在進行。" },
+      { en: "The beef noodles smell wonderful and taste like my grandma's cooking.", zh: "這碗牛肉麵聞起來棒極了，嚐起來像我阿嬤煮的味道。", highlight: "smell 後接形容詞 wonderful；taste 後接名詞片語須加上 like。" },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "為什麼「The soup tastes good」不能寫成「tastes well」，而「He heard her sing」跟「He heard her singing」的畫面感有什麼不同？",
+    feynmanKeywords: ["連綴動詞", "使役動詞", "感官動詞", "like", "make", "原形動詞", "V-ing", "形容詞"],
+    edges: [
+      { targetId: "eng-8b-1", type: "prerequisite", reason: "整合八下形容詞／副詞三級比較，強化詞性判斷精準度。" },
+      { targetId: "eng-9a-2", type: "extension", reason: "使役與感官動詞改為被動語態時須還原 to，常出現於九上會考壓軸題。" },
+    ],
+  },
+  {
+    id: "eng-8b-3",
+    subjectId: "english",
+    semester: "8B",
+    subDiscipline: "文法句型",
+    unitTitle: "條件句 if 與不定代名詞",
+    curriculumCode: "B-Ⅳ-6",
+    title: "條件句 if 與不定代名詞",
+    summary: "熟練「主將從現」條件子句 `if / when / before / after` 時態鐵律，以及 `one / another / the other / some / others` 不定代名詞搭配與單複數一致。",
+    keyPoints: [
+      "主將從現鐵律：表示「未來條件或時間」的副詞子句（`if, when, before, after, as soon as, until`），**子句裡一律用現在簡單式代替未來式**（`If it rains tomorrow, we will stay home.`）。",
+      "對等連接詞 `although` 與 `but`、`because` 與 `so` 絕不能同時出現在同一個句子裡！",
+      "數量不定代名詞配對：兩者（`one ... the other`）；三者（`one ... another ... the other`）；多數群體（`some ... others ...` 表還有剩；`some ... the others ...` 表其餘全部）。",
+      "`one of / each of / both of / most of / some of + the/所有格 + 複數名詞`：真正決定動詞單複數的是 `of` **前面**的字（`One of the boys is...`；`Most of the water is...`；`Most of the students are...`）。",
+    ],
+    formulasOrRules: [
+      "主將從現：If + S + 現在式, S + will + 原形 V.（注意：`whether/if` 表「是否」的名詞子句才可用 `will`！）",
+      "不定代名詞鐵律：有指定全部剩餘加 `the`（the other / the others）；單一不指定不加 the（another）",
+    ],
+    misconceptions: [
+      "最愛考的雙胞胎陷阱：`if` 當「如果（副詞子句）」絕不加 `will`；但 `if` 當「是否（名詞子句）」時，未來事件**必須**用 `will`（`I don't know if he will come tomorrow.`）。",
+      "`both` 指「兩者都」接複數動詞；`either` / `neither` 指兩者中其一／皆非，搭配單數概念；且 `One of my friends` 後面名詞**一定要加 s**，動詞卻要配單數 `is / has`！",
+    ],
+    exampleSentences: [
+      { en: "If it doesn't rain tomorrow, we will visit the museum. However, I don't know if Leo will join us.", zh: "如果明天沒下雨，我們會去參觀博物館。不過我不知道 Leo 是否會加入。", highlight: "第一個 if 表「如果」（主將從現）；第二個 if 表「是否」（名詞子句可用 will）。" },
+      { en: "One of the cats is black, and the other is white.", zh: "其中一隻貓是黑色的，另一隻是白色的。", highlight: "One of + 複數名詞搭配單數動詞 is；共兩隻時剩餘那隻用 the other。" },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請解釋為什麼兩句都包含「if ... tomorrow」，卻有一句要用現在式、另一句要用 will？並畫出「one / another / the other」三個名詞的分配圖。",
+    feynmanKeywords: ["主將從現", "if", "是否", "one of", "another", "the other", "單數動詞"],
+    edges: [
+      { targetId: "eng-7b-3", type: "prerequisite", reason: "先熟悉未來式 will 的結構，再練習副詞子句中用現在式替代的轉換。" },
+      { targetId: "eng-9a-2", type: "extension", reason: "對照名詞子句 if/whether 的語序與時態，避免兩大 if 題型混淆。" },
+    ],
+  },
+  {
+    id: "eng-9a-2",
+    subjectId: "english",
+    semester: "9A",
+    subDiscipline: "文法句型",
+    unitTitle: "被動語態與名詞子句（that / whether / Wh-）",
+    curriculumCode: "B-Ⅳ-8",
+    title: "被動語態與名詞子句（that / whether / Wh-）",
+    summary: "熟練各時態被動語態 `be + p.p.` 的變化公式，並掌握 `that / whether / if / Wh-` 間接問句「肯定直述語序」的必考原則。",
+    keyPoints: [
+      "被動語態核心結構：`be + p.p. (+ by + 行為者)`。時態只改 `be` 動詞：現在被動 `is/are + p.p.`、過去被動 `was/were + p.p.`、未來被動 `will be + p.p.`、完成被動 `have/has been + p.p.`。",
+      "不及物動詞（如 `happen, occur, die, arrive, appear, belong to`）**永遠沒有被動語態**！例如「車禍發生了」只能說 `The accident happened.`。",
+      "間接問句（Wh- / whether / if 引導名詞子句）必守「**連接詞＋主詞＋動詞（直述語序）**」，不可保留 `do/does/did` 或把 be/助動詞放主詞前。",
+      "選擇用 `whether` 不可用 `if` 的場合：①後接 `or not` 緊鄰時（`whether or not`）②當主詞放句首時 ③在介系詞之後時。",
+    ],
+    formulasOrRules: [
+      "被動速改：主動受詞變主詞 → 依原時態寫 be 動詞 → 主要動詞一律改 p.p. → 補 by",
+      "間接問句還原口訣：「Wh- 留下，do/does/did 丟掉，動詞時態/三單還原回直述句！」",
+    ],
+    misconceptions: [
+      "看到 `was happened` 立刻劃叉！`happen` 是不及物動詞，沒有受詞也就絕不能改成被動語態。",
+      "間接問句高頻錯誤：`Do you know where does he live?`（錯）→ 必須刪去 `does` 並把 s 還給 `live`：`Do you know where he lives?`！",
+    ],
+    exampleSentences: [
+      { en: "The bridge was built ten years ago, and it is cleaned twice a month.", zh: "這座橋是十年前蓋的，而且每個月清潔兩次。", highlight: "過去被動 was built（ten years ago）；現在習慣被動 is cleaned（twice a month）。" },
+      { en: "Could you tell me whether the library opens on Mondays and where it is?", zh: "你能告訴我圖書館週一是否開門，以及它在哪裡嗎？", highlight: "間接問句用直述語序：whether + S + opens；where + it + is（非 is it）。" },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請把「Where did she buy the bag?」合併成「I want to know ...」的間接問句並交代動詞變化；再舉一個絕不能寫被動語態的英文動詞。",
+    feynmanKeywords: ["被動語態", "be + p.p.", "happen", "名詞子句", "間接問句", "whether", "直述語序"],
+    edges: [
+      { targetId: "eng-9a-1", type: "prerequisite", reason: "結合現在完成式與不規則 p.p. 變化表，輕鬆推導所有時態的被動結構。" },
+      { targetId: "eng-8b-3", type: "prerequisite", reason: "與副詞子句 if「如果」對照，澈底釐清 whether / if 名詞子句時態規則。" },
+    ],
+  },
+  {
+    id: "eng-9a-3",
+    subjectId: "english",
+    semester: "9A",
+    subDiscipline: "文法句型",
+    unitTitle: "關係子句（形容詞子句）與附和句",
+    curriculumCode: "B-Ⅳ-8",
+    title: "關係子句（形容詞子句）與附和句",
+    summary: "拆解關係代名詞 `who / which / that` 的先行詞判斷、受格省略規則與動詞單複數一致，並熟記 `so / neither / too / either` 附和句與附加問句。",
+    keyPoints: [
+      "關係代名詞看**先行詞**：人用 `who`、事物／動物用 `which`、`that` 兩者通用；但遇到「人＋物／最高級／序數／the only / the very / all / no」優先用 `that`。",
+      "主格關代**不可省略**，且關係子句裡的動詞單複數**必須配合先行詞**（`The girl who likes cats is my sister.`）。",
+      "受格關代可省略；若介系詞移至關代前（`the city in which I live`），不可用 `that` 也不可省略。",
+      "簡短附和句與附加問句：肯定附和 `too / So + 助動詞/be + 主詞`；否定附和 `either / Neither + 助動詞/be + 主詞`；附加問句採「前肯後否、前否後肯」（`Let's..., shall we?`）。",
+    ],
+    formulasOrRules: [
+      "關係子句三檢核：①先圈先行詞（人/物/單複數） ②看子句缺主詞還是受詞 ③決定動詞單複數與關代",
+      "附加問句陷阱詞：hardly / seldom / never / few / little 屬「否定語意」，後方附加問句必須用肯定！",
+    ],
+    misconceptions: [
+      "中式英文常見錯誤：「The book that I bought it yesterday is great.」關係子句裡**不可重複保留**被替代的受詞 `it`！",
+      "附和句必須呼應前句的動詞種類：前句是 `I am tired.` 就要答 `So am I.`（而非 `So do I.`）；前句含 `has + p.p.` 完成式就用 `So have I.`。",
+    ],
+    exampleSentences: [
+      { en: "The boy who is wearing a red cap speaks English better than I do.", zh: "戴著紅帽子的那個男孩英文說得比我好。", highlight: "先行詞 The boy 為單數人，故配 who + is；全句主動詞 speaks 亦須配單數。" },
+      { en: "Tina seldom stays up late, does she? No, she doesn't, and neither do I.", zh: "Tina 很少熬夜，對吧？對，她不會，我也不會。", highlight: "seldom 具否定意，附加問句用肯定 does she；否定附和用 neither do I。" },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "為什麼「The girl who I met her yesterday」是錯的？請同時解釋看到「seldom」時附加問句和附和句該怎麼選。",
+    feynmanKeywords: ["關係代名詞", "先行詞", "who", "which", "that", "So", "Neither", "附加問句"],
+    edges: [
+      { targetId: "eng-9a-1", type: "prerequisite", reason: "整合九上三大複合句型，能看懂會考閱讀長難句的修飾層次。" },
+      { targetId: "eng-9b-2", type: "extension", reason: "在長篇閱讀裡迅速剝離關係子句，立刻抓出主句的核心主詞與動詞！" },
+    ],
+  },
+  {
+    id: "eng-9b-2",
+    subjectId: "english",
+    semester: "9B",
+    subDiscipline: "閱讀理解",
+    unitTitle: "長篇閱讀理解與克漏字高階推論",
+    curriculumCode: "Ae-Ⅳ-6",
+    title: "長篇閱讀理解與克漏字高階推論",
+    summary: "彙整會考 19～43 題長篇閱讀與克漏字策略：剝離修飾找主幹、代名詞指涉追蹤、語境猜字、以及轉折與因果連線推論。",
+    keyPoints: [
+      "克漏字先看「空格前後句＋時態線索」：若全文在敘述過去故事，選項動詞一律優先檢驗過去式／過去完成邏輯；若前後語氣反轉，優先挑 `However / But / Although / Instead`。",
+      "主旨題（main idea）掃描「標題、首段末句、各段第一句」：只講到某一個小例子的細節選項屬於太窄（too narrow）干擾項。",
+      "推論題（What can we learn / infer...?）必須有文本證據支撐，避開含有 `always / never / only / must / all` 的過度極端選項。",
+      "遇到超綱生字別慌！善用同位語（逗號解釋）、轉折對比（`unlike / while / instead of`）與字首字尾（`un- / dis- / -less / -ful`）推測正負語氣與詞義。",
+    ],
+    formulasOrRules: [
+      "閱讀破題三步：①先掃題目圈關鍵人名／年份／問點 ②回原文定位前後兩句精讀 ③逐一排除無中生有與誇大選項",
+      "代名詞追蹤（it / they / this / ones）：往「前一句」找單複數與語意相符的名詞，絕不能只看最近的名詞",
+    ],
+    misconceptions: [
+      "切忌「用生活常識直接選答案」！會考閱讀題問的是「According to the reading」，即使某選項在現實中聽起來很正確，只要文章沒支持就不能選。",
+      "看到長句先用括號框出「介系詞片語」與「關係子句（who/which/that）」，剩下的「主詞＋動詞＋受詞」通常不到 8 個字，瞬間就懂！",
+    ],
+    exampleSentences: [
+      { en: "Unlike traditional farms that need large fields, vertical farms grow vegetables inside tall buildings.", zh: "不同於需要大片農地的傳統農場，垂直農場在高樓建築內部種植蔬菜。", highlight: "Unlike 引出對比關係，就算不認識 vertical 也能推測其與傳統大片土地相反。" },
+      { en: "Although the app was free at first, users soon realized it charged for most useful features.", zh: "雖然這款應用程式起初免費，使用者很快就發現多數實用功能都要收費。", highlight: "Although 標記轉折：從 free 推測後句語意必轉向收費或限制。" },
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "當你在會考長篇閱讀遇到完全不認識的單字，以及找不到主旨題答案時，你會分別使用哪三個線索來破題？",
+    feynmanKeywords: ["克漏字", "主旨", "推論", "對比", "轉折詞", "代名詞", "字首字尾"],
+    edges: [
+      { targetId: "eng-9b-1", type: "prerequisite", reason: "結合英聽與克漏字基礎技巧，完成英語全卷 43 題實戰訓練。" },
+      { targetId: "eng-9a-3", type: "prerequisite", reason: "學會框出關係子句，長難句閱讀速度與精準度立刻大幅提升。" },
+    ],
+  },
+
+  // ==================== 數學（5 章節） ====================
+  {
+    id: "math-7b-3",
+    subjectId: "math",
+    semester: "7B",
+    subDiscipline: "數與代數",
+    unitTitle: "比與比例式、正反比",
+    curriculumCode: "N-7-9",
+    title: "比與比例式、正反比",
+    summary: "熟練比值化簡、內積等於外積比例式、連比 $a:b:c$ 合併技巧，並以 $y=kx$ 與 $xy=k$ 精準區分正比與反比關係。",
+    keyPoints: [
+      "比例式核心：$a:b = c:d \\iff ad = bc$（內項乘積＝外項乘積），也常設 $a=kr, b=mr$ 代入求值。",
+      "連比合併找最小公倍數：已知 $a:b=2:3$ 且 $b:c=4:5$，將共同項 $b$ 統整為 $12$，得 $a:b:c = 8:12:15$。",
+      "正比關係：$y = kx$（$k \\neq 0$），比值 $y/x = k$ 固定，圖形為**過原點直線**；反比關係：$xy = k$（$k \\neq 0$），乘積固定，圖形為雙曲線。",
+      "遇到「甲數的 $2/3$ 等於乙數的 $4/5$」時，令等式等於 $1$（或共同倍數 $4$），立刻得到甲 $: $乙 $= 3/2 : 5/4 = 6:5$。",
+    ],
+    formulasOrRules: [
+      "$a:b = c:d \\iff ad = bc$（內積＝外積）",
+      "正比：$y = kx$（同倍增減，過原點）；反比：$xy = k$（一倍增、另一倍減）",
+    ],
+    misconceptions: [
+      "「$x$ 增加，$y$ 也增加」**不一定**是正比！例如 $y = 2x + 3$ 雖同步增加但不過原點，比值不固定，故不是正比。",
+      "「$x$ 增加，$y$ 減少」也**不一定**是反比！如「一瓶水喝掉 $x$ mL 剩下 $y$ mL」（$x+y=500$）是和固定而非**積固定**，不是反比。",
+    ],
+    realLifeScenarios: [
       {
-        "targetId": "eng-7a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "現在進行式：Be (am/is/are) + V-ing",
-      "祈使句：原形動詞開頭；否定 Don't + V原形"
-    ],
-    "exampleSentences": [
-      {
-        "en": "Look! The students are practicing basketball on the playground.",
-        "zh": "看！學生們正在操場上練習打籃球。",
-        "highlight": "Look! + are practicing（現在進行式）"
+        title: "食譜縮放與手搖飲黃金比例",
+        scenario: "食譜寫「糖：水：茶 = 1 : 4 : 15」做 $400\\text{ mL}$；若班會要一次調 $3\\text{ L}$，只要算出 $1+4+15=20$ 份，再等比例乘以 $7.5$ 份就能保持同樣甜度。",
+        takeaway: "總量按連比分配時，先相加總份數求出「1 份量」，最不易算錯。",
       },
-      {
-        "en": "Don't run in the hallway, please.",
-        "zh": "請不要在走廊上奔跑。",
-        "highlight": "Don't + 原形動詞（否定祈使句）"
-      }
-    ]
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "為什麼「身高隨著年齡長高」不是正比、「總頁數固定時，已讀頁數和未讀頁數」也不是反比？請寫出判斷正反比的唯一鐵律。",
+    feynmanKeywords: ["比例式", "內項乘積", "連比", "正比", "反比", "原點", "乘積"],
+    edges: [
+      { targetId: "math-7b-1", type: "prerequisite", reason: "結合聯立與直線方程式，看懂正比為何必然是過原點的直線。" },
+      { targetId: "math-9a-1", type: "extension", reason: "相似三角形邊長比與面積平方比，核心運算就是比例式與連比！" },
+    ],
   },
   {
-    "id": "eng-7a-3",
-    "subjectId": "english",
-    "semester": "7A",
-    "subDiscipline": "文法句型",
-    "unitTitle": "一般動詞現在簡單式與助動詞 can",
-    "curriculumCode": "B-Ⅳ-2",
-    "title": "一般動詞現在簡單式與助動詞 can",
-    "summary": "專攻 7A「一般動詞現在簡單式與助動詞 can」，強化會考必考文法句型結構、高頻搭配詞與語境辨析能力。",
-    "keyPoints": [
-      "第三人稱單數動詞變化（s / es / ies）",
-      "助動詞 do / does 疑問與否定（後接原形動詞）",
-      "can 表能力與請求",
-      "會考解題心法：作答文法題務必先圈出「時間副詞、主詞單複數與連接詞」，再鎖定正確動詞變化。"
+    id: "math-8a-3",
+    subjectId: "math",
+    semester: "8A",
+    subDiscipline: "幾何",
+    unitTitle: "平方根運算與畢氏定理",
+    curriculumCode: "N-8-1 / N-8-2 / S-8-6",
+    title: "平方根運算與畢氏定理",
+    summary: "掌握平方根正負判別、最簡根式化簡與有理化分母，並活用畢氏定理 $a^2+b^2=c^2$ 計算直角三角形邊長與平面兩點距離。",
+    keyPoints: [
+      "名詞辨別：$9$ 的平方根是 $\\pm 3$（兩個）；但根號符號 $\\sqrt{9}$ 只代表「**正**平方根」$= 3$，且 $\\sqrt{a^2} = |a|$。",
+      "根式乘除可直接合併：$\\sqrt{a}\\times\\sqrt{b}=\\sqrt{ab}$；加減則必須先化為「最簡同類根式」才能合併係數（如 $2\\sqrt{3}+5\\sqrt{3}=7\\sqrt{3}$）。",
+      "畢氏定理：$Rt\\triangle$ 中「兩股平方和＝斜邊平方」$a^2+b^2=c^2$；必背整數勾股數：$(3,4,5)$、$(5,12,13)$、$(7,24,25)$、$(8,15,17)$。",
+      "平面兩點距離公式：$AB = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$，本質就是水平距離與鉛直距離構成的直角三角形斜邊。",
     ],
-    "misconceptions": [
-      "練習「一般動詞現在簡單式與助動詞 can」時，最常因忽略前後句時態一致或主詞單複數而掉入會考陷阱。",
-      "不可逐字中翻英直譯句型，應以英文母語句構與固定搭配詞（collocation）為判斷依據。"
+    formulasOrRules: [
+      "$\\sqrt{a^2} = |a|$（當 $a<0$ 時等於 $-a$）",
+      "直角三角形斜邊上的高：$h = \\dfrac{ab}{c}$（面積雙算法：$\\dfrac{1}{2}ab = \\dfrac{1}{2}ch$）",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用一句簡單英文例句示範「一般動詞現在簡單式與助動詞 can」的用法，並用中文解釋為何這裡不能換成其他詞性或時態。",
-    "feynmanKeywords": [
-      "助動詞",
-      "can",
-      "es",
-      "ies"
+    misconceptions: [
+      "千萬別寫 $\\sqrt{9+16} = \\sqrt{9}+\\sqrt{16} = 7$！正確應先算根號內加法 $\\sqrt{25}=5$；根號對乘除可拆，對加減**不可拆**。",
+      "看到直角三角形給兩邊長「$3$ 和 $4$」時，要確認有沒有說「兩股」：如果沒說，第三邊除了斜邊 $5$，也可能是股長 $\\sqrt{4^2-3^2}=\\sqrt{7}$！",
     ],
-    "edges": [
+    realLifeScenarios: [
       {
-        "targetId": "eng-7a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "三單動詞變化：一般 +s；ch/sh/s/x/o +es；子音+y 去y+ies",
-      "助動詞 do / does / can 後面接原形動詞"
-    ],
-    "exampleSentences": [
-      {
-        "en": "She studies English for thirty minutes every night.",
-        "zh": "她每天晚上讀三十分鐘英文。",
-        "highlight": "studies（第三人稱單數現在式）"
+        title: "電視與手機螢幕的「吋」怎麼量？",
+        scenario: "標示 $65$ 吋的電視指的不是寬度也不是高度，而是**對角線長度**！用寬高比 $16:9$ 配合畢氏定理就能反推客廳電視櫃夠不夠放。",
+        takeaway: "看到長方形對角線、梯子靠牆或衛星定位直線距離，第一步就畫直角三角形。",
       },
-      {
-        "en": "Does your brother play the guitar?",
-        "zh": "你哥哥會彈吉他嗎？",
-        "highlight": "Does + 主詞 + 原形動詞"
-      }
-    ]
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請解釋「16 的平方根」和「√16」差別在哪裡，並舉一個題目沒說誰是斜邊時會出現兩種答案的畢氏定理例子。",
+    feynmanKeywords: ["平方根", "最簡根式", "斜邊", "畢氏定理", "勾股數", "兩點距離"],
+    edges: [
+      { targetId: "math-8a-1", type: "prerequisite", reason: "與乘法公式並用，可快速化簡分母有理化與根式展開。" },
+      { targetId: "math-9a-1", type: "extension", reason: "幾何解題常先用畢氏定理求邊長，再接相似形比例算出未知線段。" },
+    ],
   },
   {
-    "id": "eng-7b-2",
-    "subjectId": "english",
-    "semester": "7B",
-    "subDiscipline": "文法句型",
-    "unitTitle": "過去簡單式（Be 動詞與一般動詞）",
-    "curriculumCode": "B-Ⅳ-3",
-    "title": "過去簡單式（Be 動詞與一般動詞）",
-    "summary": "專攻 7B「過去簡單式（Be 動詞與一般動詞）」，強化會考必考文法句型結構、高頻搭配詞與語境辨析能力。",
-    "keyPoints": [
-      "was / were 與規則／不規則動詞過去式",
-      "did 疑問與否定句（後接原形）",
-      "過去時間副詞 yesterday, ... ago, last ...",
-      "會考解題心法：作答文法題務必先圈出「時間副詞、主詞單複數與連接詞」，再鎖定正確動詞變化。"
+    id: "math-8b-3",
+    subjectId: "math",
+    semester: "8B",
+    subDiscipline: "函數與統計",
+    unitTitle: "線型函數與圖形",
+    curriculumCode: "F-8-1 / F-8-2",
+    title: "線型函數與圖形",
+    summary: "理解函數「一對一或多對一」定義，精通一次函數 $y=ax+b$ 斜率正負與截距意義、常數函數 $y=b$ 水平線與兩線交點應用。",
+    keyPoints: [
+      "函數定義：每一個輸入值 $x$，都**恰有唯一**一個對應的 $y$ 值（鉛直線檢驗：垂直線與圖形交點最多 1 個）。",
+      "線型函數通式 $y = ax + b$：$a>0$ 圖形由左下往右上傾斜（遞增）、$a<0$ 由左上往右下傾斜（遞減）；$b$ 為與 $y$ 軸交點 $(0, b)$。",
+      "當 $a=0$ 時為常數函數 $y = b$，圖形為平行 $x$ 軸的**水平線**；注意鉛直線 $x = k$ **不是**函數。",
+      "會考應用題：兩方案計費直線的交點即「費用相同」的臨界點，交點左右兩側各有一條直線在下方（較便宜）。",
     ],
-    "misconceptions": [
-      "練習「過去簡單式（Be 動詞與一般動詞）」時，最常因忽略前後句時態一致或主詞單複數而掉入會考陷阱。",
-      "不可逐字中翻英直譯句型，應以英文母語句構與固定搭配詞（collocation）為判斷依據。"
+    formulasOrRules: [
+      "兩點求直線：先設 $y=ax+b$，代入兩點解聯立；斜率 $a = \\dfrac{y_2-y_1}{x_2-x_1}$",
+      "平行線特徵：斜率 $a$ 相同但常數項 $b$ 不同；$y$ 軸截距 $= b$，$x$ 軸截距 $= -b/a$",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用一句簡單英文例句示範「過去簡單式（Be 動詞與一般動詞）」的用法，並用中文解釋為何這裡不能換成其他詞性或時態。",
-    "feynmanKeywords": [
-      "過去簡單式",
-      "Be",
-      "動詞",
-      "一般動詞"
+    misconceptions: [
+      "多對一是函數（例如全班身高對應同一個值 $y=160$），但「一對多」（如 $x^2+y^2=1$ 圓或鉛直線 $x=3$）**不是**函數！",
+      "解電信費率或停車場折線圖時，常數平段代表「固定月租／最高收費上限」，切忌把整段都套同一個 $y=ax+b$ 斜率。",
     ],
-    "edges": [
+    realLifeScenarios: [
       {
-        "targetId": "eng-7b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "過去簡單式：V-ed 或不規則變化；did + 原形動詞",
-      "時間線索：yesterday, last week, two days ago"
-    ],
-    "exampleSentences": [
-      {
-        "en": "We visited the science museum with our teacher yesterday.",
-        "zh": "我們昨天和老師一起參觀了科博館。",
-        "highlight": "visited ... yesterday（過去式）"
+        title: "手機吃到飽與計量方案哪個划算？",
+        scenario: "甲方案「月租 $199$ 元＋每 GB $50$ 元」寫成 $y=199+50x$；乙方案「不限流量 $499$ 元」寫成常數函數 $y=499$。解交點 $x=6\\text{ GB}$ 就知道每月超過 $6\\text{ GB}$ 選乙更省。",
+        takeaway: "看到兩條直線交會，交點左低右高直接決定「用量少選誰、用量多選誰」。",
       },
-      {
-        "en": "Did you bring your umbrella this morning?",
-        "zh": "你今天早上有帶雨傘嗎？",
-        "highlight": "Did + 主詞 + bring（原形）"
-      }
-    ]
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請用「自動販賣機按鈕與飲料」比喻為什麼「多對一是函數、一對多不是函數」，並說明 $y=ax+b$ 中 $a$ 和 $b$ 各自改變會讓直線怎麼動。",
+    feynmanKeywords: ["函數", "一次函數", "常數函數", "斜率", "截距", "交點", "鉛直線"],
+    edges: [
+      { targetId: "math-7b-1", type: "prerequisite", reason: "直線方程式的聯立解就是兩函數圖形的交點坐標。" },
+      { targetId: "math-9b-1", type: "extension", reason: "由直線一次函數升級至九下二次函數拋物線的頂點平移與極值。" },
+    ],
   },
   {
-    "id": "eng-7b-3",
-    "subjectId": "english",
-    "semester": "7B",
-    "subDiscipline": "文法句型",
-    "unitTitle": "未來式與日期、天氣表達",
-    "curriculumCode": "B-Ⅳ-3",
-    "title": "未來式與日期、天氣表達",
-    "summary": "專攻 7B「未來式與日期、天氣表達」，強化會考必考文法句型結構、高頻搭配詞與語境辨析能力。",
-    "keyPoints": [
-      "will + V原形 與 be going to + V原形",
-      "天氣主詞 It / We 與序數日期表達",
-      "基礎對話聽力辨識（時間、價格、地點）",
-      "會考解題心法：作答文法題務必先圈出「時間副詞、主詞單複數與連接詞」，再鎖定正確動詞變化。"
+    id: "math-9a-3",
+    subjectId: "math",
+    semester: "9A",
+    subDiscipline: "幾何",
+    unitTitle: "推理證明與三角形三心（外心／內心／重心）",
+    curriculumCode: "S-9-8 / S-9-9 / S-9-11",
+    title: "推理證明與三角形三心（外心／內心／重心）",
+    summary: "徹底釐清外心、內心、重心的作圖來源、等距性質與關鍵角度／面積比例公式，並學會書寫嚴謹的幾何推理證明。",
+    keyPoints: [
+      "**外心 $O$**（三邊中垂線交點／外接圓圓心）：到三**頂點**等距（$OA=OB=OC=R$）。銳角在內、直角在**斜邊中點**、鈍角在外。",
+      "**內心 $I$**（三角平分線交點／內切圓圓心）：到三**邊**等距（$r$）。必在三角形內部；面積 $= rs$（$s$ 為半周長），$\\angle BIC = 90^\\circ + \\dfrac{1}{2}\\angle A$。",
+      "**重心 $G$**（三中線交點）：重心把每條中線分成 **頂點 $: $中點 $= 2:1$**，且將三角形平分成 **6 塊面積相等**的小三角形。",
+      "直角三角形專屬速算：外接圓半徑 $R = \\dfrac{c}{2}$；內切圓半徑 $r = \\dfrac{a+b-c}{2}$。",
     ],
-    "misconceptions": [
-      "練習「未來式與日期、天氣表達」時，最常因忽略前後句時態一致或主詞單複數而掉入會考陷阱。",
-      "不可逐字中翻英直譯句型，應以英文母語句構與固定搭配詞（collocation）為判斷依據。"
+    formulasOrRules: [
+      "三心位置口訣：「外垂頂、內角邊、重中 2 比 1」",
+      "外心圓心角：銳角 $\\angle BOC = 2\\angle A$；鈍角 $\\angle BOC = 360^\\circ - 2\\angle A$",
+      "正三角形特殊性質：外心、內心、重心三心重合（$R:r = 2:1$）",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用一句簡單英文例句示範「未來式與日期、天氣表達」的用法，並用中文解釋為何這裡不能換成其他詞性或時態。",
-    "feynmanKeywords": [
-      "未來式",
-      "日期",
-      "天氣表達",
-      "will"
+    misconceptions: [
+      "鈍角三角形的外心 $O$ 在三角形**外部**，此時 $\\angle BOC = 360^\\circ - 2\\angle A$，絕不是直接 $2\\angle A$！",
+      "「面積平分 6 等份」是**重心**的性質，只有等腰/正三角形某些線才重合；外心與內心並不負責平分中線或切成 6 塊等面積。",
     ],
-    "edges": [
+    realLifeScenarios: [
       {
-        "targetId": "eng-7b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "未來式：will + V原形 / be going to + V原形",
-      "天氣表達：It is rainy/sunny. / It rains a lot in summer."
-    ],
-    "exampleSentences": [
-      {
-        "en": "It is going to rain this afternoon, so take a raincoat.",
-        "zh": "今天下午要下雨了，所以帶件雨衣吧。",
-        "highlight": "be going to + V原形"
+        title: "基地台選址 vs 消防隊設站",
+        scenario: "若三個村莊剛好連成三角形，想設一座**到三個村莊直線距離相同**的廣播塔要選「外心」；想設一座**到三條主要公路垂直距離一樣近**的加水站則要選「內心」。",
+        takeaway: "題幹寫「到三頂點等距」找外心；「到三邊等距」找內心；「平衡支點」找重心。",
       },
-      {
-        "en": "We have a lot of rain in Taipei in winter.",
-        "zh": "台北冬天有很多雨。",
-        "highlight": "人/地方 + have + rain（名詞）"
-      }
-    ]
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請用一張對照表口頭說出外心、內心、重心的「作圖線、到誰等距、特殊位置、必背公式」，並提醒直角三角形求 $R$ 與 $r$ 的速算法。",
+    feynmanKeywords: ["外心", "內心", "重心", "中垂線", "角平分線", "中線", "2:1", "斜邊中點"],
+    edges: [
+      { targetId: "math-9a-2", type: "prerequisite", reason: "結合圓心角、圓周角與切線垂直半徑性質，完整理解外接圓與內切圓。" },
+      { targetId: "math-8b-1", type: "prerequisite", reason: "三心距離相等與比例證明皆以全等三角形（RHS / SAS / ASA）為地基。" },
+    ],
   },
   {
-    "id": "eng-8a-2",
-    "subjectId": "english",
-    "semester": "8A",
-    "subDiscipline": "文法句型",
-    "unitTitle": "不定詞（to V）與動名詞（V-ing）",
-    "curriculumCode": "B-Ⅳ-5",
-    "title": "不定詞（to V）與動名詞（V-ing）",
-    "summary": "專攻 8A「不定詞（to V）與動名詞（V-ing）」，強化會考必考文法句型結構、高頻搭配詞與語境辨析能力。",
-    "keyPoints": [
-      "want / plan / decide + to V vs enjoy / practice / keep + V-ing",
-      "虛主詞 It is + adj. + (for 人) + to V",
-      "動名詞當主詞視為單數、介系詞後接 V-ing",
-      "會考解題心法：作答文法題務必先圈出「時間副詞、主詞單複數與連接詞」，再鎖定正確動詞變化。"
+    id: "math-9b-3",
+    subjectId: "math",
+    semester: "9B",
+    subDiscipline: "函數與統計",
+    unitTitle: "統計四分位數、盒狀圖與古典機率",
+    curriculumCode: "D-9-1 / D-9-2 / D-9-3",
+    title: "統計四分位數、盒狀圖與古典機率",
+    summary: "精通已排序資料的 $Q_1, Q_2, Q_3$ 四分位數定位、盒狀圖區間判讀與跨組比較，並正確區分「放回／不放回」的等可能機率列舉。",
+    keyPoints: [
+      "四分位數必先由小到大**排序**：共 $n$ 筆資料，若 $n\\times p$ 為整數取第 $k$ 與第 $k+1$ 筆的平均；若非整數則無條件進位取該順位。",
+      "盒狀圖五數總結：最小值、$Q_1$、$Q_2$（中位數）、$Q_3$、最大值，把資料分成人數約各占 **25%** 的四段；四分位距 $IQR = Q_3 - Q_1$（代表中間 50% 分散程度）。",
+      "盒狀圖只告訴你「位置與區間人數比例」，**看不出總人數與平均數**，也無法確定某一個區間內的具體數值分布。",
+      "古典機率公式：$P(E) = \\dfrac{\\text{符合條件的等可能結果數}}{\\text{全部等可能結果數}}$，兩步驟事件務必畫**樹狀圖或 $6\\times 6$ 表格**，區分「取後放回 vs 不放回」。",
     ],
-    "misconceptions": [
-      "練習「不定詞（to V）與動名詞（V-ing）」時，最常因忽略前後句時態一致或主詞單複數而掉入會考陷阱。",
-      "不可逐字中翻英直譯句型，應以英文母語句構與固定搭配詞（collocation）為判斷依據。"
+    formulasOrRules: [
+      "盒狀圖人數比例：最小值～$Q_1$（25%）、$Q_1$～$Q_2$（25%）、$Q_2$～$Q_3$（25%）、$Q_3$～最大值（25%）",
+      "不放回一次抽兩球：用 $(A,B)$ 編號窮舉，總數少算重複順序避免分母出錯",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用一句簡單英文例句示範「不定詞（to V）與動名詞（V-ing）」的用法，並用中文解釋為何這裡不能換成其他詞性或時態。",
-    "feynmanKeywords": [
-      "不定詞",
-      "to",
-      "動名詞",
-      "V-ing"
+    misconceptions: [
+      "「盒子畫得比較長，代表裡面的人數比較多」是頭號大陷阱！盒子每一段代表的是**固定約 25% 比例的人數**，盒子長只代表那段分數比較**分散**。",
+      "會考常考「硬幣連擲兩次，至少出現一次正面機率是 $2/3$ 還是 $3/4$？」記得必須展開等可能樣本空間 `(正,正),(正,反),(反,正),(反,反)` 共 4 種，故為 $3/4$。",
     ],
-    "edges": [
+    realLifeScenarios: [
       {
-        "targetId": "eng-8a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "接 to V：want, plan, decide, hope, need",
-      "接 V-ing：enjoy, practice, keep, finish, mind, avoid"
-    ],
-    "exampleSentences": [
-      {
-        "en": "I enjoy listening to English podcasts while walking home.",
-        "zh": "我喜歡走路回家時聽英文播客。",
-        "highlight": "enjoy + V-ing"
+        title: "段考成績與薪資報告防誤導",
+        scenario: "某公司宣傳平均月薪 8 萬元，但盒狀圖 $Q_2$ 只有 3.8 萬、右側鬚線拉到 50 萬——這代表少數高薪主管拉高平均，大多數員工薪水其實集中在中低區間。",
+        takeaway: "遇到極端值時，看中位數 $Q_2$ 與四分位距 $IQR$ 比看平均數更真實！",
       },
-      {
-        "en": "They decided to join the beach cleanup this Saturday.",
-        "zh": "他們決定這週六參加淨灘活動。",
-        "highlight": "decide + to V"
-      }
-    ]
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "班上兩次段考盒狀圖中，某段「鬚線變短、但中間盒子拉得很寬」，這代表全班分數分布出現了什麼變化？並解釋抽球「取後不放回」為什麼會改變第二次機率。",
+    feynmanKeywords: ["四分位數", "盒狀圖", "25%", "分散", "IQR", "中位數", "樹狀圖", "不放回"],
+    edges: [
+      { targetId: "math-7b-2", type: "prerequisite", reason: "先懂七下平均數、中位數與眾數意義，再銜接四分位數與盒狀圖。" },
+      { targetId: "math-9b-1", type: "extension", reason: "把機率樹狀圖與盒狀圖運用於數學非選公平性論證題。" },
+    ],
+  },
+
+  // ==================== 社會（8 章節） ====================
+  {
+    id: "soc-7a-3",
+    subjectId: "social",
+    semester: "7A",
+    subDiscipline: "歷史",
+    unitTitle: "歷史：史前台灣、大航海時代與鄭氏／清領前期",
+    curriculumCode: "歷 Aa-Ⅳ-1 / 歷 Ba-Ⅳ-1",
+    title: "歷史：史前台灣、大航海時代與鄭氏／清領前期",
+    summary: "串聯台灣從史前文化（十三行／卑南）、荷西競逐、鄭氏軍屯到清領前期「渡臺禁令、水圳開墾、郊商與械鬥」的經濟與社會演變。",
+    keyPoints: [
+      "史前代表：舊石器（長濱文化：敲擊打製、已知用火、無農耕）；新石器（大坌坑繩紋陶、卑南玉器石板棺）；金屬器（十三行：煉鐵與玻璃珠對外貿易）。",
+      "荷西競逐（17世紀）：荷蘭佔南部（大員／熱蘭遮城，出口蔗糖鹿皮、新港文書羅馬拼音教化）；西班牙佔北部（雞籠淡水／聖薩爾瓦多城，對日貿易並傳天主教）。",
+      "鄭氏時期（1662–1683）：鄭成功逐荷實施「軍屯」解決糧荒；陳永華興建台南孔廟推行科舉與儒學；與英日東南亞轉口貿易抗衡清朝海禁。",
+      "清領前期（1683–1858）：設「渡臺禁令」採為防臺而治臺（消極政策）；民間合資修築水圳（八堡圳、瑠公圳、曹公圳）與「郊商」（北郊／南郊／糖郊）促成「一府二鹿三艋舺」，並發生閩客／漳泉分類械鬥。",
+    ],
+    formulasOrRules: [
+      "台灣早期時代口訣：「長濱打石 → 十三行煉鐵 → 南荷北西 → 鄭氏軍屯孔廟 → 清領水圳郊商府鹿艋」",
+      "清領治臺轉折：前消極（防範反清、渡臺禁令、劃番界）→ 後期開港與牡丹社事件後轉積極建設",
+    ],
+    misconceptions: [
+      "「新港文書」是荷蘭傳教士教導**平埔族西拉雅人**用羅馬字母拼寫母語的契約文書（俗稱番仔契），並非漢文也非清朝官方推行的文字！",
+      "分類械鬥多發生在**同祖籍的民間利益競爭**（水源、土地、商業利益），常出現「漳泉械鬥、閩客械鬥」；與反抗官府統治的民變（朱一貴、林爽文、戴潮春）性質不同。",
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請用時間軸比較荷蘭、鄭氏與清領前期對台灣土地開發與貿易的目標差異，並舉出「民變」和「分類械鬥」本質上有何不同。",
+    feynmanKeywords: ["十三行", "熱蘭遮城", "新港文書", "軍屯", "渡臺禁令", "郊商", "分類械鬥"],
+    edges: [
+      { targetId: "soc-7b-1", type: "extension", reason: "銜接七下清領後期開港通商、日治現代化與戰後台灣史完整脈絡。" },
+      { targetId: "soc-7a-1", type: "cross_subject", reason: "結合季風風向與台灣西部港灣地形，理解為何荷蘭據台南、一府二鹿三艋舺皆在西岸。" },
+    ],
   },
   {
-    "id": "eng-8a-3",
-    "subjectId": "english",
-    "semester": "8A",
-    "subDiscipline": "文法句型",
-    "unitTitle": "四大花費動詞與問路交通表達",
-    "curriculumCode": "B-Ⅳ-5",
-    "title": "四大花費動詞與問路交通表達",
-    "summary": "專攻 8A「四大花費動詞與問路交通表達」，強化會考必考文法句型結構、高頻搭配詞與語境辨析能力。",
-    "keyPoints": [
-      "spend / cost / take / pay 主詞與受詞搭配",
-      "交通方式 by + 交通工具 vs take a + 交通工具",
-      "實用生活告示與海報閱讀",
-      "會考解題心法：作答文法題務必先圈出「時間副詞、主詞單複數與連接詞」，再鎖定正確動詞變化。"
+    id: "soc-7b-3",
+    subjectId: "social",
+    semester: "7B",
+    subDiscipline: "公民",
+    unitTitle: "公民：社會規範、多元文化與社會福利制度",
+    curriculumCode: "公 Ac-Ⅳ-1 / 公 Ad-Ⅳ-2",
+    title: "公民：社會規範、多元文化與社會福利制度",
+    summary: "區辨風俗、倫理道德、宗教與法律四大社會規範的強制力，理解文化相對論與族群平等，並掌握台灣五大社會福利體系。",
+    keyPoints: [
+      "四大社會規範：風俗習慣（約定俗成）、倫理道德（內心良知／外在輿論）、宗教信仰（勸善懲惡與來世信念）、**法律（唯一由國家公權力強制執行）**。",
+      "文化態度三階：「我族中心主義」（拿自己文化評判他者高下）vs「文化相對論」（尊重各文化脈絡差異）vs「多元文化社會」（相互學習共融，反對刻板印象與歧視）。",
+      "社會規範與法律的互動：部分道德已明文入法（如遺棄父母、偷竊）；法律是「道德的最低標準」。",
+      "社會福利五大領域：社會保險（健保、勞保：自助互助繳費）、社會救助（低收入戶急難補助：最後防線）、福利服務（長照、托育）、就業安全與居住醫療保健。",
     ],
-    "misconceptions": [
-      "練習「四大花費動詞與問路交通表達」時，最常因忽略前後句時態一致或主詞單複數而掉入會考陷阱。",
-      "不可逐字中翻英直譯句型，應以英文母語句構與固定搭配詞（collocation）為判斷依據。"
+    formulasOrRules: [
+      "社會保險 vs 社會救助：「保險要先繳保費、遇風險理賠（如健保／勞保）；救助免繳費、經資產審查補助弱勢（如低收入生活費）」",
+      "強制力判定：國家警察／法院介入裁罰＝法律；親友譴責或排擠＝道德／風俗",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用一句簡單英文例句示範「四大花費動詞與問路交通表達」的用法，並用中文解釋為何這裡不能換成其他詞性或時態。",
-    "feynmanKeywords": [
-      "四大花費動詞",
-      "問路交通表達",
-      "spend",
-      "cost"
+    misconceptions: [
+      "健保與勞保都屬於「社會保險」而非「社會救助」：社會保險強調風險分擔與保費互助，且具備強制納保特性，並非完全免費。",
+      "文化相對論並非「所有行為都無限上綱不能批評」：當某種習俗嚴重侵害普世基本人權（如童婚、暴力傷害）時，仍須受人權與法律界線檢驗。",
     ],
-    "edges": [
+    capFrequency: "high",
+    feynmanPrompt: "請用台灣「健保」和「低收入戶生活補助」舉例說明社會保險與社會救助的差別，並解釋「法律是最低限度的道德」是什麼意思。",
+    feynmanKeywords: ["社會規範", "法律", "文化相對論", "刻板印象", "社會保險", "社會救助", "健保"],
+    edges: [
+      { targetId: "soc-7a-2", type: "prerequisite", reason: "從人權尊嚴與多元文化出發，延伸至社會制度如何保障弱勢族群。" },
+      { targetId: "soc-7b-2", type: "cross_subject", reason: "呼應台灣高齡少子化人口結構，理解為何長照與社會福利壓力逐年攀升。" },
+    ],
+  },
+  {
+    id: "soc-8a-3",
+    subjectId: "social",
+    semester: "8A",
+    subDiscipline: "公民",
+    unitTitle: "公民：國家主權、憲法基本權與中央／地方政府",
+    curriculumCode: "公 Ba-Ⅳ-1 / 公 Bb-Ⅳ-1",
+    title: "公民：國家主權、憲法基本權與中央／地方政府",
+    summary: "熟練國家四大構成要素、憲法保障四大基本權與比例原則限制，並釐清台灣中央五院職權與地方自治「均權原則」。",
+    keyPoints: [
+      "國家四要素：人民、領土（含領海 12 浬、領空）、政府、**主權**（對內最高統治權、對外獨立自主權）。",
+      "憲法基本權四大類：平等權（實質平等＝合理差別待遇）、自由權（人身／言論／居住／宗教／祕密通訊）、受益權（請願、訴願、訴訟、受國民教育）、參政權（選舉、罷免、創制、複決、應考試服公職）。",
+      "基本權限制須符合憲法第 23 條（防止妨礙他人自由、避免緊急危難、維持社會秩序、增進公共利益），且必須以**法律**訂定並遵守「比例原則」。",
+      "中央五院與地方自治：總統提名閣揆（行政院長）領導行政院；立法院掌理立法、審查預算、倒閣與提出總統彈劾案；地方採「均權制度」，分直轄市、縣市與鄉鎮市（區無地方自治權）。",
+    ],
+    formulasOrRules: [
+      "救濟三順序：對行政處分不服 → 先「訴願」→ 再打「行政訴訟」（歸行政法院）；民刑事案件打普通法院",
+      "比例原則三檢驗：目的正當（有效性）→ 手段最小侵害（必要性）→ 損害與利益均衡（衡量性）",
+    ],
+    misconceptions: [
+      "「平等權＝每個人待遇完全一模一樣」是錯的！憲法保障的是**實質平等**（例如對身心障礙者保留名額或對高所得採累進稅率），屬合理的差別待遇。",
+      "直轄市底下的「區」（如台北市大安區）是市政府的**派出機關**，區長由市長**指派**而非民選，因此區沒有自治議會與獨立財源；只有縣底下的「鄉／鎮／市」才有民選首長與代表會！",
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請舉一個台灣生活中的例子說明什麼是「實質平等」而非「齊頭式平等」，並說明為什麼直轄市的「區長」不是市民投票選出來的。",
+    feynmanKeywords: ["主權", "平等權", "比例原則", "訴願", "立法院", "均權", "直轄市"],
+    edges: [
+      { targetId: "soc-8b-1", type: "extension", reason: "進階串聯五權制衡、民刑事與行政責任以及少年事件處理程序。" },
+      { targetId: "soc-9a-3", type: "extension", reason: "銜接公民參政權實踐：選舉原則、政黨輪替與民主制衡。" },
+    ],
+  },
+  {
+    id: "soc-8b-3",
+    subjectId: "social",
+    semester: "8B",
+    subDiscipline: "歷史",
+    unitTitle: "歷史：中華民國建立、二戰東亞與當代兩岸關係",
+    curriculumCode: "歷 Ia-Ⅳ-2 / 歷 Ja-Ⅳ-1",
+    title: "歷史：中華民國建立、二戰東亞與當代兩岸關係",
+    summary: "梳理辛亥革命後中國從軍閥割據、五四運動、北伐抗戰到國共內戰遷台與當代兩岸經貿／交流轉變的關鍵因果鏈。",
+    keyPoints: [
+      "清末民初：1911 辛亥革命終結兩千餘年帝制，1912 建立中華民國；袁世凱稱帝失敗後陷入「軍閥割據」混戰。",
+      "1919 五四運動（巴黎和會山東問題導火線）：學生上街抗議賣國，結合新文化運動推廣**白話文、民主與科學**，激起中國民族主義覺醒。",
+      "國民政府統一與抗戰：1926–28 北伐名義統一全國；1931 九一八事變（日本佔東北）；1937 盧溝橋事變全面抗戰；1945 日本投降（台灣脫離日治由中華民國政府接收）。",
+      "1949 國共內戰後兩岸分治：1971 中華民國退出聯合國；1979 中美斷交；1987 台灣**解除戒嚴並開放探親**，兩岸進入互動交流與經貿往來階段（設立海基會／海協會）。",
+    ],
+    formulasOrRules: [
+      "近代東亞關鍵年序：「1911 辛亥 → 1919 五四 → 1928 北伐 → 1931 九一八 → 1937 七七抗戰 → 1945 終戰 → 1949 遷台 → 1971 退聯 → 1987 解嚴探親」",
+      "五四 vs 新文化：新文化重「思想白話文啟蒙」（1915 起）；五四是「巴黎和會引發的愛國示威」（1919）",
+    ],
+    misconceptions: [
+      "注意 1911 辛亥革命後，民主政權並非立刻穩定：緊接著出現袁世凱復辟、軍閥割據，直到 1928 國民政府北伐完成才達成形式統一。",
+      "台灣「解除戒嚴（1987）」與「終止動員戡亂時期（1991）」時間不同：解嚴後開放黨禁報禁與赴中國探親；1991 年終止動員戡亂並於次年展開國會全面改選。",
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請依序排列「五四運動、九一八事變、北伐統一、開放探親、退出聯合國」，並指出 1987 年台灣解除戒嚴對政治與兩岸關係各帶來什麼改變。",
+    feynmanKeywords: ["辛亥革命", "五四運動", "北伐", "九一八", "盧溝橋", "退出聯合國", "解嚴", "探親"],
+    edges: [
+      { targetId: "soc-8a-1", type: "prerequisite", reason: "先理解晚清自強、維新、庚子後新政為何失敗，才懂辛亥革命爆發背景。" },
+      { targetId: "soc-9b-3", type: "cross_subject", reason: "將中國八年抗戰與國共分治放進「二戰與冷戰美蘇對抗」的世界史框架裡理解！" },
+    ],
+  },
+  {
+    id: "soc-9a-2",
+    subjectId: "social",
+    semester: "9A",
+    subDiscipline: "歷史",
+    unitTitle: "歷史：古文明、文藝復興、地理大發現與工業革命",
+    curriculumCode: "歷 Ma-Ⅳ-1 / 歷 Na-Ⅳ-1",
+    title: "歷史：古文明、文藝復興、地理大發現與工業革命",
+    summary: "把握西方歷史從兩河／埃及／希臘羅馬古典基石，走向文藝復興人文覺醒、宗教改革、大航海全球化與啟蒙／工業革命的推進脈絡。",
+    keyPoints: [
+      "上古文明：兩河流域（楔形文字、漢摩拉比法典：以牙還牙）；埃及（尼羅河泛濫、象形文字、金字塔）；希臘（雅典民主 vs 斯巴達軍事）；羅馬（十二表法、帝國擴張與基督教國教化）。",
+      "文藝復興（14–16世紀，發源義大利）：核心精神「**人文主義**」，關注現世與個人價值，以方言創作，由梅第奇等富商贊助。",
+      "地理大發現與宗教改革：1492 哥倫布抵美洲引發「哥倫布大交換」（玉米馬鈴薯傳歐亞、天花傳美洲）；1517 馬丁路德抗議贖罪券提出「因信稱義」促成新教分裂。",
+      "科學革命→啟蒙運動→雙革命：牛頓力學啟發理性思潮；洛克／孟德斯鳩／盧梭提出天賦人權、三權分立、主權在民，影響美國獨立與法國大革命；工業革命則始於英國蒸汽機與棉紡織業。",
+    ],
+    formulasOrRules: [
+      "歐洲近代轉型鏈：「文藝復興（重人）→ 宗教改革（破權威）→ 科學革命（重實證）→ 啟蒙運動（重理性民主）→ 工業革命（重機器量產）」",
+      "兩大法典差異：《漢摩拉比法典》依階級不平等（同態復仇）；《十二表法》羅馬成文法開端保障平民知情權",
+    ],
+    misconceptions: [
+      "「哥倫布大交換」不是單向運輸：美洲輸出玉米、番薯、馬鈴薯、番茄、可可（促成歐亞人口暴增）；舊世界帶入小麥、馬牛羊以及致命的**天花等傳染病**。",
+      "文藝復興並非單純「照抄古希臘羅馬」，而是藉復興古典之名，創發強調「人本、寫實與世俗情感」的新藝術與文學。",
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請解釋為什麼「文藝復興」會率先從義大利爆發，以及「哥倫布大交換」如何同時讓亞洲人口增加卻造成美洲原住民人口驟降。",
+    feynmanKeywords: ["漢摩拉比法典", "人文主義", "文藝復興", "哥倫布大交換", "馬丁路德", "啟蒙運動", "工業革命"],
+    edges: [
+      { targetId: "soc-9a-1", type: "extension", reason: "串聯九上世界史與歐美非洲氣候地形，看懂地理環境如何形塑殖民路線。" },
+      { targetId: "soc-9b-3", type: "extension", reason: "工業革命引發原料市場競爭與帝國主義擴張，成為第一次世界大戰遠因。" },
+    ],
+  },
+  {
+    id: "soc-9a-3",
+    subjectId: "social",
+    semester: "9A",
+    subDiscipline: "公民",
+    unitTitle: "公民：選舉投票、政黨政治與消費者權益",
+    curriculumCode: "公 Bc-Ⅳ-1 / 公 Da-Ⅳ-1",
+    title: "公民：選舉投票、政黨政治與消費者權益",
+    summary: "熟練我國選舉四原則（普通、平等、直接、無記名）與政黨制類型，並運用《消保法》七天猶豫期與理性消費觀念保護自身權益。",
+    keyPoints: [
+      "民主選舉四原則：**普通**（年滿20歲/依規，不限貧富性別）、**平等**（一人一票、票票等值）、**直接**（選民親自投票，非委託代表代選）、**無記名**（秘密投票，防脅迫賄選）。",
+      "公民投票年齡與選舉門檻：目前公職選舉權為年滿 20 歲（選總統亦須在台設籍達法定期間），公投權為年滿 **18 歲**；我國現行採「單一選區兩票制」（區域票選人＋政黨票選不分區）。",
+      "政黨政治類型：一黨專政（無競爭）、一黨獨大、兩黨制（如美英，易輪替）、多黨制（常須組聯合政府）。政黨核心目的為贏得選舉執政，與遊說特定議題的「利益團體」不同。",
+      "消費者權益（《消保法》）：通訊交易（網購）與訪問交易享收貨次日起 **7 天無條件退貨（解除契約）**；實體店面買商品無此 7 天鑑賞期（除非商品有瑕疵）。",
+    ],
+    formulasOrRules: [
+      "選舉四原則情境判別：不可亮票＝無記名；不可買票或灌票＝平等；禁止設財產門檻＝普通；不能找人代投＝直接",
+      "政黨 vs 利益團體：「政黨要提名候選人進政府執政；利益團體（如環團、工會）只遊說影響政策、不直接執政」",
+    ],
+    misconceptions: [
+      "「網購 7 天猶豫期」有例外項目：生鮮易腐敗食品、客製化商品、已拆封衛生用品或影音軟體／數位內容等，依法**排除**七日無條件退貨！",
+      "投票日將選票拍照上傳 IG 展示投給誰，違反的是「無記名（秘密）投票原則」，依法可處高額罰鍰。",
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "小明在實體百貨買球鞋隔天後悔想無條件退貨，店員可以拒絕嗎？那如果是網購呢？另外請舉例說明「政黨」和「環保團體」哪裡不一樣。",
+    feynmanKeywords: ["普通", "平等", "直接", "無記名", "政黨", "利益團體", "消保法", "七天"],
+    edges: [
+      { targetId: "soc-8a-3", type: "prerequisite", reason: "結合憲法參政權與中央立法院架構，徹底看懂單一選區兩票制如何產生立委。" },
+      { targetId: "soc-9b-1", type: "cross_subject", reason: "從消費者權益延伸至經濟學的機會成本、需求曲線與市場供需。" },
+    ],
+  },
+  {
+    id: "soc-9b-2",
+    subjectId: "social",
+    semester: "9B",
+    subDiscipline: "地理",
+    unitTitle: "地理：非洲、大洋洲、兩極地區與全球化議題",
+    curriculumCode: "地 Cc-Ⅳ-1 / 地 Da-Ⅳ-1",
+    title: "地理：非洲、大洋洲、兩極地區與全球化議題",
+    summary: "理解非洲「對稱氣候帶、熱帶栽培業與糧荒」、大洋洲「澳洲盆地大自流井與紐西蘭溫帶海洋畜牧」，以及兩極海冰與全球化議題。",
+    keyPoints: [
+      "非洲地形與氣候：以高原為主（東非大裂谷、撒哈拉沙漠），赤道橫貫中部形成**南北對稱氣候帶**（熱帶雨林→熱帶莽原→熱帶沙漠→地中海型）。",
+      "非洲經濟挑戰：殖民遺留單一出口熱帶栽培業（可可、咖啡、花生），加上糧食不足、人口成長快與族群邊界衝突（直線國界忽略部族分布）。",
+      "大洋洲：澳洲東部大分水嶺阻擋東南信風，迎風坡多雨、背風坡（大自流井盆地）乾燥發展粗放畜牧業；紐西蘭位於西風帶為終年有雨溫帶海洋性氣候，酪農業發達。",
+      "兩極地區比較：北極為「**海洋**（浮冰）周圍是陸地」，有原住民與航道/石油爭奪；南極為「**陸地**（厚冰蓋）周圍是海洋」，簽署《南極條約》禁止軍事開發。",
+    ],
+    formulasOrRules: [
+      "南半球季節與氣候相反：澳洲 1 月是盛夏、7 月是隆冬；地中海型氣候「夏乾冬雨」，在南非開普敦反而是 **6～8 月降雨較多**！",
+      "北極熊在北極（海）、企鵝在南極（陸）——「北極無陸、南極無熊」",
+    ],
+    misconceptions: [
+      "「非洲全境終年炎熱」是刻板印象：東非高原（如吉利馬札羅山、肯亞首都奈洛比）因海拔高，氣溫涼爽四季如春；南非與北非沿海則是冬雨夏乾的地中海型氣候。",
+      "「大洋洲澳洲內陸沙漠是因為離海遠」並非主因：主要是**副熱帶高壓籠罩**加上東部**大分水嶺阻擋太平洋東南信風**造成的雨影效應！",
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "為什麼南非開普敦和澳洲伯斯都是在「6～8 月」下雨？另外請用「海陸分布」比較北極與南極為什麼生態與條約規範差這麼多。",
+    feynmanKeywords: ["對稱氣候", "熱帶栽培業", "大分水嶺", "溫帶海洋性", "南半球", "北極", "南極"],
+    edges: [
+      { targetId: "soc-8b-2", type: "prerequisite", reason: "對照東南亞與南非的熱帶栽培業殖民背景，整合熱帶經濟作物的共同特徵。" },
+      { targetId: "soc-9b-1", type: "cross_subject", reason: "以全球化與比較利益觀點，看懂澳洲礦產、紐西蘭乳品與非洲原料的國際貿易鏈。" },
+    ],
+  },
+  {
+    id: "soc-9b-3",
+    subjectId: "social",
+    semester: "9B",
+    subDiscipline: "歷史",
+    unitTitle: "歷史：兩次世界大戰、冷戰格局與當代全球化",
+    curriculumCode: "歷 Oa-Ⅳ-1 / 歷 Pa-Ⅳ-1",
+    title: "歷史：兩次世界大戰、冷戰格局與當代全球化",
+    summary: "掌握一戰同盟/協約國與凡爾賽條約埋下的禍根、二戰法西斯崛起與聯合國成立，以及冷戰兩極對峙至蘇聯解體後的多極全球化時代。",
+    keyPoints: [
+      "一戰（1914–1918）：遠因為殖民競爭、軍備競賽、民族主義與同盟體系；導火線為「塞拉耶佛事件」。戰後簽訂《凡爾賽條約》嚴懲德國，並設國際聯盟但欠缺強制力。",
+      "戰間期與二戰（1939–1945）：1929 經濟大恐慌促成德義極權法西斯（希特勒、墨索里尼）崛起；1939 德軍閃擊波蘭爆發二戰；1941 日本偷襲珍珠港使美國參戰；戰後成立**聯合國**取代國聯。",
+      "冷戰格局（1947–1991）：以美為首的資本民主陣營（**北約 NATO**、馬歇爾計畫）對抗以蘇聯為首的共產陣營（**華沙公約**），期間爆發韓戰、越戰、古巴飛彈危機等代理人戰爭或危機，但未發生美蘇全面熱戰。",
+      "後冷戰與全球化：1989 柏林圍牆倒塌、1991 蘇聯解體；歐盟整合（歐元區）、WTO 推動自由貿易，但同時面臨貧富差距、反全球化、難民與氣候變遷挑戰。",
+    ],
+    formulasOrRules: [
+      "兩大戰後國際組織：「一戰後國聯（失敗）→ 二戰後聯合國（安理會常任理事國有否決權）」",
+      "冷戰對峙表：美國陣營（民主／資本／北約／馬歇爾計畫） vs 蘇聯陣營（極權／計畫經濟／華約）",
+    ],
+    misconceptions: [
+      "經濟大恐慌發生在 **1929 年（一戰與二戰之間）**，不是二戰結束後！它是導致美國推動新政，以及德、日轉向極權侵略的關鍵推手。",
+      "台灣在冷戰中屬於美國圍堵共產集團的「第一島鏈」戰略關鍵（1950 韓戰爆發後美國派第七艦隊協防台灣海峽），並非中立不結盟國家。",
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "為什麼歷史學家說《凡爾賽條約》反而埋下了第二次世界大戰的種子？並解釋冷戰中「代理人戰爭」的意思，舉兩個例子。",
+    feynmanKeywords: ["凡爾賽條約", "經濟大恐慌", "法西斯", "聯合國", "冷戰", "北約", "柏林圍牆"],
+    edges: [
+      { targetId: "soc-9a-2", type: "prerequisite", reason: "工業革命推動的新帝國主義競爭，正是第一次世界大戰的根本遠因。" },
+      { targetId: "soc-8b-3", type: "cross_subject", reason: "同步連結中國抗戰、國共內戰與韓戰對美台關係的轉折影響。" },
+    ],
+  },
+
+  // ==================== 自然（9 章節） ====================
+  {
+    id: "sci-7a-3",
+    subjectId: "science",
+    semester: "7A",
+    subDiscipline: "生物",
+    unitTitle: "養分、酵素與植物光合作用",
+    curriculumCode: "Bb-Ⅳ-2 / Dc-Ⅳ-1",
+    title: "養分、酵素與植物光合作用",
+    summary: "理解醣類／蛋白質／脂質供能與檢驗試劑、酵素「專一性與溫度 pH 活性曲線」，以及植物光合作用光反應與碳反應的物質進出。",
+    keyPoints: [
+      "三大供能養分：醣類與蛋白質每公克產生 $4$ 大卡、脂質每公克產生 $9$ 大卡；水、礦物質與維生素**不提供熱量**但維持生理機能。",
+      "營養檢測速配：**碘液測澱粉**（黃褐→藍黑）；**本氏液測葡萄糖**（須隔水加熱，藍→綠→黃→橙→紅，濃度越高越偏紅）。",
+      "酵素本質是**蛋白質**，具專一性（鎖鑰關係）；低溫僅「暫時降低活性」，回溫可恢復；但高溫會造成**永久變性失活**，降溫也救不回來！",
+      "光合作用（葉綠體）：$6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\xrightarrow{\\text{光能}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2$；**光反應**分解水釋放氧氣，**碳反應（暗反應）**利用能量將二氧化碳合成葡萄糖。",
+    ],
+    formulasOrRules: [
+      "檢驗口訣：「澱粉滴碘變藍黑，葡糖本氏要加熱（藍綠黃橙紅）」",
+      "酵素曲線判讀：先找「最適溫度／最適 pH」，左側低溫可復原、右側高溫變性永久失活",
+    ],
+    misconceptions: [
+      "酵素在反應前後「**不會被消耗掉**」，因此可重複催化；而且「暗反應（碳反應）」不需要直接照光，但**仍需仰賴光反應提供的能量**，並非只在半夜進行！",
+      "植物葉片進行光合作用製造養分的同時，**全天 24 小時**都在進行呼吸作用消耗氧氣與葡萄糖，千萬別以為植物白天不呼吸。",
+    ],
+    realLifeScenarios: [
       {
-        "targetId": "eng-8a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "人 + spend + 時間/錢 + (in) V-ing / on N",
-      "物 + cost + 人 + 錢｜It + takes + 人 + 時間 + to V"
-    ],
-    "exampleSentences": [
-      {
-        "en": "It took me twenty minutes to solve that math problem.",
-        "zh": "我花了二十分鐘解開那題數學。",
-        "highlight": "It takes + 人 + 時間 + to V"
+        title: "為什麼鳳梨不能直接加進生果凍凝結，卻能讓烤肉變嫩？",
+        scenario: "新鮮鳳梨含「鳳梨蛋白酶」能分解明膠與肉類蛋白質，所以醃肉軟嫩；但做果凍前若先將鳳梨**煮沸加熱**讓酵素變性失活，果凍就能順利凝固！",
+        takeaway: "高溫破壞酵素三維結構且不可逆；冷藏冰箱只是減緩反應速度。",
       },
-      {
-        "en": "She spent five hundred dollars on a new backpack.",
-        "zh": "她花了五百元買一個新背包。",
-        "highlight": "人 + spend + 錢 + on 物"
-      }
-    ]
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請解釋為什麼煮沸後放涼的唾液不能再分解澱粉，但從冰箱拿出來回溫的唾液卻可以？順便寫出碘液與本氏液各自的檢驗對象與步驟。",
+    feynmanKeywords: ["酵素", "專一性", "變性", "碘液", "本氏液", "隔水加熱", "光合作用", "澱粉"],
+    edges: [
+      { targetId: "sci-7a-1", type: "prerequisite", reason: "先熟悉細胞構造、葉綠體與粒線體角色，再深入光合與酵素反應。" },
+      { targetId: "sci-7a-2", type: "extension", reason: "葡萄糖經消化分解後透過血液循環運送，串聯人體恆定與呼吸作用。" },
+    ],
   },
   {
-    "id": "eng-8b-2",
-    "subjectId": "english",
-    "semester": "8B",
-    "subDiscipline": "文法句型",
-    "unitTitle": "連綴動詞、使役動詞與感官動詞",
-    "curriculumCode": "B-Ⅳ-6",
-    "title": "連綴動詞、使役動詞與感官動詞",
-    "summary": "專攻 8B「連綴動詞、使役動詞與感官動詞」，強化會考必考文法句型結構、高頻搭配詞與語境辨析能力。",
-    "keyPoints": [
-      "look / sound / smell / taste / feel + adj. / like N",
-      "make / let / have + O + V原形；help + O + (to) V",
-      "see / hear / watch / feel + O + V原形 / V-ing",
-      "會考解題心法：作答文法題務必先圈出「時間副詞、主詞單複數與連接詞」，再鎖定正確動詞變化。"
+    id: "sci-7b-3",
+    subjectId: "science",
+    semester: "7B",
+    subDiscipline: "生物",
+    unitTitle: "孟德爾遺傳法則、突變與生物技術",
+    curriculumCode: "Fc-Ⅳ-3 / Fd-Ⅳ-1",
+    title: "孟德爾遺傳法則、突變與生物技術",
+    summary: "熟練顯隱性基因型與棋盤方格計算、人類性別決定與性聯遺傳、基因突變原因，以及基因轉殖與複製生物的倫理與原理。",
+    keyPoints: [
+      "基因成對位於同源染色體上：顯性表現（如 `AA` 或 `Aa`）、隱性表現（僅 `aa`）；親代 `Aa × Aa` 產生的子代表現型比為 **$3:1$**，基因型比為 **`AA:Aa:aa = 1:2:1`**。",
+      "人類染色體共 23 對（46 條）：體細胞有 22 對體染色體＋1 對性染色體（女性 `XX`、男性 `XY`）；精卵經減數分裂後各只帶 **23 條單套**，子代性別由**父親精子**決定（生男生女各 50%）。",
+      "突變可能發生在體細胞（僅影響自己、**不遺傳**後代）或生殖細胞（可遺傳給子代）；自然突變機率極低，但紫外線、X 光、化學致癌物會提高突變率。",
+      "生物技術區別：**複製羊**屬「無性生殖」（細胞核移植，遺傳物質與供核親代相同）；**基因轉殖**是將外來特定基因植入細菌或動植物（如讓大腸桿菌製造人類胰島素）。",
     ],
-    "misconceptions": [
-      "練習「連綴動詞、使役動詞與感官動詞」時，最常因忽略前後句時態一致或主詞單複數而掉入會考陷阱。",
-      "不可逐字中翻英直譯句型，應以英文母語句構與固定搭配詞（collocation）為判斷依據。"
+    formulasOrRules: [
+      "棋盤方格速判：兩雜合子 `Aa × Aa` → 子代 3/4 顯性、1/4 隱性；`Aa × aa` → 1/2 顯性、1/2 隱性",
+      "「生男生女機率獨立」：即使連生 3 個女兒，第 4 胎生男機率**仍是 1/2**！",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用一句簡單英文例句示範「連綴動詞、使役動詞與感官動詞」的用法，並用中文解釋為何這裡不能換成其他詞性或時態。",
-    "feynmanKeywords": [
-      "連綴動詞",
-      "使役動詞",
-      "感官動詞",
-      "look"
+    misconceptions: [
+      "「隱性基因代表在族群中人數比較少、或比較不健康」是嚴重誤解！隱性只是「遇到顯性時暫時被遮蓋」，例如多指症反而是顯性遺傳。",
+      "複製羊「桃莉」的 DNA 來自**提供細胞核**的母羊（而非提供去核卵細胞或代理孕母的母羊）！會考常畫三隻羊流程圖考 DNA 來源。",
     ],
-    "edges": [
+    realLifeScenarios: [
       {
-        "targetId": "eng-8b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "連綴動詞 look/sound/smell/taste/feel + 形容詞 / like + 名詞",
-      "使役 make/let/have + O + 原形動詞"
-    ],
-    "exampleSentences": [
-      {
-        "en": "The soup smells delicious, and it tastes even better!",
-        "zh": "這碗湯聞起來很香，喝起來更棒！",
-        "highlight": "smell / taste + 形容詞"
+        title: "ABO 血型能用來做親子關係初步排除嗎？",
+        scenario: "A 型（`IAi`）與 B 型（`IBi`）父母其實有可能生出 O 型（`ii`）寶寶！只有用基因型棋盤方格列舉所有組合，才能正確判斷哪些血型「不可能出現」。",
+        takeaway: "遇到血型或耳垂題目，先把表現型轉回可能基因型（含雜合子），絕不憑直覺猜。",
       },
-      {
-        "en": "Our coach made us run three laps around the field.",
-        "zh": "教練要我們繞操場跑三圈。",
-        "highlight": "make + 受詞 + 原形動詞"
-      }
-    ]
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "若父母都是「雙眼皮（顯性）」卻生出「單眼皮（隱性）」小孩，請問父母的基因型各是什麼？再生一胎是單眼皮男孩的機率是多少？",
+    feynmanKeywords: ["顯性", "隱性", "基因型", "棋盤方格", "減數分裂", "性染色體", "基因轉殖", "突變"],
+    edges: [
+      { targetId: "sci-7b-1", type: "prerequisite", reason: "整合細胞分裂／減數分裂與遺傳法則，徹底打通七下遺傳單元。" },
+      { targetId: "sci-7b-2", type: "extension", reason: "基因突變與有性生殖重組提供族群變異，正是達爾文天擇演化的原料！" },
+    ],
   },
   {
-    "id": "eng-8b-3",
-    "subjectId": "english",
-    "semester": "8B",
-    "subDiscipline": "文法句型",
-    "unitTitle": "條件句 if 與不定代名詞",
-    "curriculumCode": "B-Ⅳ-6",
-    "title": "條件句 if 與不定代名詞",
-    "summary": "專攻 8B「條件句 if 與不定代名詞」，強化會考必考文法句型結構、高頻搭配詞與語境辨析能力。",
-    "keyPoints": [
-      "If 條件子句「以現在式代替未來式」",
-      "one / another / the other / others / both / all / most of",
-      "反身代名詞（myself, themselves）",
-      "會考解題心法：作答文法題務必先圈出「時間副詞、主詞單複數與連接詞」，再鎖定正確動詞變化。"
+    id: "sci-8a-3",
+    subjectId: "science",
+    semester: "8A",
+    subDiscipline: "理化",
+    unitTitle: "波動、聲音與光學透鏡成像",
+    curriculumCode: "Ba-Ⅳ-1 / Ba-Ⅳ-2",
+    title: "波動、聲音與光學透鏡成像",
+    summary: "掌握波速公式 $v = f\\lambda$、聲音三要素與回聲計算，並熟練平面鏡、凹凸透鏡成像位置、放大縮小與實虛像判別。",
+    keyPoints: [
+      "波速公式：$v = f \\times \\lambda$（波速只決定於**介質種類與溫度**，頻率 $f$ 只決定於**波源**，跨介質時 $f$ 不變、$v$ 與 $\\lambda$ 成正比）。",
+      "聲音三要素：**響度**（振幅／分貝）、**音調**（頻率 Hz／越高越尖銳，輕薄短小細緊）、**音色**（波形／樂器材質結構）；聲速在空氣中 $v \\approx 331 + 0.6T\\text{ (m/s)}$。",
+      "凸透鏡（會聚／遠視眼鏡／放大鏡）：物距 $d_o > 2f$（縮小倒立實像）、$d_o = 2f$（等大倒立實像）、$f < d_o < 2f$（放大倒立實像）、$d_o < f$（**放大正立虛像**）。",
+      "凹透鏡（發散／近視眼鏡）：無論物體放多遠，**永遠**在物體同側產生「**縮小正立虛像**」。",
     ],
-    "misconceptions": [
-      "練習「條件句 if 與不定代名詞」時，最常因忽略前後句時態一致或主詞單複數而掉入會考陷阱。",
-      "不可逐字中翻英直譯句型，應以英文母語句構與固定搭配詞（collocation）為判斷依據。"
+    formulasOrRules: [
+      "波速鐵律：$v = f\\lambda$；「頻率看波源，波速看介質」",
+      "實像 vs 虛像：「實像必倒立、可投影在紙屏；虛像必正立、只能用眼睛透過鏡片看」",
+      "近視凹、遠視凸；凸透鏡物近像遠像變大（焦點內反過來）",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用一句簡單英文例句示範「條件句 if 與不定代名詞」的用法，並用中文解釋為何這裡不能換成其他詞性或時態。",
-    "feynmanKeywords": [
-      "條件句",
-      "if",
-      "不定代名詞",
-      "If"
+    misconceptions: [
+      "「用力敲擊音叉會讓音調變高、聲速變快」是錯的！用力敲只會增大**振幅（響度）**，音調（頻率）與空氣中的聲速都完全不變！",
+      "「用不透光黑紙擋住凸透鏡上半部，成像會只剩下半截」也是大陷阱！實際上**整張完整的像都還在**，只是通過的光線變少所以亮度**變暗**。",
     ],
-    "edges": [
+    realLifeScenarios: [
       {
-        "targetId": "eng-8b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "If 條件子句：If + 現在簡單式, 主句 + will + V原形",
-      "不定代名詞：one... the other（兩者）/ one... another（三者以上）"
-    ],
-    "exampleSentences": [
-      {
-        "en": "If it is sunny tomorrow, we will go biking by the river.",
-        "zh": "如果明天放晴，我們就去河濱騎腳踏車。",
-        "highlight": "If 現在式代替未來式"
+        title: "為什麼下雨天總是先看到閃電才聽到雷聲？",
+        scenario: "光速約 $3\\times 10^8\\text{ m/s}$ 幾乎瞬間到達，聲速約 $340\\text{ m/s}$。看到閃電後開始默數秒數再乘以 $0.34$，就能估算雷雲離你幾公里遠！",
+        takeaway: "看到回聲題或聲納探測海底深度時，別忘記來回距離要除以 $2$（$d = v \\times t / 2$）。",
       },
-      {
-        "en": "I have two pens. One is blue, and the other is red.",
-        "zh": "我有兩支筆，一支藍色，另一支紅色。",
-        "highlight": "兩者限定：one ... the other"
-      }
-    ]
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "如果把凸透鏡一半塗黑，紙屏上的燭火像會怎麼變？另外請用 $v=f\\lambda$ 說明當光從空氣射入水中時，頻率、波速與波長哪個不變、哪些變小？",
+    feynmanKeywords: ["波速", "頻率", "波長", "響度", "音調", "凸透鏡", "凹透鏡", "實像", "虛像"],
+    edges: [
+      { targetId: "sci-8a-1", type: "prerequisite", reason: "與密度、濃度與透鏡核心觀念連動，構成八上理化視覺實驗題庫。" },
+      { targetId: "sci-9a-3", type: "cross_subject", reason: "對照電磁波光速與靜電／電路能源轉換，建立完整物理能量觀。" },
+    ],
   },
   {
-    "id": "eng-9a-2",
-    "subjectId": "english",
-    "semester": "9A",
-    "subDiscipline": "文法句型",
-    "unitTitle": "被動語態與名詞子句（that / whether / Wh-）",
-    "curriculumCode": "B-Ⅳ-8",
-    "title": "被動語態與名詞子句（that / whether / Wh-）",
-    "summary": "專攻 9A「被動語態與名詞子句（that / whether / Wh-）」，強化會考必考文法句型結構、高頻搭配詞與語境辨析能力。",
-    "keyPoints": [
-      "各時態被動語態（am/is/are, was/were, will be, has been + p.p.）",
-      "間接問句語序（疑問詞 + 主詞 + 動詞）",
-      "情緒形容詞 -ed（人感到）vs -ing（事物令人）",
-      "會考解題心法：作答文法題務必先圈出「時間副詞、主詞單複數與連接詞」，再鎖定正確動詞變化。"
+    id: "sci-8b-2",
+    subjectId: "science",
+    semester: "8B",
+    subDiscipline: "理化",
+    unitTitle: "電解質、酸鹼鹽與有機化合物",
+    curriculumCode: "Jc-Ⅳ-1 / Jd-Ⅳ-1",
+    title: "電解質、酸鹼鹽與有機化合物",
+    summary: "區辨電解質與非電解質的導電條件、pH 值濃度與酸鹼中和計算，並掌握碳鏈有機化合物（烴、醇、酸、酯、聚合物）官能基與檢驗。",
+    keyPoints: [
+      "電解質定義：溶於水（或熔融態）會解離出正負離子而**能導電的化合物**（酸、鹼、鹽）；注意**純蔗糖、酒精**為分子化合物非電解質；固體食鹽結晶雖是電解質但因離子無法自由移動而不導電。",
+      "酸鹼指標與 pH：$[\\text{H}^+] = 10^{-\\text{pH}}$，pH 每差 1 氫離子濃度差 **10 倍**！常溫下酸性 pH $< 7$、中性 pH $= 7$、鹼性 pH $> 7$；石蕊試紙「酸紅鹼藍」、酚酞「酸無鹼紅」。",
+      "酸鹼中和（放熱反應）：$\\text{H}^+ + \\text{OH}^- \\rightarrow \\text{H}_2\\text{O}$，莫耳數相等達當量點（$\\text{M}_1 V_1 n_1 = \\text{M}_2 V_2 n_2$）。",
+      "有機化合物必含**碳**（例外：CO、CO₂、碳酸鹽屬無機物）；常見官能基：醇（-OH 中性）、有機酸（-COOH 酸性）、**酯化反應**（酸＋醇 $\\rightleftharpoons$ 酯＋水，濃硫酸作催化脫水劑）。",
     ],
-    "misconceptions": [
-      "練習「被動語態與名詞子句（that / whether / Wh-）」時，最常因忽略前後句時態一致或主詞單複數而掉入會考陷阱。",
-      "不可逐字中翻英直譯句型，應以英文母語句構與固定搭配詞（collocation）為判斷依據。"
+    formulasOrRules: [
+      "溶液稀釋不改變溶質莫耳數：$M_1 V_1 = M_2 V_2$；酸溶液無限加水稀釋 pH **趨近 7（絕不會 > 7）**",
+      "酯化口訣：「酸加醇變酯加水，濃硫酸負責吸水催」",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用一句簡單英文例句示範「被動語態與名詞子句（that / whether / Wh-）」的用法，並用中文解釋為何這裡不能換成其他詞性或時態。",
-    "feynmanKeywords": [
-      "被動語態",
-      "名詞子句",
-      "that",
-      "whether"
+    misconceptions: [
+      "「金屬銅、石墨會導電，所以它們是電解質」是錯的！電解質限定是**化合物**且在水溶液中藉**離子**導電，金屬與石墨靠自由電子導電，非電解質。",
+      "「酸性溶液的 pH 一定越小越強酸，加水會變成鹼性？」錯！純水本身有微小 $[\\text{H}^+]$，所以稀釋酸性溶液只會讓 pH 漸增至無限逼近 $7$，不會跨過 $7$。",
     ],
-    "edges": [
+    realLifeScenarios: [
       {
-        "targetId": "eng-9a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "被動語態：be + p.p. (+ by + 行為者)",
-      "名詞子句／間接問句：疑問詞 + 主詞 + 動詞（不可倒裝！）"
-    ],
-    "exampleSentences": [
-      {
-        "en": "This historic bridge was built over a hundred years ago.",
-        "zh": "這座歷史古橋建於一百多年前。",
-        "highlight": "was built（過去式被動語態）"
+        title: "為什麼小蘇打粉能去油垢兼做烘焙膨鬆劑？",
+        scenario: "小蘇打（$\\text{NaHCO}_3$）水溶液呈弱鹼性可中和油脂脂肪酸，加熱時會分解產生 $\\text{CO}_2$ 氣體讓麵包蓬鬆；清潔劑遇到強酸（鹽酸）則會冒出危險毒氣（不可混用漂白水＋鹽酸！）。",
+        takeaway: "看到冒氣泡的反應先想「酸＋碳酸鹽 $\\rightarrow \\text{CO}_2$」或「活性大金屬＋酸 $\\rightarrow \\text{H}_2$」。",
       },
-      {
-        "en": "Do you know where the nearest MRT station is?",
-        "zh": "你知道最近的捷運站在哪裡嗎？",
-        "highlight": "間接問句語序：where + S + V"
-      }
-    ]
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "為什麼「固體食鹽不導電」但食鹽仍是電解質？並解釋如果把 pH=3 的鹽酸加水稀釋 100 倍與 100 萬倍，pH 值會各變成多少？",
+    feynmanKeywords: ["電解質", "離子", "pH", "酸鹼中和", "石蕊", "有機化合物", "酯化", "濃硫酸"],
+    edges: [
+      { targetId: "sci-8b-1", type: "prerequisite", reason: "以莫耳數與化學計量為基礎，精準計算酸鹼中和與滴定終點。" },
+      { targetId: "sci-8a-2", type: "prerequisite", reason: "原子結構與週期表價數決定離子電荷比例（如 $\\text{Ca}^{2+}$ 配 2 個 $\\text{Cl}^-$）。" },
+    ],
   },
   {
-    "id": "eng-9a-3",
-    "subjectId": "english",
-    "semester": "9A",
-    "subDiscipline": "文法句型",
-    "unitTitle": "關係子句（形容詞子句）與附和句",
-    "curriculumCode": "B-Ⅳ-8",
-    "title": "關係子句（形容詞子句）與附和句",
-    "summary": "專攻 9A「關係子句（形容詞子句）與附和句」，強化會考必考文法句型結構、高頻搭配詞與語境辨析能力。",
-    "keyPoints": [
-      "關係代名詞 who / which / that 主格與受格省略",
-      "so...that / too...to / enough to 轉換",
-      "倒裝附和句 So do I / Neither does he",
-      "會考解題心法：作答文法題務必先圈出「時間副詞、主詞單複數與連接詞」，再鎖定正確動詞變化。"
+    id: "sci-8b-3",
+    subjectId: "science",
+    semester: "8B",
+    subDiscipline: "理化",
+    unitTitle: "力與平衡、壓力與阿基米德浮力",
+    curriculumCode: "Ka-Ⅳ-1 / Ka-Ⅳ-2",
+    title: "力與平衡、壓力與阿基米德浮力",
+    summary: "建立虎克定律彈簧伸長量、靜／動摩擦力轉折、固體與液體壓力 $P = hD$，以及浮體與沉體浮力計算雙軌判斷法則。",
+    keyPoints: [
+      "虎克定律：在彈性限度內，**伸長量**（全長減原長）與外力成正比；繪圖時記得先扣除原長 $L_0$。",
+      "摩擦力曲線：推動物體未動前，靜摩擦力**等於外推力**（$f_s = F$）；啟動瞬間達**最大靜摩擦力**（與接觸面性質及正向力成正比，**與接觸面積無關**）；滑動後動摩擦力略小且幾乎固定。",
+      "壓力公式：固體 $P = F/A$；靜止液體內部壓力 $P = h \\times D$（只看液面垂直深度 $h$ 與液體密度 $D$，**與容器形狀及底面積無關**）。",
+      "浮力兩大金句：**浮體**必滿足 $B = W_{\\text{物}}$（且 $V_{\\text{排}} / V_{\\text{物}} = D_{\\text{物}} / D_{\\text{液}}$）；**沉體**必滿足 $B = V_{\\text{物}} \\times D_{\\text{液}}$（小於物重，視重 $= W - B$）。",
     ],
-    "misconceptions": [
-      "練習「關係子句（形容詞子句）與附和句」時，最常因忽略前後句時態一致或主詞單複數而掉入會考陷阱。",
-      "不可逐字中翻英直譯句型，應以英文母語句構與固定搭配詞（collocation）為判斷依據。"
+    formulasOrRules: [
+      "浮力萬用公式：$B = V_{\\text{排}} \\times D_{\\text{液}} = W_{\\text{排開液體}}$（空氣中重量－液中秤重＝浮力）",
+      "浮沉快速判：浮體看物重（同重木塊在淡水／鹽水浮力**相等**！）；沉體看體積（同體積鐵球在鹽水浮力較大）",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用一句簡單英文例句示範「關係子句（形容詞子句）與附和句」的用法，並用中文解釋為何這裡不能換成其他詞性或時態。",
-    "feynmanKeywords": [
-      "關係子句",
-      "形容詞子句",
-      "附和句",
-      "關係代名詞"
+    misconceptions: [
+      "「一艘船從淡水河開進鹽度更高的海水，所受浮力變大了？」錯！船在兩處都是**浮體**，只要總重量沒變，浮力都等於船重（**完全不變**），改變的是「排開液體積減少，吃水線變淺」！",
+      "判斷摩擦力時別拿「接觸面積越大摩擦力越大」套用——國中物理中正向力不變時，木塊平放或側放的最大靜摩擦力其實相同。",
     ],
-    "edges": [
+    realLifeScenarios: [
       {
-        "targetId": "eng-9a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "關係代名詞：人用 who/that，物用 which/that；逗號後不可用 that",
-      "too + adj. + to V（太…而不能）＝ so + adj. + that + 否定句"
-    ],
-    "exampleSentences": [
-      {
-        "en": "The boy who is wearing a red cap is my cousin.",
-        "zh": "戴紅帽子的那個男孩是我表弟。",
-        "highlight": "關係代名詞 who 修飾先行詞 boy"
+        title: "死海為什麼人可以躺著漂浮看書？",
+        scenario: "死海鹽水密度高達 $1.24\\text{ g/cm}^3$，大於人體平均密度，所以人體排開較少體積的水就能提供等於體重的浮力，輕鬆浮在水面。",
+        takeaway: "比較不同物體浮力時，第一步先標記「浮體」還是「沉體」，再套對應公式！",
       },
-      {
-        "en": "The box is too heavy for me to lift.",
-        "zh": "這箱子太重了，我搬不動。",
-        "highlight": "too ... to ... 句型"
-      }
-    ]
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "一艘貨輪從淡水河開入大海時，它的浮力與吃水深度各會怎麼改變？再解釋一個木塊放在桌上推不動時，推力 2 kgw 跟 5 kgw 的摩擦力分別是多少。",
+    feynmanKeywords: ["靜摩擦力", "最大靜摩擦", "液體壓力", "浮體", "沉體", "浮力", "排開", "密度"],
+    edges: [
+      { targetId: "sci-8b-1", type: "prerequisite", reason: "整合莫耳數、中和與浮力題組，打通八下理化計算魔王關。" },
+      { targetId: "sci-9a-1", type: "extension", reason: "從靜力平衡進階至九上牛頓第二運動定律 $F = ma$ 合力加速。" },
+    ],
   },
   {
-    "id": "eng-9b-2",
-    "subjectId": "english",
-    "semester": "9B",
-    "subDiscipline": "閱讀理解",
-    "unitTitle": "長篇閱讀理解與克漏字高階推論",
-    "curriculumCode": "Ae-Ⅳ-6",
-    "title": "長篇閱讀理解與克漏字高階推論",
-    "summary": "專攻 9B「長篇閱讀理解與克漏字高階推論」，強化會考必考文法句型結構、高頻搭配詞與語境辨析能力。",
-    "keyPoints": [
-      "長句切分（快速找出關係子句與真正主動詞）",
-      "Context Clues 上下文猜生字與作者態度判讀",
-      "1200 核心單字與高頻片語總複習",
-      "會考解題心法：作答文法題務必先圈出「時間副詞、主詞單複數與連接詞」，再鎖定正確動詞變化。"
+    id: "sci-9a-2",
+    subjectId: "science",
+    semester: "9A",
+    subDiscipline: "理化",
+    unitTitle: "功、功率、簡單機械與力學能守恆",
+    curriculumCode: "Ba-Ⅳ-4 / Ka-Ⅳ-5",
+    title: "功、功率、簡單機械與力學能守恆",
+    summary: "掌握做功正負與「不作功三大情境」、功率 $P = W/t$、槓桿滑輪斜面省力不省功原理，以及動能／位能轉換守恆計算。",
+    keyPoints: [
+      "做功定義：$W = F \\times S$（單位焦耳 J，力與位移**必須平行**）；三種不作功情境：①出力推牆不動（$S=0$）②提水桶水平走（$F \\perp S$）③等速率滑行無外力（$F=0$）。",
+      "功率 $P = W / t$（單位瓦特 W $= \\text{J/s}$），代表做功的**快慢**而非總量。",
+      "簡單機械（理想無摩擦）：槓桿平衡 $F_1 d_1 = F_2 d_2$；定滑輪只改施力方向（不省力）；動滑輪省一半力但須拉 2 倍距離；**所有機械絕不能省功**！",
+      "力學能守恆（僅重力或彈力作功、忽略摩擦阻力）：$E_k + E_p = \\dfrac{1}{2}mv^2 + mgh = \\text{定值}$；自由落體過程中位能減少量＝動能增加量。",
     ],
-    "misconceptions": [
-      "練習「長篇閱讀理解與克漏字高階推論」時，最常因忽略前後句時態一致或主詞單複數而掉入會考陷阱。",
-      "不可逐字中翻英直譯句型，應以英文母語句構與固定搭配詞（collocation）為判斷依據。"
+    formulasOrRules: [
+      "做功正負：力與位移同向做正功（能量增加）；反向做負功（如摩擦力減速）",
+      "省力必費時（距離拉長）；$W_{\\text{輸入}} = W_{\\text{輸出}}$（機械效率 $\\le 100\\%$）",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用一句簡單英文例句示範「長篇閱讀理解與克漏字高階推論」的用法，並用中文解釋為何這裡不能換成其他詞性或時態。",
-    "feynmanKeywords": [
-      "長篇閱讀理解",
-      "克漏字高階推論",
-      "長句切分",
-      "快速找出關係子句"
+    misconceptions: [
+      "「小明背著書包辛苦爬樓梯再平地走 100 公尺，平地走路時小明對書包做正功」是錯的！書包受力向上、位移水平，兩者垂直，故**對書包作功為 0**。",
+      "物體以「等速率」沿斜坡滑下時，**位能減少、但動能不變**——這代表力學能**並不守恆**（消失的位能被**摩擦力**轉成熱能散失了！）。",
     ],
-    "edges": [
+    realLifeScenarios: [
       {
-        "targetId": "eng-9b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+        title: "雲霄飛車最高點下來為什麼不需要裝引擎？",
+        scenario: "牽引鏈條只在第一段把列車拉到最高點累積最大重力位能 $mgh$；之後整趟軌道就是不斷在位能與動能之間互換，同時因摩擦阻力而讓每一座後面的山丘都必須比前一座更矮。",
+        takeaway: "看到雲霄飛車或單擺題，直接對比兩點高度差 $\\Delta h$ 算動能差最省時間。",
+      },
     ],
-    "formulasOrRules": [
-      "長難句拆解法：先抓主詞＋主要動詞，再括號隔離介系詞片語與關係子句",
-      "克漏字黃金步驟：先讀完整段抓時態與轉折（but / however / so），再看選項"
+    capFrequency: "high",
+    feynmanPrompt: "為什麼所有省力的機械（斜坡、動滑輪、槓桿）都不能「省功」？如果一個木塊沿斜坡「等速下滑」，它的位能去哪裡了？",
+    feynmanKeywords: ["作功", "垂直", "功率", "槓桿", "動滑輪", "省功", "動能", "位能", "摩擦力"],
+    edges: [
+      { targetId: "sci-9a-1", type: "prerequisite", reason: "以 $x-t/v-t$ 圖與 $F=ma$ 為前提，才能理解動能公式與合力做功關係。" },
+      { targetId: "sci-9b-1", type: "cross_subject", reason: "串聯力學能與電能轉換（發電機與電功率 $P = IV$），統一能量守恆觀。" },
     ],
-    "exampleSentences": [
-      {
-        "en": "Although the chart shows a rise in sales, costs also grew sharply.",
-        "zh": "雖然圖表顯示銷量上升，但成本也大幅增加。",
-        "highlight": "Although 轉折對比句型"
-      }
-    ]
   },
   {
-    "id": "math-7b-3",
-    "subjectId": "math",
-    "semester": "7B",
-    "subDiscipline": "數與代數",
-    "unitTitle": "比與比例式、正反比",
-    "curriculumCode": "N-7-9",
-    "title": "比與比例式、正反比",
-    "summary": "深入拆解 7B「比與比例式、正反比」，建立清晰的定義推導、圖形轉譯與會考計算／幾何解題流程。",
-    "keyPoints": [
-      "內項乘積等於外項乘積、連比設 r 倍數",
-      "正比（y = kx）與反比（xy = k）辨別與應用",
-      "比例尺與地圖面積換算",
-      "會考解題心法：拿到題目先標註已知條件與單位，將文字敘述轉化為算式、比例式或輔助線圖形。"
+    id: "sci-9a-3",
+    subjectId: "science",
+    semester: "9A",
+    subDiscipline: "地球科學",
+    unitTitle: "靜電、歐姆定律與地科（岩石、板塊與天文）",
+    curriculumCode: "Ia-Ⅳ-1 / Eb-Ⅳ-1",
+    title: "靜電、歐姆定律與地科（岩石、板塊與天文）",
+    summary: "統整靜電感應／串並聯歐姆定律電路基礎，並跨入地科核心：三大岩類、板塊邊界與台灣地震、地質年代及日月地天文現象。",
+    keyPoints: [
+      "靜電與電路：摩擦起電是**電子**轉移（質子不動）；歐姆定律 $V = IR$。串聯「電流同、電壓相加」；並聯「電壓同、總電流相加、總電阻變小」。",
+      "三大岩類：火成岩（岩漿冷卻：玄武岩／花崗岩）、沉積岩（風化侵蝕搬運沉積膠結：砂岩／頁岩／石灰岩，**唯一含化石**）、變質岩（高溫高壓未熔融：大理岩／片麻岩）。",
+      "板塊三種邊界：**張裂**（中洋脊／玄武岩／淺源地震）、**聚合**（海溝／褶皺山脈／台灣歐亞與菲律賓海板塊擠壓／深淺源皆有）、**錯動**（轉換斷層／美國聖安德烈斯斷層）。",
+      "天文核心：台灣夏至太陽直射北回歸線（晝最長）；滿月／新月（農曆十五／初一）太陽地球月球成一直線發生**大潮**；日食必在新月、月食必在滿月。",
     ],
-    "misconceptions": [
-      "在「比與比例式、正反比」計算中，務必留意正負號、單位換算與題目限制條件（如邊長必大於 0、整數解）。",
-      "切忌只背結論公式而不懂推導條件，會考常透過變換條件或生活情境測驗觀念是否真正理解。"
+    formulasOrRules: [
+      "串並聯檢核：「串聯一斷全熄、並聯各開互不干擾」；家用插座全部採 **110V / 220V 並聯**",
+      "地震波與地質法則：震源深度 $<70\\text{ km}$ 淺源；層狀岩層「下老上新」、斷層切過誰就比誰**年輕**",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請不用看公式，用自己的話說出「比與比例式、正反比」的核心原理，並說明解這類題目第一步要先找什麼條件。",
-    "feynmanKeywords": [
-      "比例式",
-      "正反比",
-      "連比設",
-      "倍數"
+    misconceptions: [
+      "月相變化**不是**地球的影子遮住月球（那是「月食」！）！月相盈虧是因為月球繞地球公轉，我們在地球看到月球被太陽照亮半球的角度不同。",
+      "「地震規模」與「地震震度」常混用：同一場地震全世界只有**一個規模**（釋放能量），但各地距離震央遠近不同，會有**不同震度**（搖晃感受等級）。",
     ],
-    "edges": [
+    realLifeScenarios: [
       {
-        "targetId": "math-7b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+        title: "為什麼台灣花東縱谷是斷層與地震的超級熱區？",
+        scenario: "花東縱谷正是歐亞板塊與菲律賓海板塊的「縫合線」，海岸山脈每年仍持續向西北擠壓抬升，解釋了台灣為何高山陡峻且淺源地震頻繁。",
+        takeaway: "看到地層剖面題先找「最下方、沒被切斷」的順序：切過別人的斷層或岩脈一定比較晚發生！",
+      },
     ],
-    "formulasOrRules": [
-      "比例式內項乘積＝外項乘積：$a:b = c:d \\Rightarrow ad = bc$",
-      "正比：$y = kx$（$k \\neq 0$）；反比：$xy = k$（$k \\neq 0$）"
+    capFrequency: "high",
+    feynmanPrompt: "請解釋「月相盈虧」和「月食」的成因差異，並舉例說明「地震規模」與「地震震度」有什麼不同。",
+    feynmanKeywords: ["歐姆定律", "串聯", "並聯", "火成岩", "沉積岩", "板塊", "地震規模", "震度", "月相"],
+    edges: [
+      { targetId: "sci-9b-1", type: "extension", reason: "銜接電功率、電流磁效應、台灣板塊地震與天文進階整合題。" },
+      { targetId: "soc-7a-1", type: "cross_subject", reason: "呼應地理科台灣五大地形與火山／海岸形成原因，地科地理雙科通吃！" },
     ],
-    "realLifeScenarios": [
-      {
-        "title": "飲料特調與地圖比例尺",
-        "scenario": "紅茶與鮮奶比例為 $3:2$，若要調出 $500\\text{ mL}$ 鮮奶茶，設紅茶 $3r$、鮮奶 $2r$，得 $5r=500 \\Rightarrow r=100$。",
-        "takeaway": "連比與分配問題一律設參數 $r$，計算最穩不出錯。"
-      }
-    ]
   },
   {
-    "id": "math-8a-3",
-    "subjectId": "math",
-    "semester": "8A",
-    "subDiscipline": "幾何",
-    "unitTitle": "平方根運算與畢氏定理",
-    "curriculumCode": "N-8-1 / N-8-2 / S-8-6",
-    "title": "平方根運算與畢氏定理",
-    "summary": "深入拆解 8A「平方根運算與畢氏定理」，建立清晰的定義推導、圖形轉譯與會考計算／幾何解題流程。",
-    "keyPoints": [
-      "平方根近似值、最簡根式與分母有理化",
-      "畢氏定理 $a^2 + b^2 = c^2$ 與常用畢氏數",
-      "坐標平面兩點距離公式與立體展開圖最短距離",
-      "會考解題心法：拿到題目先標註已知條件與單位，將文字敘述轉化為算式、比例式或輔助線圖形。"
+    id: "sci-9b-2",
+    subjectId: "science",
+    semester: "9B",
+    subDiscipline: "地球科學",
+    unitTitle: "大氣組成、天氣系統與全球氣候變遷",
+    curriculumCode: "Ec-Ⅳ-1 / Ed-Ⅳ-1",
+    title: "大氣組成、天氣系統與全球氣候變遷",
+    summary: "掌握大氣垂直分層與溫室氣體角色、高低氣壓與鋒面天氣判讀、北半球科氏力旋轉方向，以及聖嬰現象與全球暖化對策。",
+    keyPoints: [
+      "大氣垂直分層（由下往上）：**對流層**（天氣現象皆在此，越往上越冷）→ **平流層**（含臭氧層吸收紫外線，越往上越暖，適合長程飛行）→ 中氣層 → 增溫層。",
+      "高低氣壓（北半球）：**高壓中心**氣流「下沉、順時針向外旋出」（晴朗乾燥）；**低壓／颱風**氣流「上升、逆時針向內旋入」（成雲致雨）。",
+      "三大鋒面：冷鋒（冷氣團強推暖氣團，過境後**降溫、短時強降雨**）、暖鋒（暖氣團爬升，綿綿細雨）、滯留鋒（勢均力敵，形成台灣 **5–6 月梅雨季**）。",
+      "聖嬰現象與暖化：聖嬰年東太平洋赤道附近吹拂的東風減弱，秘魯湧升流變弱導致**漁獲減少、西太平洋偏乾旱**；溫室氣體主為 $\\text{CO}_2$、$\\text{CH}_4$ 與水氣（臭氧層破洞元凶是氟氯碳化物 CFCs，**與暖化機制不同**）。",
     ],
-    "misconceptions": [
-      "在「平方根運算與畢氏定理」計算中，務必留意正負號、單位換算與題目限制條件（如邊長必大於 0、整數解）。",
-      "切忌只背結論公式而不懂推導條件，會考常透過變換條件或生活情境測驗觀念是否真正理解。"
+    formulasOrRules: [
+      "北半球氣流口訣：「高壓下沉順外晴、低壓上升逆內雨」（可用右手定則：低壓大拇指向上＝四指逆時針）",
+      "梅雨鋒面＝滯留鋒；颱風眼＝局部氣流下沉、短暫無風無雨",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請不用看公式，用自己的話說出「平方根運算與畢氏定理」的核心原理，並說明解這類題目第一步要先找什麼條件。",
-    "feynmanKeywords": [
-      "平方根運算",
-      "畢氏定理",
-      "平方根近似值",
-      "最簡根式"
+    misconceptions: [
+      "許多同學把「臭氧層破洞」和「全球暖化」混為一談！臭氧層破洞是 **CFCs 破壞平流層臭氧**導致紫外線增強；全球暖化則是 **$\\text{CO}_2$ 等溫室氣體吸收地表紅外線**造成均溫上升。",
+      "等壓線越「密集」代表氣壓梯度力越大、風速越**強**（而非氣壓數值越大）；另外**空氣中最多的氣體是氮氣（78%）**，水氣與二氧化碳雖只佔極小比例卻主宰天氣變化。",
     ],
-    "edges": [
+    realLifeScenarios: [
       {
-        "targetId": "math-8a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+        title: "為什麼颱風過境時風向會突然 180 度大轉彎？",
+        scenario: "颱風中心從台灣南方往西北移過時，台灣先處於颱風西北側（吹偏北／東北風），颱風中心過去後變成位於東南側（轉為西南／偏南風），迎風面隨之反轉！",
+        takeaway: "做天氣圖考題時，先標出「H（高壓）/ L（低壓）」再畫出北半球逆/順時針風向箭頭。",
+      },
     ],
-    "formulasOrRules": [
-      "畢氏定理：$a^2 + b^2 = c^2$（$c$ 為斜邊）",
-      "常見畢氏數：$(3,4,5)$、$(5,12,13)$、$(7,24,25)$、$(8,15,17)$"
+    capFrequency: "high",
+    feynmanPrompt: "請分別說出「全球暖化」和「臭氧層破洞」的成因氣體與後果差異，並用北半球高低氣壓口訣推論台灣受冷鋒剛通過時的天氣變化。",
+    feynmanKeywords: ["對流層", "平流層", "臭氧層", "高氣壓", "低氣壓", "滯留鋒", "冷鋒", "溫室氣體"],
+    edges: [
+      { targetId: "sci-9a-3", type: "prerequisite", reason: "結合岩層、板塊與地球系統觀，完整涵蓋會考地科全範圍。" },
+      { targetId: "soc-7a-1", type: "cross_subject", reason: "將季風、氣壓中心與地形雨結合，同步解開台灣南北旱雨季與地理氣候題！" },
     ],
-    "realLifeScenarios": [
-      {
-        "title": "梯子靠牆高度計算",
-        "scenario": "長 $2.5$ 公尺的梯子斜靠牆壁，梯腳距牆底 $0.7$ 公尺，由 $7\\text{-}24\\text{-}25$ 縮小 $10$ 倍立刻得知梯頂距地面 $2.4$ 公尺。",
-        "takeaway": "背熟四組畢氏數與倍數縮放，會考計算速度翻倍！"
-      }
-    ]
   },
   {
-    "id": "math-8b-3",
-    "subjectId": "math",
-    "semester": "8B",
-    "subDiscipline": "函數與統計",
-    "unitTitle": "線型函數與圖形",
-    "curriculumCode": "F-8-1 / F-8-2",
-    "title": "線型函數與圖形",
-    "summary": "深入拆解 8B「線型函數與圖形」，建立清晰的定義推導、圖形轉譯與會考計算／幾何解題流程。",
-    "keyPoints": [
-      "一次函數 y = ax + b 與常數函數 y = c",
-      "函數值代入與圖形平移觀察",
-      "生活計費分段函數圖表判讀",
-      "會考解題心法：拿到題目先標註已知條件與單位，將文字敘述轉化為算式、比例式或輔助線圖形。"
+    id: "sci-9b-3",
+    subjectId: "science",
+    semester: "9B",
+    subDiscipline: "理化",
+    unitTitle: "自然科實驗探究與跨單元素養題組",
+    curriculumCode: "INa-Ⅳ-1",
+    title: "自然科實驗探究與跨單元素養題組",
+    summary: "專攻會考自然壓軸「閱讀＋雙表實驗探究」題組：精通操縱／控制／應變變因設計、誤差來源排查、對照組功能與圖表趨勢外推。",
+    keyPoints: [
+      "三大實驗變因：**操縱變因**（實驗者故意改變的條件，**一次只能 1 個**）、**控制變因**（其餘全部固定相同的條件）、**應變變因**（最後量測到的結果數據）。",
+      "對照組（Control Group）功能：排除環境溫度、時間自然變化等無關因素干擾，證明實驗結果**確實來自操縱變因**（如餘氯加熱實驗需靜置常溫表作為參照）。",
+      "實驗數據判讀鐵律：先看座標軸**名稱與單位**（g vs kg, mL vs L），再看數據在**哪些範圍內有實測**——絕不可任意外推到未測量的極端溫度或濃度。",
+      "誤差與準確度：「重複實驗取平均值」可降低**隨機誤差**；「天平未歸零」屬於**系統誤差**，做一百次平均也消不掉！",
     ],
-    "misconceptions": [
-      "在「線型函數與圖形」計算中，務必留意正負號、單位換算與題目限制條件（如邊長必大於 0、整數解）。",
-      "切忌只背結論公式而不懂推導條件，會考常透過變換條件或生活情境測驗觀念是否真正理解。"
+    formulasOrRules: [
+      "變因檢查句型：「想驗證 X 是否會影響 Y，只能改變 X（操縱），固定其餘所有條件（控制），觀察 Y 的變化（應變）」",
+      "圖表結論檢驗：選項若同時混雜兩個變因變化卻宣稱單一因果，一律判錯！",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請不用看公式，用自己的話說出「線型函數與圖形」的核心原理，並說明解這類題目第一步要先找什麼條件。",
-    "feynmanKeywords": [
-      "線型函數",
-      "圖形",
-      "一次函數",
-      "ax"
+    misconceptions: [
+      "看到長篇素養實驗題常以為一定要背過裡面的新名詞（如功率係數 $C_p$、餘氯量 ppm）；其實會考素養題**一定會在題幹給出足夠公式與定義**，考的是「照表格條件比較」！",
+      "若表格中甲、乙兩組同時「溫度不同且靜置時間也不同」，你**不能**下結論說差異全是溫度造成的——必須找一組**只差一個變因**的數據才能推論因果！",
     ],
-    "edges": [
+    realLifeScenarios: [
       {
-        "targetId": "math-8b-2",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+        title: "驗證「咖啡因會讓人睡不著」該怎麼設計對照組？",
+        scenario: "不能只給 A 組喝黑咖啡、B 組什麼都不喝（因為心理作用和液體本身都是變因）。最好讓 B 組喝外觀味道相同但**無咖啡因的咖啡**，才是乾淨的雙盲對照實驗！",
+        takeaway: "每當題目問「哪個結論最合理」，先檢查那組數據是不是真的只有 1 個操縱變因！",
+      },
     ],
-    "formulasOrRules": [
-      "一次函數：$y = ax + b$（$a \\neq 0$），$a$ 決定傾斜方向、$b$ 為 $y$ 軸截距",
-      "常數函數：$y = b$（水平直線）"
+    capFrequency: "high",
+    feynmanPrompt: "請以「設計實驗測試光照是否影響豆芽菜長高」為例，分別寫出操縱、控制、應變變因各是什麼，並說明若發現天平未歸零，多測幾次取平均有用嗎？",
+    feynmanKeywords: ["操縱變因", "控制變因", "應變變因", "對照組", "系統誤差", "平均值", "座標軸"],
+    edges: [
+      { targetId: "sci-8b-3", type: "prerequisite", reason: "結合密度／壓力／浮力實驗變因控制，強化物理量化探究題解題力。" },
+      { targetId: "sci-8b-2", type: "prerequisite", reason: "搭配酸鹼滴定與化學反應表格實驗，熟練跨單元數據推論。" },
     ],
-    "realLifeScenarios": [
-      {
-        "title": "手機月租費與計程車跳表",
-        "scenario": "基本月租 $199$ 元加上每分鐘 $2$ 元通話費，總費用 $y = 2x + 199$ 即標準線型函數。",
-        "takeaway": "題目給「固定底費＋每單位費率」就是 $y = ax + b$！"
-      }
-    ]
+  },
+
+  // ==================== 寫作（8 章節） ====================
+  {
+    id: "wri-7a-2",
+    subjectId: "writing",
+    semester: "7A",
+    subDiscipline: "記敘抒情",
+    unitTitle: "「展示而非告知」五感描寫法",
+    curriculumCode: "寫-Ⅳ-1",
+    title: "「展示而非告知」五感描寫法",
+    summary: "用「動作、神情、環境光影與五感細節」取代空洞的情緒形容詞（很開心／很緊張／很難過），讓會考作文從 4 級分躍升至 5～6 級分。",
+    keyPoints: [
+      "告知（Tell）只丟結論：「我考砸了非常難過」；展示（Show）拍電影給讀者看：「成績單被我摺成極小的方塊塞進褲袋，一路盯著鞋尖踢著石子回家。」",
+      "五感鏡頭法：寫核心高潮場景時，至少調動**兩種以上感官**（視覺色彩、聽覺聲響、觸覺冷暖、嗅覺氣味、味覺餘韻）。",
+      "動態動詞勝過靜態形容詞：把「風很大、下雨了」改寫成「驟雨斜打在鐵皮屋簷上劈啪作響，狂風掀翻了巷口傘架」。",
+      "適時「放大特寫」：把平淡過場兩句帶過（如「放學後搭車回家」），把**情緒轉折那一分鐘**拉長寫成 150 字特寫。",
+    ],
+    formulasOrRules: [
+      "情緒改寫公式：禁寫「很緊張／很生氣／很感動」，改寫「身體反應＋手中動作＋周遭聲音變化」",
+      "特寫節奏：「略寫過程（10%）、詳寫關鍵一瞬間（60%）、沉澱內心反思（30%）」",
+    ],
+    misconceptions: [
+      "並非「每一句都要塞滿華麗成語」！過度堆砌成語或浮誇修辭反而顯得做作失真；會考高分作文最愛的是「精準生活化的小細節」。",
+      "描寫景物切忌變成無意義的裝飾——景物冷暖必須服務當時的心情（如落空時覺得路燈泛黃冷清、釋懷時察覺晚風微涼）。",
+    ],
+    capFrequency: "high",
+    feynmanPrompt: "請把「昨天上台報告我非常緊張，講完覺得很開心」這句平淡的「告知」，改寫成 50～80 字的「展示而非告知」五感畫面！",
+    feynmanKeywords: ["展示而非告知", "五感", "特寫", "動作", "動態動詞", "情緒"],
+    edges: [
+      { targetId: "wri-7a-1", type: "prerequisite", reason: "先學會審題三問確保不離題，再用五感描寫把素材寫出畫面感。" },
+      { targetId: "chi-7a-2", type: "cross_subject", reason: "把國文課學到的譬喻與轉化（擬人／擬物）自然融入感官特寫！" },
+    ],
   },
   {
-    "id": "math-9a-3",
-    "subjectId": "math",
-    "semester": "9A",
-    "subDiscipline": "幾何",
-    "unitTitle": "推理證明與三角形三心（外心／內心／重心）",
-    "curriculumCode": "S-9-8 / S-9-9 / S-9-11",
-    "title": "推理證明與三角形三心（外心／內心／重心）",
-    "summary": "深入拆解 9A「推理證明與三角形三心（外心／內心／重心）」，建立清晰的定義推導、圖形轉譯與會考計算／幾何解題流程。",
-    "keyPoints": [
-      "幾何代數證明寫作規範（對應會考非選）",
-      "外心（中垂線）、內心（角平分線、面積 $\\\\dfrac{1}{2}rs$）、重心（中線 $2:1$）",
-      "直角與等腰三角形三心特殊位置",
-      "會考解題心法：拿到題目先標註已知條件與單位，將文字敘述轉化為算式、比例式或輔助線圖形。"
+    id: "wri-7b-1",
+    subjectId: "writing",
+    semester: "7B",
+    subDiscipline: "記敘抒情",
+    unitTitle: "人物描寫與情感轉折",
+    curriculumCode: "寫-Ⅳ-1",
+    title: "人物描寫與情感轉折",
+    summary: "掌握「外貌抓特徵、動作顯個性、對話藏潛台詞」的人物立體寫法，並設計自然真實的「誤解→碰撞→理解」情感轉折曲線。",
+    keyPoints: [
+      "寫人避開流水帳履歷（如「媽媽很高、長頭髮、對我很好」），改成抓住**一個反覆出現的標誌性細節**（如「沾著麵粉的圍裙口袋」「總在玄關亮著的黃燈」）。",
+      "好的對話要「只講一半」：寫出人物嘴上說的和心裡做的反差（例：爺爺嘴上唸著「亂花錢」，卻悄悄把紅包換成我最想買的繪圖筆）。",
+      "情感轉折黃金公式：開頭先寫「**原本的誤解、不耐煩或理所當然**」→ 發生一個意外小事件 → 看見背後真相 → 產生愧疚、敬佩或釋懷。",
+      "前後信物呼應：讓同一個物品在開頭與結尾承載不同情緒（如「嫌棄的舊便當盒」→「想好好珍藏的溫度」）。",
     ],
-    "misconceptions": [
-      "在「推理證明與三角形三心（外心／內心／重心）」計算中，務必留意正負號、單位換算與題目限制條件（如邊長必大於 0、整數解）。",
-      "切忌只背結論公式而不懂推導條件，會考常透過變換條件或生活情境測驗觀念是否真正理解。"
+    formulasOrRules: [
+      "人物情感曲線：「嫌棄／距離（起）→ 衝突／觀察（承）→ 反差瞬間（轉）→ 溫柔理解（合）」",
+      "側面烘托法：不直接誇他勇敢，而是寫周遭人全都退後一步時，他默默跨出的那一步",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請不用看公式，用自己的話說出「推理證明與三角形三心（外心／內心／重心）」的核心原理，並說明解這類題目第一步要先找什麼條件。",
-    "feynmanKeywords": [
-      "推理證明",
-      "三角形三心",
-      "外心",
-      "內心"
+    misconceptions: [
+      "最常淪為 3～4 級分的寫法是「一路讚美到底」（如寫媽媽超偉大、老師超溫柔，沒有任何起伏或衝突）；有**真實的小缺點與誤解**，人物才會像真人！",
+      "結尾切勿寫「我覺得以後一定要好好孝順父母」這種口號，改成**具體的微小行動**（如「那天晚上我默默接過抹布，順手把陽台門帶輕」）。",
     ],
-    "edges": [
-      {
-        "targetId": "math-9a-2",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "為什麼作文中寫「我原本有點討厭某人，後來改觀」往往比「他從頭到尾都是大好人」更容易拿 5～6 級分？請舉一個信物前後呼應的點子。",
+    feynmanKeywords: ["人物描寫", "反差", "對話", "情感轉折", "誤解", "信物", "呼應"],
+    edges: [
+      { targetId: "wri-7a-2", type: "prerequisite", reason: "運用五感特寫刻畫人物的雙手、背影與細微表情。" },
+      { targetId: "chi-8b-3", type: "cross_subject", reason: "借鑑小說的言行反差與情節高潮轉折，讓記敘作文更有戲劇張力。" },
     ],
-    "formulasOrRules": [
-      "外心：中垂線交點，$OA=OB=OC=R$；直角△外心在斜邊中點",
-      "內心：角平分線交點，面積 $= \\dfrac{1}{2}sr$（$s$ 為周長）",
-      "重心：中線交點，分中線 $2:1$，切出 6 塊等面積小三角形"
-    ],
-    "realLifeScenarios": [
-      {
-        "title": "三村莊共用消防站選址",
-        "scenario": "若要讓消防站到三個村莊（頂點）距離相等，應選在「外心」；若要到三條馬路（三邊）距離相等，則選在「內心」。",
-        "takeaway": "「到頂點等距→外心」、「到三邊等距→內心」是會考年年必考轉換！"
-      }
-    ]
   },
   {
-    "id": "math-9b-3",
-    "subjectId": "math",
-    "semester": "9B",
-    "subDiscipline": "函數與統計",
-    "unitTitle": "統計四分位數、盒狀圖與古典機率",
-    "curriculumCode": "D-9-1 / D-9-2 / D-9-3",
-    "title": "統計四分位數、盒狀圖與古典機率",
-    "summary": "深入拆解 9B「統計四分位數、盒狀圖與古典機率」，建立清晰的定義推導、圖形轉譯與會考計算／幾何解題流程。",
-    "keyPoints": [
-      "全距、四分位距 $\\\\text{IQR} = Q_3 - Q_1$ 與盒狀圖判讀（每區間 25%）",
-      "樹狀圖與表格列舉計算古典機率",
-      "期望與公平性素養題分析",
-      "會考解題心法：拿到題目先標註已知條件與單位，將文字敘述轉化為算式、比例式或輔助線圖形。"
+    id: "wri-7b-2",
+    subjectId: "writing",
+    semester: "7B",
+    subDiscipline: "記敘抒情",
+    unitTitle: "個人專屬素材庫整理",
+    curriculumCode: "寫-Ⅳ-1",
+    title: "個人專屬素材庫整理",
+    summary: "打破考場腦袋一片空白！建立涵蓋「挫折成長、人情互動、興趣堅持、社會觀察」四大主題的萬用親身故事卡，一材多用橫掃會考。",
+    keyPoints: [
+      "每個國中生只需精修 **4～5 個真實小故事**，寫出完整細節並貼上多重標籤（例如「練球受傷坐板凳」可同時套用：挫折、放棄與堅持、換位思考、慢下來、 teamwork）。",
+      "避開「會考萬年撞題災區」：生病發燒半夜媽媽背去看醫生、跑步跌倒老師扶起來、考試考不好哭完繼續唸書——不是不能寫，而是要寫出**你獨有的反常視角**。",
+      "日常收集五秒法：每週記下一件「讓自己皺眉、心暖或覺得矛盾的小事」（例：排隊插隊的老奶奶、總被忽略的清潔工阿姨、手機演算法推播）。",
+      "素材真實檢核：每個故事需預先備妥「1 個核心場景＋1 句關鍵對話＋1 個前後改變的認知」。",
     ],
-    "misconceptions": [
-      "在「統計四分位數、盒狀圖與古典機率」計算中，務必留意正負號、單位換算與題目限制條件（如邊長必大於 0、整數解）。",
-      "切忌只背結論公式而不懂推導條件，會考常透過變換條件或生活情境測驗觀念是否真正理解。"
+    formulasOrRules: [
+      "一材多用矩陣：寫「選擇／堅持／慢下來／溝通／成長」時，從同一個故事調整「最後一段反思角度」即可精準扣題",
+      "素材差異化原則：「換掉班級跑步接力，改成你真正接觸過的小眾細節（社團後台、夜市攤位、修車行、社區圖書館）」",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請不用看公式，用自己的話說出「統計四分位數、盒狀圖與古典機率」的核心原理，並說明解這類題目第一步要先找什麼條件。",
-    "feynmanKeywords": [
-      "統計四分位數",
-      "盒狀圖",
-      "古典機率",
-      "全距"
+    misconceptions: [
+      "切忌「硬套背好的範文」！如果題目談「社群標題黨」，你卻硬轉成「媽媽半夜煮泡麵給我看」，會直接判定偏題落入 3 級分以下。",
+      "「一定要發生過驚天動地的大事才能寫好作文」是迷思！會考閱卷老師偏愛平凡但**觀察細膩、體悟真誠**的日常小片段。",
     ],
-    "edges": [
-      {
-        "targetId": "math-9b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "medium",
+    feynmanPrompt: "請選出你真實經歷過的一個小事件，試著示範怎麼把它分別扣合「談選擇」、「談成長」與「放慢腳步」這三個不同題目！",
+    feynmanKeywords: ["素材庫", "一材多用", "撞題", "細節", "反思角度", "真實"],
+    edges: [
+      { targetId: "wri-7b-1", type: "prerequisite", reason: "替每一則素材預先設計好人物細節與情感轉折，進考場才能信手拈來。" },
+      { targetId: "wri-9b-1", type: "extension", reason: "有專屬素材庫才能在 50 分鐘考場前 5 分鐘快速選材並立下大綱。" },
     ],
-    "formulasOrRules": [
-      "四分位距 $\\text{IQR} = Q_3 - Q_1$（代表中間 50% 資料的分散度）",
-      "古典機率 $P(A) = \\dfrac{\\text{符合條件的事件數}}{\\text{全部等可能情形數}}$"
-    ],
-    "realLifeScenarios": [
-      {
-        "title": "兩班段考成績盒狀圖比較",
-        "scenario": "甲班中位數較高但箱子很長，代表整體平均較高但同學程度落差大；乙班箱子短代表分數集中穩定。",
-        "takeaway": "盒狀圖只看得出 25%/50%/75% 位置，看不出「算術平均數」與「確切人數」！"
-      }
-    ]
   },
   {
-    "id": "soc-7a-3",
-    "subjectId": "social",
-    "semester": "7A",
-    "subDiscipline": "歷史",
-    "unitTitle": "歷史：史前台灣、大航海時代與鄭氏／清領前期",
-    "curriculumCode": "歷 Aa-Ⅳ-1 / 歷 Ba-Ⅳ-1",
-    "title": "歷史：史前台灣、大航海時代與鄭氏／清領前期",
-    "summary": "整合 7A「歷史：史前台灣、大航海時代與鄭氏／清領前期」的時空脈絡與因果關係，培養會考圖表判讀與跨領域社會素養。",
-    "keyPoints": [
-      "史前文化與原住民族社會",
-      "荷蘭、西班牙大航海轉口貿易與鄭氏治台",
-      "清領前期渡臺禁令、拓墾水圳與分類械鬥",
-      "會考解題心法：先鎖定題幹中的「時間點、地理區域或法規制度」關鍵詞，再比對因果邏輯與圖表數據。"
+    id: "wri-8a-2",
+    subjectId: "writing",
+    semester: "8A",
+    subDiscipline: "論說思辨",
+    unitTitle: "吸睛破題與首尾呼應技巧",
+    curriculumCode: "寫-Ⅳ-2",
+    title: "吸睛破題與首尾呼應技巧",
+    summary: "告別「自古以來」「隨著時代進步」的老套開頭，熟練四種會考閱卷老師最愛的破題公式，並以首尾呼應收束全篇餘韻。",
+    keyPoints: [
+      "破題四大利器：①**情境特寫破題**（直接把讀者拉進發生現場）②**對比／反問破題**（拋出矛盾現象引起思考）③**數據／圖表破題**（先抓懸殊數字再問為什麼）④**譬喻破題**（用生活意象定調全文）。",
+      "首段最佳長度控制在 **80～120 字**（約 4～6 行），必須在第一段結尾就自然**亮出題目關鍵詞與核心方向**，避免鋪陳太久還沒入題。",
+      "首尾呼應三法：意象呼應（開頭的雨傘／結尾收起傘）、問句呼應（開頭提問／結尾給出經過事件驗證的新答案）、句式呼應。",
+      "結尾升級：把目光從「我個人的這件小事」往外推進一層到「人生選擇、人我關係或現代社會現象」，創造餘韻。",
     ],
-    "misconceptions": [
-      "複習「歷史：史前台灣、大航海時代與鄭氏／清領前期」時切忌死背零散名詞，應將事件／制度放回時間軸或空間分布圖中理解前因後果。",
-      "作答素養題組時，所有推論都必須有題文或圖表證據支持，避免用個人刻板印象作答。"
+    formulasOrRules: [
+      "禁用萬年開頭：「隨著科技發達」「古人有云」「光陰似箭」「總而言之，這件事教會了我……」",
+      "首尾黃金比例：第一段約占 15%、中間兩段詳寫共占 65%、末段昇華呼應約占 20%",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用因果關係（「因為……所以……」）向同學解釋「歷史：史前台灣、大航海時代與鄭氏／清領前期」中最重要的一個歷史事件、地理現象或公民制度。",
-    "feynmanKeywords": [
-      "歷史",
-      "史前台灣",
-      "大航海時代",
-      "鄭氏"
+    misconceptions: [
+      "「開頭寫越神秘越好，直到最後一段才揭曉題目？」在限時閱卷中風險極高！老師每份作文平均只有數十秒至數分鐘，首段必須清楚亮題。",
+      "首尾呼應不是把第一段原封不動抄到最後一段，而是讓**同一個物件／情境帶著「經歷過後的新眼光」再次出現**。",
     ],
-    "edges": [
-      {
-        "targetId": "soc-7b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "請示範用「情境畫面」或「反問對比」為題目〈那一天，我學會了等待〉寫一段 80 字內的新開頭，並設計一句呼應開頭的結尾句。",
+    feynmanKeywords: ["破題", "首尾呼應", "情境特寫", "反問", "意象", "昇華"],
+    edges: [
+      { targetId: "wri-8a-1", type: "prerequisite", reason: "結合正反論證與過渡句，組成架構嚴密的四～五段高分模板。" },
+      { targetId: "wri-9a-1", type: "extension", reason: "在圖表寫作中善用「數據反差破題」，第一段就瞬間抓住閱卷老師目光。" },
     ],
-    "formulasOrRules": [
-      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
-    ]
   },
   {
-    "id": "soc-7b-3",
-    "subjectId": "social",
-    "semester": "7B",
-    "subDiscipline": "公民",
-    "unitTitle": "公民：社會規範、多元文化與社會福利制度",
-    "curriculumCode": "公 Ac-Ⅳ-1 / 公 Ad-Ⅳ-2",
-    "title": "公民：社會規範、多元文化與社會福利制度",
-    "summary": "整合 7B「公民：社會規範、多元文化與社會福利制度」的時空脈絡與因果關係，培養會考圖表判讀與跨領域社會素養。",
-    "keyPoints": [
-      "風俗習慣、倫理道德、宗教信仰與法律差異",
-      "志願結社、媒體識讀與公共意見",
-      "社會保險（健保、勞保）與社會救助",
-      "會考解題心法：先鎖定題幹中的「時間點、地理區域或法規制度」關鍵詞，再比對因果邏輯與圖表數據。"
+    id: "wri-8b-1",
+    subjectId: "writing",
+    semester: "8B",
+    subDiscipline: "論說思辨",
+    unitTitle: "夾敘夾議：敘事與思辨雙軌並進",
+    curriculumCode: "寫-Ⅳ-2",
+    title: "夾敘夾議：敘事與思辨雙軌並進",
+    summary: "攻克會考近年最吃香的「夾敘夾議」體裁：既不流於說教八股，也不只寫平淡日記，讓「真實故事」為「獨立觀點」做最有力的背書。",
+    keyPoints: [
+      "純記敘容易「只有情緒沒有深度」（停在 4 級分）；純議論容易「全是空泛大道理沒有溫度」；**夾敘夾議**結合兩者優點，最易衝擊 5～6 級分！",
+      "經典四段比例：第 1 段（拋現象／破題提觀點）→ 第 2 段（詳寫個人或社會具體案例「敘」）→ 第 3 段（剖析原因與另一面思考「議」）→ 第 4 段（昇華反思回到生活實踐）。",
+      "從「敘」切到「議」的過渡句模板：「那一刻我才猛然意識到……」「退一步細想，這其實不只是……更是……」",
+      "引入「反面／讓步思辨」會大幅加分：例如談「慢下來」時，補充「當然，放慢並不是懶散逃避，而是為了看清方向再全速前進」。",
     ],
-    "misconceptions": [
-      "複習「公民：社會規範、多元文化與社會福利制度」時切忌死背零散名詞，應將事件／制度放回時間軸或空間分布圖中理解前因後果。",
-      "作答素養題組時，所有推論都必須有題文或圖表證據支持，避免用個人刻板印象作答。"
+    formulasOrRules: [
+      "夾敘夾議口訣：「故事要有溫度（具體畫面），議論要有骨氣（正反辯證）」",
+      "層次推進公式：我（個人經驗）→ 我們（同儕／現代社會觀察）→ 選擇（行動解方）",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用因果關係（「因為……所以……」）向同學解釋「公民：社會規範、多元文化與社會福利制度」中最重要的一個歷史事件、地理現象或公民制度。",
-    "feynmanKeywords": [
-      "公民",
-      "社會規範",
-      "多元文化",
-      "社會福利制度"
+    misconceptions: [
+      "「夾敘夾議＝一段故事一段大道理機械交替」會顯得碎裂跳躍！故事要集中寫深，轉入議論時必須**緊扣故事裡發生的那個細節**來抽絲剝繭。",
+      "議論時若只會一直舉孔子、愛迪生、海倫凱勒，會顯得陳舊缺乏個人觀點；多結合**你這一代真實面對的數位／校園／環境觀察**更受青睞！",
     ],
-    "edges": [
-      {
-        "targetId": "soc-7a-2",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "請解釋什麼叫做「故事有溫度、議論有骨氣」，並示範一句從「個人小故事」自然切換到「社會現象思考」的過渡句。",
+    feynmanKeywords: ["夾敘夾議", "過渡句", "讓步思辨", "深度", "案例", "個人觀點"],
+    edges: [
+      { targetId: "wri-8a-1", type: "prerequisite", reason: "整合正反論證技巧，強化議論段的說服力與層次感。" },
+      { targetId: "chi-8a-3", type: "cross_subject", reason: "借鑑國文論說文的轉折詞與讓步反駁，提升思辨邏輯精密度。" },
     ],
-    "formulasOrRules": [
-      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
-    ]
   },
   {
-    "id": "soc-8a-3",
-    "subjectId": "social",
-    "semester": "8A",
-    "subDiscipline": "公民",
-    "unitTitle": "公民：國家主權、憲法基本權與中央／地方政府",
-    "curriculumCode": "公 Ba-Ⅳ-1 / 公 Bb-Ⅳ-1",
-    "title": "公民：國家主權、憲法基本權與中央／地方政府",
-    "summary": "整合 8A「公民：國家主權、憲法基本權與中央／地方政府」的時空脈絡與因果關係，培養會考圖表判讀與跨領域社會素養。",
-    "keyPoints": [
-      "國家四要素與主權在民原則",
-      "五權分立（行政、立法、司法、考試、監察）職權與制衡",
-      "中央與地方均權制度及地方自治",
-      "會考解題心法：先鎖定題幹中的「時間點、地理區域或法規制度」關鍵詞，再比對因果邏輯與圖表數據。"
+    id: "wri-8b-2",
+    subjectId: "writing",
+    semester: "8B",
+    subDiscipline: "論說思辨",
+    unitTitle: "常見錯別字、病句與詞彙升級",
+    curriculumCode: "寫-Ⅳ-2",
+    title: "常見錯別字、病句與詞彙升級",
+    summary: "最後一哩的語文基本功除雷：掃蕩會考作文最扣分的錯別字、主詞遺失／冗贅病句、標點連用，並將口語詞彙升級為精準書面語。",
+    keyPoints: [
+      "高頻錯別字雷區：**在／再**、**得／的／地**、**因該→應該**、**做／作**（作弊、作答、作業／做事、做菜）、**交代／交待**、**迫不及待（非及）**、**一籌莫展（非愁）**。",
+      "四大常見病句：①**主詞中途偷換** ②**冗言贅字**（如「大約將近五十個人左右」「不禁忍不住」）③**句型雜糅**（把「原因是……」和「因為……造成」混寫成「原因是因為……」）。",
+      "詞彙升級替換：「覺得很棒」→「令我豁然開朗／震撼」；「我很害怕」→「指尖發涼、背脊一陣發緊」；「非常重要」→「不可或缺／關鍵基石」。",
+      "標點紀律：避免整段只有逗號、直到句末才一點「一逗到底」；也禁止在作文紙使用「！？」連用、網路表情符號或過多「……」口語停頓。",
     ],
-    "misconceptions": [
-      "複習「公民：國家主權、憲法基本權與中央／地方政府」時切忌死背零散名詞，應將事件／制度放回時間軸或空間分布圖中理解前因後果。",
-      "作答素養題組時，所有推論都必須有題文或圖表證據支持，避免用個人刻板印象作答。"
+    formulasOrRules: [
+      "交卷前 3 分鐘除雷清單：①在/再、的/得 ②「原因是因為」刪重複 ③標點占一格、引號成對 ④段首空兩格",
+      "冗詞快刪：「大約……左右」「非常……十分」「忍不住不禁」出現立刻砍一半！",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用因果關係（「因為……所以……」）向同學解釋「公民：國家主權、憲法基本權與中央／地方政府」中最重要的一個歷史事件、地理現象或公民制度。",
-    "feynmanKeywords": [
-      "公民",
-      "國家主權",
-      "憲法基本權",
-      "中央"
+    misconceptions: [
+      "「錯別字扣分很小不用在意？」雖然 1～2 個錯字未必降級，但在 4～5 級分邊緣，一旦錯別字超過 5 個或連續出現網路火星文／「在見」「以經」，會直接拖累「遣詞造句與標點」印象分！",
+      "「成語用越多越高級」常適得其反：一旦用錯成語（如把「炙手可熱」用來稱讚好天氣、或「不恥下問」寫自己問老師），反而會明顯扣分。",
     ],
-    "edges": [
-      {
-        "targetId": "soc-8b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "請抓出這句話裡所有的錯別字與病句：「我的成績之所以退步的原因是因為我以經很久沒有再努力讀書了，心裡覺得很傷心…」，並改寫成簡潔漂亮的書面語！",
+    feynmanKeywords: ["錯別字", "病句", "冗詞", "原因是因為", "在/再", "詞彙升級", "一逗到底"],
+    edges: [
+      { targetId: "chi-7a-1", type: "cross_subject", reason: "連動國文易錯字音字形與成語判讀，作文與選擇題同步加分。" },
+      { targetId: "wri-9a-2", type: "extension", reason: "對照心測中心 1～6 級分規準，掌握遣詞造句在評分上的具體權重。" },
     ],
-    "formulasOrRules": [
-      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
-    ]
   },
   {
-    "id": "soc-8b-3",
-    "subjectId": "social",
-    "semester": "8B",
-    "subDiscipline": "歷史",
-    "unitTitle": "歷史：中華民國建立、二戰東亞與當代兩岸關係",
-    "curriculumCode": "歷 Ia-Ⅳ-2 / 歷 Ja-Ⅳ-1",
-    "title": "歷史：中華民國建立、二戰東亞與當代兩岸關係",
-    "summary": "整合 8B「歷史：中華民國建立、二戰東亞與當代兩岸關係」的時空脈絡與因果關係，培養會考圖表判讀與跨領域社會素養。",
-    "keyPoints": [
-      "北洋軍閥、五四運動與國民政府北伐訓政",
-      "中日戰爭與國共內戰",
-      "戰後中國經濟改革與東亞區域互動",
-      "會考解題心法：先鎖定題幹中的「時間點、地理區域或法規制度」關鍵詞，再比對因果邏輯與圖表數據。"
+    id: "wri-9a-2",
+    subjectId: "writing",
+    semester: "9A",
+    subDiscipline: "圖表引導",
+    unitTitle: "心測中心 1～6 級分規準深度對照",
+    curriculumCode: "寫-Ⅳ-3",
+    title: "心測中心 1～6 級分規準深度對照",
+    summary: "完全破解台灣會考寫作測驗四大評分面向（立意取材、結構組織、遣詞造句、錯別字格式標點），看懂 4→5→6 級分的真實門檻差異。",
+    keyPoints: [
+      "**0 級分**：完全離題、只抄題幹、使用詩歌體或字數過少無法評閱。",
+      "**3 級分**（一般敘述）：方向大抵合題但材料單薄平淡、段落混亂或字數不足 300 字；**4 級分**（穩健基礎）：切題、分 3～4 段脈絡清楚、語句通順但缺乏細節深度與獨特觀點。",
+      "**5 級分**（優良目標）：**立意明確有個人體悟＋結構嚴謹首尾呼應＋具體生動細節描寫＋語句流暢少錯字**（字數建議 500～650 字／4～5 段）。",
+      "**6 級分**（卓越亮眼）：不僅切題完整，更能在平凡生活中挖掘**深刻且具原創性的思辨層次**，詞彙精準自然、情感真摯具感染力與餘韻。",
     ],
-    "misconceptions": [
-      "複習「歷史：中華民國建立、二戰東亞與當代兩岸關係」時切忌死背零散名詞，應將事件／制度放回時間軸或空間分布圖中理解前因後果。",
-      "作答素養題組時，所有推論都必須有題文或圖表證據支持，避免用個人刻板印象作答。"
+    formulasOrRules: [
+      "4 → 5 級分關鍵三補：「把泛談道理換成具體小事件、把『很○○』換成畫面、讓末段多一層自我反思」",
+      "5 → 6 級分關鍵：「加入反向思辨／時代視角＋令人印象深刻的獨特比喻與收尾餘韻」",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用因果關係（「因為……所以……」）向同學解釋「歷史：中華民國建立、二戰東亞與當代兩岸關係」中最重要的一個歷史事件、地理現象或公民制度。",
-    "feynmanKeywords": [
-      "歷史",
-      "中華民國建立",
-      "二戰東亞",
-      "當代兩岸關係"
+    misconceptions: [
+      "「一定要寫到背面最後一行滿紙（800 字以上）才能拿 6 級分？」錯！會考字數並非越多越高，**500～650 字結構精鍊**常勝過 800 字的冗長灌水；寫不完沒有收尾反而大扣結構分！",
+      "圖表引導寫作若「把圖表數字全部照抄一遍」只算複述題目，最高通常落在 3～4 級分；必須進一步**解讀現象背後的矛盾或心理需求**。",
     ],
-    "edges": [
-      {
-        "targetId": "soc-8a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "如果你是一位會考閱卷老師，面前有兩篇字數都是 550 字且沒有錯別字的作文，你會根據哪三個具體線索區分哪一篇是 4 級分、哪一篇是 5 級分？",
+    feynmanKeywords: ["立意取材", "結構組織", "遣詞造句", "4級分", "5級分", "6級分", "原創性"],
+    edges: [
+      { targetId: "wri-9a-1", type: "prerequisite", reason: "對照近年圖表數據引導寫作範例，具體檢驗自己的立意深度。" },
+      { targetId: "wri-8b-2", type: "prerequisite", reason: "守住格式、標點與錯別字底線，確保不被非戰之罪拉低級分。" },
     ],
-    "formulasOrRules": [
-      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
-    ]
   },
   {
-    "id": "soc-9a-2",
-    "subjectId": "social",
-    "semester": "9A",
-    "subDiscipline": "歷史",
-    "unitTitle": "歷史：古文明、文藝復興、地理大發現與工業革命",
-    "curriculumCode": "歷 Ma-Ⅳ-1 / 歷 Na-Ⅳ-1",
-    "title": "歷史：古文明、文藝復興、地理大發現與工業革命",
-    "summary": "整合 9A「歷史：古文明、文藝復興、地理大發現與工業革命」的時空脈絡與因果關係，培養會考圖表判讀與跨領域社會素養。",
-    "keyPoints": [
-      "古希臘羅馬與三大宗教起源",
-      "文藝復興、宗教改革、地理大發現與啟蒙運動",
-      "工業革命、民族主義與新帝國主義擴張",
-      "會考解題心法：先鎖定題幹中的「時間點、地理區域或法規制度」關鍵詞，再比對因果邏輯與圖表數據。"
+    id: "wri-9b-1",
+    subjectId: "writing",
+    semester: "9B",
+    subDiscipline: "圖表引導",
+    unitTitle: "50 分鐘考場配速與審題防呆",
+    curriculumCode: "寫-Ⅳ-3",
+    title: "50 分鐘考場配速與審題防呆",
+    summary: "演練正式會考 50 分鐘寫作節奏（審題立綱 5 分→書寫 40 分→校對防呆 5 分），避免離題、寫不完或忘記是否需訂題等致命失誤。",
+    keyPoints: [
+      "黃金 50 分鐘時間表：**0～5 分鐘**圈題幹要求並寫下 4 段關鍵詞大綱（不在腦中邊寫邊想！）；**5～45 分鐘**每段約 10 分鐘穩定推進寫滿約 520～650 字；**45～50 分鐘**專查錯別字、標點、句意通順。",
+      "審題防呆三確認：①是否要求「**不必訂題**」（若寫免訂題卻自訂華麗標題會白佔首行且可能不符格式）②是否有「多詞選二」或「圖表必填數據趨勢」等硬性限制 ③有無指定文體或人稱。",
+      "寫偏救火術：若寫到一半發現第 2 段有點扯遠，立刻在第 3 段用轉折句把焦點**拉回題目核心關鍵詞**並強調關聯，絕對不要整篇劃掉重寫！",
+      "版面衛生：用 0.5mm 黑色原子筆書寫端正工整（避免太粗糊成一團），改錯字使用修正帶壓平再寫，保持卷面清爽易讀。",
     ],
-    "misconceptions": [
-      "複習「歷史：古文明、文藝復興、地理大發現與工業革命」時切忌死背零散名詞，應將事件／制度放回時間軸或空間分布圖中理解前因後果。",
-      "作答素養題組時，所有推論都必須有題文或圖表證據支持，避免用個人刻板印象作答。"
+    formulasOrRules: [
+      "50 分鐘配速口訣：「前 5 畫骨架、中 40 穩配速、後 5 抓蟲防呆」",
+      "篇幅目標控制：台灣會考稿紙每行約 22 字、雙面共約 44～45 行；寫到**背面約第 8～14 行**最為理想均衡！",
     ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用因果關係（「因為……所以……」）向同學解釋「歷史：古文明、文藝復興、地理大發現與工業革命」中最重要的一個歷史事件、地理現象或公民制度。",
-    "feynmanKeywords": [
-      "歷史",
-      "古文明",
-      "文藝復興",
-      "地理大發現"
+    misconceptions: [
+      "最致命的考試悲劇就是「不打草稿直接提筆衝，寫到第 35 分鐘才發現沒地方收尾」——結果變成虎頭蛇尾甚至斷在句中！**前 5 分鐘列 4 行大綱**其實最省時間。",
+      "看到「免訂題」題型千萬別硬要自己加標題！免訂題就是直接從第 1 行空兩格開始寫第 1 段，才能把版面留給扎實內容。",
     ],
-    "edges": [
-      {
-        "targetId": "soc-9a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
+    capFrequency: "high",
+    feynmanPrompt: "請寫出正式會考 50 分鐘作文的時間分配表，以及交卷前最後 5 分鐘要檢查的 4 個重點，並說明如果寫到一半發現有點離題該怎麼補救。",
+    feynmanKeywords: ["50分鐘", "配速", "大綱", "免訂題", "審題", "收尾", "修正帶"],
+    edges: [
+      { targetId: "wri-9a-2", type: "prerequisite", reason: "結合 1～6 級分評分規準，精準把握每一段的時間投資報酬率。" },
+      { targetId: "wri-7b-2", type: "prerequisite", reason: "考前 5 分鐘直接從個人素材庫挑選最貼題的故事套入大綱！" },
     ],
-    "formulasOrRules": [
-      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
-    ]
   },
-  {
-    "id": "soc-9a-3",
-    "subjectId": "social",
-    "semester": "9A",
-    "subDiscipline": "公民",
-    "unitTitle": "公民：選舉投票、政黨政治與消費者權益",
-    "curriculumCode": "公 Bc-Ⅳ-1 / 公 Da-Ⅳ-1",
-    "title": "公民：選舉投票、政黨政治與消費者權益",
-    "summary": "整合 9A「公民：選舉投票、政黨政治與消費者權益」的時空脈絡與因果關係，培養會考圖表判讀與跨領域社會素養。",
-    "keyPoints": [
-      "普通、平等、直接、無記名四大選舉原則與單一選區兩票制",
-      "稀少性、選擇與機會成本基本定義",
-      "契約自由與網路購物七日鑑賞期",
-      "會考解題心法：先鎖定題幹中的「時間點、地理區域或法規制度」關鍵詞，再比對因果邏輯與圖表數據。"
-    ],
-    "misconceptions": [
-      "複習「公民：選舉投票、政黨政治與消費者權益」時切忌死背零散名詞，應將事件／制度放回時間軸或空間分布圖中理解前因後果。",
-      "作答素養題組時，所有推論都必須有題文或圖表證據支持，避免用個人刻板印象作答。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用因果關係（「因為……所以……」）向同學解釋「公民：選舉投票、政黨政治與消費者權益」中最重要的一個歷史事件、地理現象或公民制度。",
-    "feynmanKeywords": [
-      "公民",
-      "選舉投票",
-      "政黨政治",
-      "消費者權益"
-    ],
-    "edges": [
-      {
-        "targetId": "soc-9b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
-    ]
-  },
-  {
-    "id": "soc-9b-2",
-    "subjectId": "social",
-    "semester": "9B",
-    "subDiscipline": "地理",
-    "unitTitle": "地理：非洲、大洋洲、兩極地區與全球化議題",
-    "curriculumCode": "地 Cc-Ⅳ-1 / 地 Da-Ⅳ-1",
-    "title": "地理：非洲、大洋洲、兩極地區與全球化議題",
-    "summary": "整合 9B「地理：非洲、大洋洲、兩極地區與全球化議題」的時空脈絡與因果關係，培養會考圖表判讀與跨領域社會素養。",
-    "keyPoints": [
-      "非洲高原地形、熱帶氣候對稱分布與經濟轉型",
-      "澳洲農牧礦產與紐西蘭冰河地形",
-      "全球暖化、碳排放與永續發展",
-      "會考解題心法：先鎖定題幹中的「時間點、地理區域或法規制度」關鍵詞，再比對因果邏輯與圖表數據。"
-    ],
-    "misconceptions": [
-      "複習「地理：非洲、大洋洲、兩極地區與全球化議題」時切忌死背零散名詞，應將事件／制度放回時間軸或空間分布圖中理解前因後果。",
-      "作答素養題組時，所有推論都必須有題文或圖表證據支持，避免用個人刻板印象作答。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用因果關係（「因為……所以……」）向同學解釋「地理：非洲、大洋洲、兩極地區與全球化議題」中最重要的一個歷史事件、地理現象或公民制度。",
-    "feynmanKeywords": [
-      "地理",
-      "非洲",
-      "大洋洲",
-      "兩極地區"
-    ],
-    "edges": [
-      {
-        "targetId": "soc-9a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
-    ]
-  },
-  {
-    "id": "soc-9b-3",
-    "subjectId": "social",
-    "semester": "9B",
-    "subDiscipline": "歷史",
-    "unitTitle": "歷史：兩次世界大戰、冷戰格局與當代全球化",
-    "curriculumCode": "歷 Oa-Ⅳ-1 / 歷 Pa-Ⅳ-1",
-    "title": "歷史：兩次世界大戰、冷戰格局與當代全球化",
-    "summary": "整合 9B「歷史：兩次世界大戰、冷戰格局與當代全球化」的時空脈絡與因果關係，培養會考圖表判讀與跨領域社會素養。",
-    "keyPoints": [
-      "一戰、經濟大恐慌與極權興起、二戰與聯合國成立",
-      "美蘇冷戰（北約 vs 華沙）與韓戰越戰對東亞影響",
-      "冷戰結束後歐洲統合與多元文化衝突",
-      "會考解題心法：先鎖定題幹中的「時間點、地理區域或法規制度」關鍵詞，再比對因果邏輯與圖表數據。"
-    ],
-    "misconceptions": [
-      "複習「歷史：兩次世界大戰、冷戰格局與當代全球化」時切忌死背零散名詞，應將事件／制度放回時間軸或空間分布圖中理解前因後果。",
-      "作答素養題組時，所有推論都必須有題文或圖表證據支持，避免用個人刻板印象作答。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用因果關係（「因為……所以……」）向同學解釋「歷史：兩次世界大戰、冷戰格局與當代全球化」中最重要的一個歷史事件、地理現象或公民制度。",
-    "feynmanKeywords": [
-      "歷史",
-      "兩次世界大戰",
-      "冷戰格局",
-      "當代全球化"
-    ],
-    "edges": [
-      {
-        "targetId": "soc-9a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "社會素養口訣：先鎖定「時空座標（年代／地區／法規）」，再驗證「因果箭頭」方向是否顛倒"
-    ]
-  },
-  {
-    "id": "sci-7a-3",
-    "subjectId": "science",
-    "semester": "7A",
-    "subDiscipline": "生物",
-    "unitTitle": "養分、酵素與植物光合作用",
-    "curriculumCode": "Bb-Ⅳ-2 / Dc-Ⅳ-1",
-    "title": "養分、酵素與植物光合作用",
-    "summary": "掌握 7A「養分、酵素與植物光合作用」的科學原理、實驗變因控制與圖表數據分析，直擊會考自然科素養題。",
-    "keyPoints": [
-      "醣類、蛋白質、脂質消化與酵素專一性／溫酸鹼影響",
-      "葉片構造與光合作用（光反應＋暗反應）",
-      "人體消化系統與小腸絨毛吸收",
-      "會考解題心法：看實驗題先分清「操作變因、控制變因、應變變因」，看圖表題先確認橫縱軸物理量與單位。"
-    ],
-    "misconceptions": [
-      "在「養分、酵素與植物光合作用」題型中，常因未看清圖表座標軸單位或混淆相關概念（如速率與加速度、質量與重量）而失分。",
-      "自然科強調「證據與變因控制」，若實驗同時改變兩個以上條件，便無法得出單一因果結論。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用生活中的一個實際現象舉例說明「養分、酵素與植物光合作用」的科學原理，並指出實驗中必須固定不變的控制變因。",
-    "feynmanKeywords": [
-      "養分",
-      "酵素",
-      "植物光合作用",
-      "醣類"
-    ],
-    "edges": [
-      {
-        "targetId": "sci-7a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "光合作用：$\\text{水} + \\text{二氧化碳} \\xrightarrow{\\text{光能／葉綠體}} \\text{葡萄糖} + \\text{氧氣} + \\text{水}$",
-      "澱粉檢驗：碘液由黃褐色變藍黑色；葡萄糖檢驗：本氏液隔水加熱由藍變綠／黃／橙／紅"
-    ],
-    "realLifeScenarios": [
-      {
-        "title": "發燒為何會沒食慾？",
-        "scenario": "人體消化酵素最適溫度約 $37^\\circ\\text{C}$，發燒使體溫過高導致酵素活性下降，消化速度變慢。",
-        "takeaway": "低溫只會「暫時抑制」酵素活性，高溫則會使蛋白質變性而「永久失活」！"
-      }
-    ]
-  },
-  {
-    "id": "sci-7b-3",
-    "subjectId": "science",
-    "semester": "7B",
-    "subDiscipline": "生物",
-    "unitTitle": "孟德爾遺傳法則、突變與生物技術",
-    "curriculumCode": "Fc-Ⅳ-3 / Fd-Ⅳ-1",
-    "title": "孟德爾遺傳法則、突變與生物技術",
-    "summary": "掌握 7B「孟德爾遺傳法則、突變與生物技術」的科學原理、實驗變因控制與圖表數據分析，直擊會考自然科素養題。",
-    "keyPoints": [
-      "顯隱性基因、棋盤方格機率計算與人類 ABO 血型遺傳",
-      "性染色體（XX / XY）決定性別與遺傳諮詢概念",
-      "基因突變與基因轉殖應用",
-      "會考解題心法：看實驗題先分清「操作變因、控制變因、應變變因」，看圖表題先確認橫縱軸物理量與單位。"
-    ],
-    "misconceptions": [
-      "在「孟德爾遺傳法則、突變與生物技術」題型中，常因未看清圖表座標軸單位或混淆相關概念（如速率與加速度、質量與重量）而失分。",
-      "自然科強調「證據與變因控制」，若實驗同時改變兩個以上條件，便無法得出單一因果結論。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用生活中的一個實際現象舉例說明「孟德爾遺傳法則、突變與生物技術」的科學原理，並指出實驗中必須固定不變的控制變因。",
-    "feynmanKeywords": [
-      "孟德爾遺傳法則",
-      "突變",
-      "生物技術",
-      "顯隱性基因"
-    ],
-    "edges": [
-      {
-        "targetId": "sci-7b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "顯隱性雜交：$Aa \\times Aa \\rightarrow 1\\,AA : 2\\,Aa : 1\\,aa$（表現型 $3:1$）",
-      "人類性別決定：母親卵子只提供 $X$，父親精子提供 $X$ 或 $Y$，每胎生男生女機率皆為 $\\dfrac{1}{2}$"
-    ],
-    "realLifeScenarios": [
-      {
-        "title": "ABO 血型親子鑑定推論",
-        "scenario": "A 型（$I^A i$）與 B 型（$I^B i$）父母，透過棋盤方格可知子代有可能生出 A、B、AB、O 四種任何血型！",
-        "takeaway": "判斷血型可能性時，一定要把「異型合子 $I^A i$、$I^B i$」考慮進去。"
-      }
-    ]
-  },
-  {
-    "id": "sci-8a-3",
-    "subjectId": "science",
-    "semester": "8A",
-    "subDiscipline": "理化",
-    "unitTitle": "波動、聲音與光學透鏡成像",
-    "curriculumCode": "Ba-Ⅳ-1 / Ba-Ⅳ-2",
-    "title": "波動、聲音與光學透鏡成像",
-    "summary": "掌握 8A「波動、聲音與光學透鏡成像」的科學原理、實驗變因控制與圖表數據分析，直擊會考自然科素養題。",
-    "keyPoints": [
-      "波速 $v = f \\\\times \\\\lambda$、聲波回聲與音調響度音色",
-      "光的反射（平面鏡）與折射（全反射、視深）",
-      "凸透鏡與凹透鏡成像規律、近視遠視矯正",
-      "會考解題心法：看實驗題先分清「操作變因、控制變因、應變變因」，看圖表題先確認橫縱軸物理量與單位。"
-    ],
-    "misconceptions": [
-      "在「波動、聲音與光學透鏡成像」題型中，常因未看清圖表座標軸單位或混淆相關概念（如速率與加速度、質量與重量）而失分。",
-      "自然科強調「證據與變因控制」，若實驗同時改變兩個以上條件，便無法得出單一因果結論。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用生活中的一個實際現象舉例說明「波動、聲音與光學透鏡成像」的科學原理，並指出實驗中必須固定不變的控制變因。",
-    "feynmanKeywords": [
-      "波動",
-      "聲音",
-      "光學透鏡成像",
-      "波速"
-    ],
-    "edges": [
-      {
-        "targetId": "sci-8a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "波速公式：$v = f \\times \\lambda = \\dfrac{\\lambda}{T}$",
-      "聲速（空氣中）：$v \\approx 331 + 0.6T\\text{ (m/s)}$",
-      "凸透鏡成像口訣：物近像遠像變大（實像區）"
-    ],
-    "realLifeScenarios": [
-      {
-        "title": "近視與遠視眼鏡選擇",
-        "scenario": "近視是成像在視網膜前方，須配戴「凹透鏡」發散光線使像後移；遠視／老花則配戴「凸透鏡」會聚光線。",
-        "takeaway": "凹透鏡不論物距遠近，永遠只成「正立縮小虛像」！"
-      }
-    ]
-  },
-  {
-    "id": "sci-8b-2",
-    "subjectId": "science",
-    "semester": "8B",
-    "subDiscipline": "理化",
-    "unitTitle": "電解質、酸鹼鹽與有機化合物",
-    "curriculumCode": "Jc-Ⅳ-1 / Jd-Ⅳ-1",
-    "title": "電解質、酸鹼鹽與有機化合物",
-    "summary": "掌握 8B「電解質、酸鹼鹽與有機化合物」的科學原理、實驗變因控制與圖表數據分析，直擊會考自然科素養題。",
-    "keyPoints": [
-      "電解質解離、pH 值與氫離子濃度 10 倍關係",
-      "酸鹼中和放熱反應與指示劑變色、反應速率影響因素",
-      "烴類、醇類、有機酸、酯化反應與聚合物",
-      "會考解題心法：看實驗題先分清「操作變因、控制變因、應變變因」，看圖表題先確認橫縱軸物理量與單位。"
-    ],
-    "misconceptions": [
-      "在「電解質、酸鹼鹽與有機化合物」題型中，常因未看清圖表座標軸單位或混淆相關概念（如速率與加速度、質量與重量）而失分。",
-      "自然科強調「證據與變因控制」，若實驗同時改變兩個以上條件，便無法得出單一因果結論。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用生活中的一個實際現象舉例說明「電解質、酸鹼鹽與有機化合物」的科學原理，並指出實驗中必須固定不變的控制變因。",
-    "feynmanKeywords": [
-      "電解質",
-      "酸鹼鹽",
-      "有機化合物",
-      "電解質解離"
-    ],
-    "edges": [
-      {
-        "targetId": "sci-8b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "$[\\text{H}^+] = 10^{-\\text{pH}}\\,\\text{M}$；pH 每差 1，$[\\text{H}^+]$ 差 10 倍",
-      "酸鹼中和：$\\text{H}^+ + \\text{OH}^- \\rightarrow \\text{H}_2\\text{O} + \\text{熱量}$（放熱反應）"
-    ],
-    "realLifeScenarios": [
-      {
-        "title": "胃酸過多吃胃藥（制酸劑）",
-        "scenario": "胃藥含弱鹼性物質（如碳酸氫鈉或氫氧化鋁），可中和過多胃酸（鹽酸），使胃液 pH 值上升。",
-        "takeaway": "酸液稀釋時 pH 值會趨近 7，但永遠不會大於 7 變成鹼性！"
-      }
-    ]
-  },
-  {
-    "id": "sci-8b-3",
-    "subjectId": "science",
-    "semester": "8B",
-    "subDiscipline": "理化",
-    "unitTitle": "力與平衡、壓力與阿基米德浮力",
-    "curriculumCode": "Ka-Ⅳ-1 / Ka-Ⅳ-2",
-    "title": "力與平衡、壓力與阿基米德浮力",
-    "summary": "掌握 8B「力與平衡、壓力與阿基米德浮力」的科學原理、實驗變因控制與圖表數據分析，直擊會考自然科素養題。",
-    "keyPoints": [
-      "虎克定律、兩力平衡與靜／動摩擦力判別",
-      "固體壓力 $P = \\\\dfrac{F}{A}$、液體壓力 $P = h \\\\times D$ 與大氣壓力",
-      "浮力 $B = V_{\\\\text{排}} \\\\times D_{\\\\text{液}}$（浮體 $B = W$ vs 沉體 $B < W$）",
-      "會考解題心法：看實驗題先分清「操作變因、控制變因、應變變因」，看圖表題先確認橫縱軸物理量與單位。"
-    ],
-    "misconceptions": [
-      "在「力與平衡、壓力與阿基米德浮力」題型中，常因未看清圖表座標軸單位或混淆相關概念（如速率與加速度、質量與重量）而失分。",
-      "自然科強調「證據與變因控制」，若實驗同時改變兩個以上條件，便無法得出單一因果結論。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用生活中的一個實際現象舉例說明「力與平衡、壓力與阿基米德浮力」的科學原理，並指出實驗中必須固定不變的控制變因。",
-    "feynmanKeywords": [
-      "平衡",
-      "壓力",
-      "阿基米德浮力",
-      "虎克定律"
-    ],
-    "edges": [
-      {
-        "targetId": "sci-8b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "固體壓力 $P = \\dfrac{F}{A}$；液體壓力 $P = h \\times D$",
-      "浮體浮力 $B = W_{\\text{物}}$；沉體浮力 $B = V_{\\text{物}} \\times D_{\\text{液}}$"
-    ],
-    "realLifeScenarios": [
-      {
-        "title": "貨輪從淡水河駛入海水",
-        "scenario": "船隻始終為浮體，故所受浮力等於船重「維持不變」；因海水密度較大，吃水線變淺（沒入體積變小）。",
-        "takeaway": "判斷浮力第一秒先問：「是浮體還是沉體？」浮體直接看物重！"
-      }
-    ]
-  },
-  {
-    "id": "sci-9a-2",
-    "subjectId": "science",
-    "semester": "9A",
-    "subDiscipline": "理化",
-    "unitTitle": "功、功率、簡單機械與力學能守恆",
-    "curriculumCode": "Ba-Ⅳ-4 / Ka-Ⅳ-5",
-    "title": "功、功率、簡單機械與力學能守恆",
-    "summary": "掌握 9A「功、功率、簡單機械與力學能守恆」的科學原理、實驗變因控制與圖表數據分析，直擊會考自然科素養題。",
-    "keyPoints": [
-      "$W = F \\\\times S$（平行才作功）與功率 $P = \\\\dfrac{W}{t}$",
-      "槓桿、滑輪與斜面省力不省功原則",
-      "動能 $\\\\dfrac{1}{2}mv^2$、重力位能 $mgh$ 與力學能守恆",
-      "會考解題心法：看實驗題先分清「操作變因、控制變因、應變變因」，看圖表題先確認橫縱軸物理量與單位。"
-    ],
-    "misconceptions": [
-      "在「功、功率、簡單機械與力學能守恆」題型中，常因未看清圖表座標軸單位或混淆相關概念（如速率與加速度、質量與重量）而失分。",
-      "自然科強調「證據與變因控制」，若實驗同時改變兩個以上條件，便無法得出單一因果結論。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用生活中的一個實際現象舉例說明「功、功率、簡單機械與力學能守恆」的科學原理，並指出實驗中必須固定不變的控制變因。",
-    "feynmanKeywords": [
-      "功率",
-      "簡單機械",
-      "力學能守恆",
-      "times"
-    ],
-    "edges": [
-      {
-        "targetId": "sci-9a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "作功 $W = F \\times S$（力與位移須平行）；功率 $P = \\dfrac{W}{t}$",
-      "動能 $E_k = \\dfrac{1}{2}mv^2$；重力位能 $U = mgh$"
-    ],
-    "realLifeScenarios": [
-      {
-        "title": "提書包水平等速走進教室",
-        "scenario": "手對書包施力向上，但書包位移方向水平，兩者互相垂直（$90^\\circ$），故手對書包作功為 $0$！",
-        "takeaway": "簡單機械（滑輪、槓桿、斜面）可以省力或省時，但永遠「不能省功」！"
-      }
-    ]
-  },
-  {
-    "id": "sci-9a-3",
-    "subjectId": "science",
-    "semester": "9A",
-    "subDiscipline": "地球科學",
-    "unitTitle": "靜電、歐姆定律與地科（岩石、板塊與天文）",
-    "curriculumCode": "Ia-Ⅳ-1 / Eb-Ⅳ-1",
-    "title": "靜電、歐姆定律與地科（岩石、板塊與天文）",
-    "summary": "掌握 9A「靜電、歐姆定律與地科（岩石、板塊與天文）」的科學原理、實驗變因控制與圖表數據分析，直擊會考自然科素養題。",
-    "keyPoints": [
-      "摩擦起電、感應起電、串並聯電路與 V = IR",
-      "三大岩類、外營力地形與台灣板塊構造地震帶",
-      "太陽系、晝夜四季、月相盈虧、日月食與潮汐",
-      "會考解題心法：看實驗題先分清「操作變因、控制變因、應變變因」，看圖表題先確認橫縱軸物理量與單位。"
-    ],
-    "misconceptions": [
-      "在「靜電、歐姆定律與地科（岩石、板塊與天文）」題型中，常因未看清圖表座標軸單位或混淆相關概念（如速率與加速度、質量與重量）而失分。",
-      "自然科強調「證據與變因控制」，若實驗同時改變兩個以上條件，便無法得出單一因果結論。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用生活中的一個實際現象舉例說明「靜電、歐姆定律與地科（岩石、板塊與天文）」的科學原理，並指出實驗中必須固定不變的控制變因。",
-    "feynmanKeywords": [
-      "靜電",
-      "歐姆定律",
-      "地科",
-      "岩石"
-    ],
-    "edges": [
-      {
-        "targetId": "sci-9b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ]
-  },
-  {
-    "id": "sci-9b-2",
-    "subjectId": "science",
-    "semester": "9B",
-    "subDiscipline": "地球科學",
-    "unitTitle": "大氣組成、天氣系統與全球氣候變遷",
-    "curriculumCode": "Ec-Ⅳ-1 / Ed-Ⅳ-1",
-    "title": "大氣組成、天氣系統與全球氣候變遷",
-    "summary": "掌握 9B「大氣組成、天氣系統與全球氣候變遷」的科學原理、實驗變因控制與圖表數據分析，直擊會考自然科素養題。",
-    "keyPoints": [
-      "高氣壓／低氣壓氣流旋轉方向、鋒面（冷暖滯留鋒）",
-      "台灣四季天氣（梅雨、颱風、東北季風）與等壓線判讀",
-      "溫室效應、聖嬰現象與永續能源",
-      "會考解題心法：看實驗題先分清「操作變因、控制變因、應變變因」，看圖表題先確認橫縱軸物理量與單位。"
-    ],
-    "misconceptions": [
-      "在「大氣組成、天氣系統與全球氣候變遷」題型中，常因未看清圖表座標軸單位或混淆相關概念（如速率與加速度、質量與重量）而失分。",
-      "自然科強調「證據與變因控制」，若實驗同時改變兩個以上條件，便無法得出單一因果結論。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用生活中的一個實際現象舉例說明「大氣組成、天氣系統與全球氣候變遷」的科學原理，並指出實驗中必須固定不變的控制變因。",
-    "feynmanKeywords": [
-      "大氣組成",
-      "天氣系統",
-      "全球氣候變遷",
-      "高氣壓"
-    ],
-    "edges": [
-      {
-        "targetId": "sci-9b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "電功率 $P = I \\times V = I^2 R = \\dfrac{V^2}{R}$",
-      "1 度電 $= 1\\text{ kWh} = 1000\\text{ W} \\times 3600\\text{ s} = 3.6 \\times 10^6\\text{ J}$"
-    ],
-    "realLifeScenarios": [
-      {
-        "title": "延長線同時插電鍋與吹風機跳電",
-        "scenario": "家用插座皆為並聯，高功率電器同時使用使總電流 $I_{\\text{總}} = I_1 + I_2$ 超過保險絲安全上限而斷電。",
-        "takeaway": "度數是「電能」單位（千瓦×小時），不是電功率單位！"
-      }
-    ]
-  },
-  {
-    "id": "sci-9b-3",
-    "subjectId": "science",
-    "semester": "9B",
-    "subDiscipline": "理化",
-    "unitTitle": "自然科實驗探究與跨單元素養題組",
-    "curriculumCode": "INa-Ⅳ-1",
-    "title": "自然科實驗探究與跨單元素養題組",
-    "summary": "掌握 9B「自然科實驗探究與跨單元素養題組」的科學原理、實驗變因控制與圖表數據分析，直擊會考自然科素養題。",
-    "keyPoints": [
-      "實驗控制變因檢核與數據圖表誤差分析",
-      "生物＋理化＋地科跨領域情境題實戰",
-      "歷屆會考高頻計算與觀念題總整理",
-      "會考解題心法：看實驗題先分清「操作變因、控制變因、應變變因」，看圖表題先確認橫縱軸物理量與單位。"
-    ],
-    "misconceptions": [
-      "在「自然科實驗探究與跨單元素養題組」題型中，常因未看清圖表座標軸單位或混淆相關概念（如速率與加速度、質量與重量）而失分。",
-      "自然科強調「證據與變因控制」，若實驗同時改變兩個以上條件，便無法得出單一因果結論。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用生活中的一個實際現象舉例說明「自然科實驗探究與跨單元素養題組」的科學原理，並指出實驗中必須固定不變的控制變因。",
-    "feynmanKeywords": [
-      "自然科實驗探究",
-      "跨單元素養題組",
-      "實驗控制變因檢核",
-      "數據圖表誤差分析"
-    ],
-    "edges": [
-      {
-        "targetId": "sci-9b-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "北半球氣流口訣：高氣壓「順時針外流、中心下沉、晴朗」；低氣壓「逆時針內流、中心上升、陰雨」",
-      "等壓線越密集，水平氣壓梯度力越大、風速越強"
-    ],
-    "realLifeScenarios": [
-      {
-        "title": "台灣五六月梅雨季成因",
-        "scenario": "北方大陸冷氣團與南方太平洋暖氣團勢力相當在台灣上空形成「滯留鋒」，帶來連日陰雨。",
-        "takeaway": "冷鋒過境後氣溫驟降、氣壓上升；暖鋒過境後氣溫回升。"
-      }
-    ]
-  },
-  {
-    "id": "wri-7a-2",
-    "subjectId": "writing",
-    "semester": "7A",
-    "subDiscipline": "記敘抒情",
-    "unitTitle": "「展示而非告知」五感描寫法",
-    "curriculumCode": "寫-Ⅳ-1",
-    "title": "「展示而非告知」五感描寫法",
-    "summary": "訓練 7A「「展示而非告知」五感描寫法」，對照會考寫作測驗 1～6 級分規準，系統提升審題立意、結構組織與細節描寫力。",
-    "keyPoints": [
-      "用動作、神情、聲音取代空泛情緒形容詞",
-      "運用基礎譬喻與擬人增添畫面感",
-      "正確標點符號與段落縮排格式",
-      "會考高分心法：寫作首重「切題＋具體細節＋個人反思」，避免空泛喊口號或流水帳式平鋪直敘。"
-    ],
-    "misconceptions": [
-      "練習「「展示而非告知」五感描寫法」時，切忌把時間全花在堆砌華麗詞藻卻忽略段落扣題與真實生活細節。",
-      "務必預留 5 分鐘回頭檢查錯別字、標點符號與段落比例，避免非戰之罪拉低級分。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用自己的話說明「「展示而非告知」五感描寫法」為什麼能幫助作文從 4 級分突破到 5～6 級分，並舉一個具體寫作技巧。",
-    "feynmanKeywords": [
-      "用動作",
-      "神情",
-      "運用基礎譬喻",
-      "擬人增添畫面感"
-    ],
-    "edges": [
-      {
-        "targetId": "wri-7a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
-    ]
-  },
-  {
-    "id": "wri-7b-1",
-    "subjectId": "writing",
-    "semester": "7B",
-    "subDiscipline": "記敘抒情",
-    "unitTitle": "人物描寫與情感轉折",
-    "curriculumCode": "寫-Ⅳ-1",
-    "title": "人物描寫與情感轉折",
-    "summary": "訓練 7B「人物描寫與情感轉折」，對照會考寫作測驗 1～6 級分規準，系統提升審題立意、結構組織與細節描寫力。",
-    "keyPoints": [
-      "透過具體小動作與口頭禪立體化人物",
-      "事件衝突與內心轉折的慢動作放大寫法",
-      "結尾點出體悟而不說教",
-      "會考高分心法：寫作首重「切題＋具體細節＋個人反思」，避免空泛喊口號或流水帳式平鋪直敘。"
-    ],
-    "misconceptions": [
-      "練習「人物描寫與情感轉折」時，切忌把時間全花在堆砌華麗詞藻卻忽略段落扣題與真實生活細節。",
-      "務必預留 5 分鐘回頭檢查錯別字、標點符號與段落比例，避免非戰之罪拉低級分。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用自己的話說明「人物描寫與情感轉折」為什麼能幫助作文從 4 級分突破到 5～6 級分，並舉一個具體寫作技巧。",
-    "feynmanKeywords": [
-      "人物描寫",
-      "情感轉折",
-      "透過具體小動作",
-      "口頭禪立體化人物"
-    ],
-    "edges": [
-      {
-        "targetId": "wri-7a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
-    ]
-  },
-  {
-    "id": "wri-7b-2",
-    "subjectId": "writing",
-    "semester": "7B",
-    "subDiscipline": "記敘抒情",
-    "unitTitle": "個人專屬素材庫整理",
-    "curriculumCode": "寫-Ⅳ-1",
-    "title": "個人專屬素材庫整理",
-    "summary": "訓練 7B「個人專屬素材庫整理」，對照會考寫作測驗 1～6 級分規準，系統提升審題立意、結構組織與細節描寫力。",
-    "keyPoints": [
-      "整理親情、友情、挫折成長、校園日常四類萬用素材",
-      "將同一素材依不同題目角度靈活改寫",
-      "目標穩定寫滿 450～550 字",
-      "會考高分心法：寫作首重「切題＋具體細節＋個人反思」，避免空泛喊口號或流水帳式平鋪直敘。"
-    ],
-    "misconceptions": [
-      "練習「個人專屬素材庫整理」時，切忌把時間全花在堆砌華麗詞藻卻忽略段落扣題與真實生活細節。",
-      "務必預留 5 分鐘回頭檢查錯別字、標點符號與段落比例，避免非戰之罪拉低級分。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用自己的話說明「個人專屬素材庫整理」為什麼能幫助作文從 4 級分突破到 5～6 級分，並舉一個具體寫作技巧。",
-    "feynmanKeywords": [
-      "整理親情",
-      "友情",
-      "挫折成長",
-      "目標穩定寫滿"
-    ],
-    "edges": [
-      {
-        "targetId": "wri-7a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
-    ]
-  },
-  {
-    "id": "wri-8a-2",
-    "subjectId": "writing",
-    "semester": "8A",
-    "subDiscipline": "論說思辨",
-    "unitTitle": "吸睛破題與首尾呼應技巧",
-    "curriculumCode": "寫-Ⅳ-2",
-    "title": "吸睛破題與首尾呼應技巧",
-    "summary": "訓練 8A「吸睛破題與首尾呼應技巧」，對照會考寫作測驗 1～6 級分規準，系統提升審題立意、結構組織與細節描寫力。",
-    "keyPoints": [
-      "場景切入法、設問法、對比破題法（告別老套開頭）",
-      "過渡句銜接段落使文氣流暢",
-      "結尾回扣開頭意象並昇華觀點",
-      "會考高分心法：寫作首重「切題＋具體細節＋個人反思」，避免空泛喊口號或流水帳式平鋪直敘。"
-    ],
-    "misconceptions": [
-      "練習「吸睛破題與首尾呼應技巧」時，切忌把時間全花在堆砌華麗詞藻卻忽略段落扣題與真實生活細節。",
-      "務必預留 5 分鐘回頭檢查錯別字、標點符號與段落比例，避免非戰之罪拉低級分。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用自己的話說明「吸睛破題與首尾呼應技巧」為什麼能幫助作文從 4 級分突破到 5～6 級分，並舉一個具體寫作技巧。",
-    "feynmanKeywords": [
-      "吸睛破題",
-      "首尾呼應技巧",
-      "場景切入法",
-      "設問法"
-    ],
-    "edges": [
-      {
-        "targetId": "wri-8a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
-    ]
-  },
-  {
-    "id": "wri-8b-1",
-    "subjectId": "writing",
-    "semester": "8B",
-    "subDiscipline": "論說思辨",
-    "unitTitle": "夾敘夾議：敘事與思辨雙軌並進",
-    "curriculumCode": "寫-Ⅳ-2",
-    "title": "夾敘夾議：敘事與思辨雙軌並進",
-    "summary": "訓練 8B「夾敘夾議：敘事與思辨雙軌並進」，對照會考寫作測驗 1～6 級分規準，系統提升審題立意、結構組織與細節描寫力。",
-    "keyPoints": [
-      "以具體經驗引出深刻觀點（最易拿 5～6 級分的文體）",
-      "長短句交錯控制文章節奏",
-      "精準用詞替換口語化贅字",
-      "會考高分心法：寫作首重「切題＋具體細節＋個人反思」，避免空泛喊口號或流水帳式平鋪直敘。"
-    ],
-    "misconceptions": [
-      "練習「夾敘夾議：敘事與思辨雙軌並進」時，切忌把時間全花在堆砌華麗詞藻卻忽略段落扣題與真實生活細節。",
-      "務必預留 5 分鐘回頭檢查錯別字、標點符號與段落比例，避免非戰之罪拉低級分。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用自己的話說明「夾敘夾議：敘事與思辨雙軌並進」為什麼能幫助作文從 4 級分突破到 5～6 級分，並舉一個具體寫作技巧。",
-    "feynmanKeywords": [
-      "夾敘夾議",
-      "敘事",
-      "思辨雙軌並進",
-      "最易拿"
-    ],
-    "edges": [
-      {
-        "targetId": "wri-8a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
-    ]
-  },
-  {
-    "id": "wri-8b-2",
-    "subjectId": "writing",
-    "semester": "8B",
-    "subDiscipline": "論說思辨",
-    "unitTitle": "常見錯別字、病句與詞彙升級",
-    "curriculumCode": "寫-Ⅳ-2",
-    "title": "常見錯別字、病句與詞彙升級",
-    "summary": "訓練 8B「常見錯別字、病句與詞彙升級」，對照會考寫作測驗 1～6 級分規準，系統提升審題立意、結構組織與細節描寫力。",
-    "keyPoints": [
-      "主謂搭配不當、成分殘缺與重複累贅修正",
-      "4 級分 → 5 級分範文對照拆解",
-      "自我檢查清單建立",
-      "會考高分心法：寫作首重「切題＋具體細節＋個人反思」，避免空泛喊口號或流水帳式平鋪直敘。"
-    ],
-    "misconceptions": [
-      "練習「常見錯別字、病句與詞彙升級」時，切忌把時間全花在堆砌華麗詞藻卻忽略段落扣題與真實生活細節。",
-      "務必預留 5 分鐘回頭檢查錯別字、標點符號與段落比例，避免非戰之罪拉低級分。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用自己的話說明「常見錯別字、病句與詞彙升級」為什麼能幫助作文從 4 級分突破到 5～6 級分，並舉一個具體寫作技巧。",
-    "feynmanKeywords": [
-      "常見錯別字",
-      "病句",
-      "詞彙升級",
-      "主謂搭配不當"
-    ],
-    "edges": [
-      {
-        "targetId": "wri-8a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
-    ]
-  },
-  {
-    "id": "wri-9a-2",
-    "subjectId": "writing",
-    "semester": "9A",
-    "subDiscipline": "圖表引導",
-    "unitTitle": "心測中心 1～6 級分規準深度對照",
-    "curriculumCode": "寫-Ⅳ-3",
-    "title": "心測中心 1～6 級分規準深度對照",
-    "summary": "訓練 9A「心測中心 1～6 級分規準深度對照」，對照會考寫作測驗 1～6 級分規準，系統提升審題立意、結構組織與細節描寫力。",
-    "keyPoints": [
-      "立意取材、結構組織、遣詞造句、錯別字四大指標",
-      "解析歷屆 6 級分官方範文亮點",
-      "AI 即時批改與逐段升分改寫訓練",
-      "會考高分心法：寫作首重「切題＋具體細節＋個人反思」，避免空泛喊口號或流水帳式平鋪直敘。"
-    ],
-    "misconceptions": [
-      "練習「心測中心 1～6 級分規準深度對照」時，切忌把時間全花在堆砌華麗詞藻卻忽略段落扣題與真實生活細節。",
-      "務必預留 5 分鐘回頭檢查錯別字、標點符號與段落比例，避免非戰之罪拉低級分。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用自己的話說明「心測中心 1～6 級分規準深度對照」為什麼能幫助作文從 4 級分突破到 5～6 級分，並舉一個具體寫作技巧。",
-    "feynmanKeywords": [
-      "心測中心",
-      "級分規準深度對照",
-      "立意取材",
-      "結構組織"
-    ],
-    "edges": [
-      {
-        "targetId": "wri-9a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
-    ]
-  },
-  {
-    "id": "wri-9b-1",
-    "subjectId": "writing",
-    "semester": "9B",
-    "subDiscipline": "圖表引導",
-    "unitTitle": "50 分鐘考場配速與審題防呆",
-    "curriculumCode": "寫-Ⅳ-3",
-    "title": "50 分鐘考場配速與審題防呆",
-    "summary": "訓練 9B「50 分鐘考場配速與審題防呆」，對照會考寫作測驗 1～6 級分規準，系統提升審題立意、結構組織與細節描寫力。",
-    "keyPoints": [
-      "7 分鐘審題列大綱 → 38 分鐘寫作 → 5 分鐘錯別字與標點檢查",
-      "版面整潔、段落比例均衡與 550～650 字黃金篇幅",
-      "歷屆會考真題全真模擬批改",
-      "會考高分心法：寫作首重「切題＋具體細節＋個人反思」，避免空泛喊口號或流水帳式平鋪直敘。"
-    ],
-    "misconceptions": [
-      "練習「50 分鐘考場配速與審題防呆」時，切忌把時間全花在堆砌華麗詞藻卻忽略段落扣題與真實生活細節。",
-      "務必預留 5 分鐘回頭檢查錯別字、標點符號與段落比例，避免非戰之罪拉低級分。"
-    ],
-    "capFrequency": "high",
-    "feynmanPrompt": "請用自己的話說明「50 分鐘考場配速與審題防呆」為什麼能幫助作文從 4 級分突破到 5～6 級分，並舉一個具體寫作技巧。",
-    "feynmanKeywords": [
-      "分鐘考場配速",
-      "審題防呆",
-      "分鐘審題列大綱",
-      "分鐘寫作"
-    ],
-    "edges": [
-      {
-        "targetId": "wri-9a-1",
-        "type": "extension",
-        "reason": "串聯同領域核心整合單元，對照歷屆會考真題與進階考點。"
-      }
-    ],
-    "formulasOrRules": [
-      "會考 5～6 級分公式：精準破題（100字）→ 具體五感事件（250字）→ 觀點轉折與反思（150字）→ 餘韻結尾（80字）"
-    ]
-  }
 ];
+
+

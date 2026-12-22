@@ -94,13 +94,18 @@ export interface MistakeRecord {
   questionId?: string;
   stem: string;
   options?: [string, string, string, string];
+  correctIndex?: number;
   userWrongAnswer: string;
   correctAnswer: string;
   explanation: string;
   reflectionNote: string;
+  imageUrl?: string;
+  passage?: string;
+  passageImageUrl?: string;
   imageDataUrl?: string;
   srsStage: number; // 0:1d, 1:3d, 2:7d, 3:14d, 4:mastered
   nextReviewAt: string;
+  lastReviewedAt?: string;
   resolved: boolean;
   createdAt: string;
 }

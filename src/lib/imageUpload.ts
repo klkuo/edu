@@ -14,6 +14,16 @@ export function isSafeImageDataUrl(url: unknown): url is string {
 }
 
 /**
+ * Validates that an imported/stored relative asset path points strictly to an app CAP image.
+ */
+export function isSafeAssetPath(url: unknown): url is string {
+  if (typeof url !== "string" || url.length === 0 || url.length > 200) {
+    return false;
+  }
+  return /^(\/edu)?\/cap-imgs\/[a-zA-Z0-9._-]+\.(webp|png|jpe?g)$/.test(url);
+}
+
+/**
  * Validates, resizes, and compresses a user-uploaded image to JPEG via <canvas>
  * so localStorage won't hit the ~5 MB quota after 2-3 phone photos.
  */
