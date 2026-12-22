@@ -235,13 +235,18 @@ if (fs.existsSync(manifestPath)) {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
   assert(Array.isArray(manifest.icons) && manifest.icons.length >= 2, "manifest.webmanifest must list icons");
 }
-for (const iconFile of ["icon-192.png", "icon-512.png", "apple-touch-icon.png"]) {
+for (const iconFile of ["icon-192.png", "icon-512.png", "apple-touch-icon.png", "og-image.png"]) {
   const p = path.join(root, "public", iconFile);
   assert(fs.existsSync(p), `Missing public/${iconFile}`);
   if (fs.existsSync(p)) {
     const sig = fs.readFileSync(p).subarray(0, 8).toString("hex");
     assert(sig === "89504e470d0a1a0a", `Invalid PNG signature in public/${iconFile}`);
   }
+}
+const swPath = path.join(root, "public", "sw.js");
+assert(fs.existsSync(swPath), "Missing public/sw.js");
+if (fs.existsSync(swPath)) {
+  assert(fs.readFileSync(swPath, "utf8").trim().length > 0, "public/sw.js must not be empty");
 }
 
 // 7. Security invariants & P0 math-nc-3 sanity check

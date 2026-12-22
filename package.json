@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node scripts/verify-data.mjs"
+    "test": "node scripts/verify-data.mjs && node --experimental-strip-types scripts/test-logic.mjs"
   },
   "dependencies": {
     "@types/katex": "^0.16.8",

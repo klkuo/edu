@@ -34,7 +34,7 @@ function getAvailableVoices(): SpeechSynthesisVoice[] {
   return cachedVoices;
 }
 
-function parseDialogueTurns(transcript: string): DialogueTurn[] {
+export function parseDialogueTurns(transcript: string): DialogueTurn[] {
   const matches = Array.from(transcript.matchAll(ROLE_PATTERN));
   if (matches.length === 0) {
     return [{ role: "narrator", text: transcript.trim() }];
